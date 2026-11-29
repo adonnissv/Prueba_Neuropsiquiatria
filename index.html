@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuropsiquiatría · Repaso para el examen</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f9fd; --card:#ffffff; --ink:#2d3a4b; --muted:#6c7b90; --line:#dbe8f2;
+  --cel:#8fd0f0; --cel-d:#3f9fd0; --cel-l:#e4f4fc;
+  --lila:#c6b6f2; --lila-d:#7d62cf; --lila-l:#f0eafd;
+  --menta:#a6e2ca; --menta-d:#3d9a77; --menta-l:#e3f6ee;
+  --amar:#ffe9a8; --amar-l:#fff7dc; --rosa:#f7c3d2; --rosa-l:#fdeaf0;
+  --ok-bg:#e2f6eb; --ok-bd:#67c294; --ok-ink:#1e6a44;
+  --bad-bg:#fde5e5; --bad-bd:#ea9696; --bad-ink:#8b2e2e;
+  --radius:18px; --shadow:0 6px 20px rgba(63,159,208,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(circle at 10% 0%,#e1f2fc 0,transparent 40%),radial-gradient(circle at 100% 30%,#f1ebfd 0,transparent 35%);background-attachment:fixed;min-height:100vh}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(243,249,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px;color:var(--cel-d);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--cel),var(--lila));display:grid;place-items:center;color:#fff;font-size:17px}
+.spacer{flex:1}
+.counter{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.chip b{color:var(--cel-d)}
+.chip.total{background:var(--cel-d);border-color:var(--cel-d);color:#fff}
+.chip.total b{color:#fff}
+.chip.sub{font-weight:600;color:var(--muted)}
+.linkbtn{background:none;border:none;color:var(--cel-d);font-weight:700;padding:6px 8px;border-radius:10px}
+.linkbtn:hover{background:var(--cel-l)}
+/* Cards / generic */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;border:1px solid #edf4f9}
+h1{font-size:1.7rem;margin:.2em 0 .3em;line-height:1.2}
+h2{font-size:1.3rem;margin:.2em 0 .5em}
+h3{font-size:1.08rem;margin:.2em 0 .4em}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.btn{border:none;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--cel-d);color:#fff;box-shadow:0 4px 12px rgba(63,159,208,.25);transition:transform .08s ease,filter .15s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--cel-d);border:1.5px solid var(--cel);box-shadow:none}
+.btn.soft{background:var(--cel-l);color:var(--cel-d);box-shadow:none}
+.btn.danger{background:#fff;color:var(--bad-ink);border:1.5px solid var(--bad-bd);box-shadow:none}
+.btn.small{padding:8px 12px;font-size:.9rem;border-radius:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);font-size:1.05rem;font-family:inherit;background:#fbfdff;outline:none}
+.input:focus{border-color:var(--cel);box-shadow:0 0 0 4px var(--cel-l)}
+/* Home */
+.hero{text-align:center;padding:34px 22px}
+.hero .big{width:74px;height:74px;border-radius:24px;margin:0 auto 12px;background:linear-gradient(135deg,var(--cel),var(--lila));display:grid;place-items:center;font-size:38px;box-shadow:var(--shadow)}
+.home-form{max-width:420px;margin:18px auto 0;display:grid;gap:12px}
+/* Units */
+.units{display:grid;gap:16px;margin-top:16px}
+.unit{border-radius:var(--radius);padding:20px;border:1.5px solid transparent;box-shadow:var(--shadow);background:#fff;position:relative;overflow:hidden}
+.unit::before{content:"";position:absolute;inset:0 0 auto 0;height:6px}
+.unit.c1{border-color:#d4ecf8}.unit.c1::before{background:var(--cel)}
+.unit.c2{border-color:#e4dcf8}.unit.c2::before{background:var(--lila)}
+.unit.c3{border-color:#d1efe2}.unit.c3::before{background:var(--menta)}
+.unit .tag{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.c1 .tag{background:var(--cel-l);color:var(--cel-d)}
+.c2 .tag{background:var(--lila-l);color:var(--lila-d)}
+.c3 .tag{background:var(--menta-l);color:var(--menta-d)}
+.unit ul{margin:.3em 0 .8em 1.1em;padding:0;color:var(--muted);font-size:.93rem}
+.unit .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#f3f7fb;color:var(--muted)}
+.pill.prog{background:var(--amar-l);color:#8a6a00}
+.pill.best{background:var(--menta-l);color:var(--menta-d)}
+.bar{height:8px;background:#eef4f9;border-radius:999px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cel),var(--lila));border-radius:999px}
+/* Quiz */
+.tabs{display:flex;gap:8px;margin:6px 0 14px}
+.tab{flex:1;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--muted)}
+.tab.on{background:var(--cel-l);border-color:var(--cel);color:var(--cel-d)}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.diff{font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.diff.d1{background:var(--menta-l);color:var(--menta-d)}
+.diff.d2{background:var(--amar-l);color:#8a6a00}
+.diff.d3{background:var(--rosa-l);color:#a23c5d}
+.topic{font-size:.8rem;color:var(--muted);font-weight:700}
+.qtext{font-size:1.12rem;font-weight:700;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fbfdff;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--cel);background:var(--cel-l)}
+.opt:disabled{cursor:default}
+.opt .let{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:#fff;border:1.5px solid var(--line);color:var(--muted)}
+.opt .body{flex:1}
+.opt .exp{display:block;margin-top:8px;font-size:.9rem;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12)}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok-bd)}
+.opt.ok .let{background:var(--ok-bd);border-color:var(--ok-bd);color:#fff}
+.opt.ok .exp{color:var(--ok-ink)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad-bd)}
+.opt.bad .let{background:var(--bad-bd);border-color:var(--bad-bd);color:#fff}
+.opt.bad .exp{color:var(--bad-ink)}
+.opt.dim{opacity:.92}
+.opt.dim .exp{color:var(--muted)}
+.verdict{margin:14px 0 0;padding:10px 14px;border-radius:12px;font-weight:800}
+.verdict.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad-ink)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.dot{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:.75rem;font-weight:800;color:var(--muted);padding:0}
+.dot.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink)}
+.dot.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-ink)}
+.dot.cur{outline:3px solid var(--cel);outline-offset:1px}
+.dots-label{font-size:.78rem;color:var(--muted);font-weight:700;margin-top:10px}
+/* Cases */
+.case-list{display:grid;gap:12px}
+.case-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;width:100%;color:var(--ink)}
+.case-item:hover{border-color:var(--cel)}
+.case-num{flex:none;width:38px;height:38px;border-radius:12px;background:var(--lila-l);color:var(--lila-d);display:grid;place-items:center;font-weight:800}
+.case-item .grow{flex:1}
+.vignette{background:linear-gradient(135deg,var(--cel-l),var(--lila-l));border-radius:16px;padding:16px 18px;margin-bottom:16px;border:1px solid #e2eef7}
+.vignette .lbl{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--lila-d)}
+.step{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.step-h{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+textarea.input{min-height:140px;resize:vertical;font-size:1rem;line-height:1.5}
+.model{background:var(--menta-l);border:1px solid #c7ebdc;border-radius:14px;padding:14px 16px;margin:12px 0}
+.model .lbl{font-weight:800;color:var(--menta-d);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+.mine{background:#f7fafc;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;white-space:pre-wrap;font-size:.95rem}
+.rubric{display:grid;gap:8px;margin:10px 0}
+.rubric label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid var(--line);cursor:pointer}
+.rubric input{margin-top:4px;width:18px;height:18px;accent-color:var(--menta-d)}
+.scorepick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scorepick button{flex:1;min-width:90px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--muted)}
+.scorepick button.on{background:var(--cel-d);border-color:var(--cel-d);color:#fff}
+.locked{font-weight:800;color:var(--menta-d)}
+/* Results */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line);text-align:center}
+.stat .v{font-size:1.6rem;font-weight:800;color:var(--cel-d)}
+.stat .k{font-size:.82rem;color:var(--muted);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.pct{font-weight:800}
+select.input{padding:10px 12px;font-size:.95rem;width:auto}
+.trend{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:12px 0}
+.trend .card{padding:14px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.review-item{border:1.5px solid var(--bad-bd);background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.review-item .q{font-weight:800;margin-bottom:6px}
+.big-score{font-size:3rem;font-weight:800;color:var(--cel-d);line-height:1}
+.confetti{font-size:2.2rem}
+.foot{margin-top:28px;text-align:center;font-size:.8rem;color:var(--muted)}
+@media (max-width:600px){
+  .wrap{padding:12px 12px 70px}
+  .card{padding:16px}
+  h1{font-size:1.4rem}
+  .qtext{font-size:1.03rem}
+  .brand span.t{display:none}
+  .chip{font-size:.75rem;padding:3px 8px}
+  .chip.sub{display:none}
+  .top-in{flex-wrap:wrap;row-gap:6px;padding:8px 12px}
+  .counter{order:5;width:100%;flex-wrap:nowrap;justify-content:flex-end}
+  .counter:empty{display:none}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand" id="brand" style="cursor:pointer"><span class="logo">🧠</span><span class="t">NeuroRepaso</span></div>
+  <button class="linkbtn" id="navHome">Unidades</button>
+  <button class="linkbtn" id="navResults">Resultados</button>
+  <span class="spacer"></span>
+  <div class="counter" id="counter"></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<script>
+const UNITS=[];
+// UNIDAD 1 — la alternativa correcta SIEMPRE es la primera (índice 0); se mezclan al mostrar.
+UNITS.push({
+id:"u1",
+num:"Unidad 1",
+title:"Introducción a la neuropsiquiatría y evaluación neurológica",
+topics:["Conceptos generales y organización del SN","Exploración de pares craneales","Trastornos motores: principales síndromes"],
+questions:[
+// ---------- FÁCILES ----------
+{d:1,t:"Conceptos generales",q:"Según Yudofsky y Hales (1999), ¿qué estudia la neuropsiquiatría?",o:[
+["La estrecha relación entre el cerebro y las funciones cognitivas, la mente y el cuerpo, evaluando a pacientes con síntomas asociados a lesión o disfunción cerebral.","Correcta. Es la definición entregada en clase: une lo mental y lo físico, y su campo clínico incluye pacientes con enfermedades psiquiátricas o síntomas por disfunción cerebral."],
+["Solo las enfermedades psiquiátricas que no tienen una base orgánica demostrable.","Incorrecta. La neuropsiquiatría busca justamente la relación cerebro–conducta; no excluye la base orgánica, sino que la integra."],
+["Exclusivamente las lesiones del sistema nervioso periférico y sus efectos motores.","Incorrecta. Se centra en el cerebro y las funciones mentales/cognitivas, no solo en el SNP."],
+["La rehabilitación motora de pacientes con secuelas de ACV.","Incorrecta. La rehabilitación es un ámbito de intervención; la neuropsiquiatría es una disciplina de estudio de la relación cerebro–mente–conducta."]]},
+
+{d:1,t:"Conceptos generales",q:"¿Qué áreas de Brodmann conforman el área de Broca?",o:[
+["Áreas 44 y 45 (pars opercularis y pars triangularis).","Correcta. El área de Broca incluye la pars opercularis (AB 44) y la pars triangularis (AB 45); se relaciona con programación motora del habla y procesamiento sintáctico."],
+["Área 22.","Incorrecta. El AB 22 (parte posterior del giro temporal superior izquierdo) corresponde al área de Wernicke."],
+["Área 4.","Incorrecta. El AB 4 es la corteza motora primaria (giro precentral), que inicia el movimiento voluntario."],
+["Área 17.","Incorrecta. El AB 17 es el área visual primaria, en los bordes del surco calcarino (lóbulo occipital)."]]},
+
+{d:1,t:"Conceptos generales",q:"¿Cuál de las siguientes es una función del cerebelo?",o:[
+["Coordinar los movimientos rápidos y precisos, incluida la articulación normal del habla.","Correcta. El cerebelo coordina movimientos ipsilaterales, la estabilidad postural, el tono, el aprendizaje motor y la precisión articulatoria."],
+["Actuar como relevo de todas las sensaciones, excepto el olfato.","Incorrecta. Esa es la función del tálamo, principal estructura de relevo del diencéfalo."],
+["Controlar la glándula hipofisaria y las funciones endocrinas.","Incorrecta. Eso corresponde al hipotálamo."],
+["Generar las órdenes de inicio del movimiento voluntario.","Incorrecta. El inicio del movimiento voluntario depende de la corteza motora primaria (AB 4); el cerebelo coordina, no inicia."]]},
+
+{d:1,t:"Pares craneales",q:"¿Qué nervio craneal es responsable de la inervación motora de la lengua?",o:[
+["XII – Hipogloso.","Correcta. El hipogloso, con núcleo en el bulbo, inerva motoramente la lengua (geniogloso, estilogloso, hiogloso, entre otros)."],
+["IX – Glosofaríngeo.","Incorrecta. El IX aporta la sensibilidad y el gusto del tercio posterior de la lengua, no su movimiento."],
+["VII – Facial.","Incorrecta. El VII aporta el gusto de los 2/3 anteriores de la lengua y la musculatura de la expresión facial."],
+["V – Trigémino.","Incorrecta. El V da la sensibilidad general de los 2/3 anteriores de la lengua y la motricidad de los músculos masticatorios."]]},
+
+{d:1,t:"Pares craneales",q:"Al palpar el masetero y el temporal mientras pides “apriete los dientes”, ¿qué par craneal exploras?",o:[
+["V – Trigémino (rama motora).","Correcta. La rama mandibular (V3) inerva los músculos masticatorios; se evalúa fuerza, simetría y desviación mandibular."],
+["VII – Facial.","Incorrecta. El facial inerva la musculatura de la expresión facial, no los músculos de la masticación."],
+["XI – Accesorio.","Incorrecta. El accesorio inerva el esternocleidomastoideo y el trapecio."],
+["XII – Hipogloso.","Incorrecta. El hipogloso es motor de la lengua."]]},
+
+{d:1,t:"Pares craneales",q:"¿Qué pares craneales se exploran en conjunto pidiendo al usuario seguir el dedo del examinador dibujando una “H”?",o:[
+["III, IV y VI.","Correcta. Oculomotor, troclear y abducens se exploran juntos porque sus funciones en la motilidad ocular son complementarias."],
+["II, III y IV.","Incorrecta. El II (óptico) es sensorial: se explora con agudeza visual, campos, colores y fondo de ojo."],
+["IX y X.","Incorrecta. IX y X también se exploran juntos, pero mediante el velo del paladar, la voz y el reflejo nauseoso."],
+["V y VII.","Incorrecta. V y VII se exploran por separado; comparten algunos reflejos (como el glabelar), pero no la motilidad ocular."]]},
+
+{d:1,t:"Síndromes motores",q:"¿Cuál de los siguientes signos es característico de una lesión de segunda motoneurona (MNI)?",o:[
+["Fasciculaciones.","Correcta. Las fasciculaciones (contracciones espontáneas visibles bajo la piel) aparecen por denervación y son típicas de MNI."],
+["Signo de Babinski positivo.","Incorrecta. El Babinski (+) es signo de lesión de primera motoneurona (MNS)."],
+["Clono.","Incorrecta. El clono se debe a la pérdida de modulación inhibitoria sobre los reflejos: es signo de MNS."],
+["Espasticidad.","Incorrecta. La espasticidad (hipertonía dependiente de la velocidad) es propia de MNS; en MNI hay hipotonía o flacidez."]]},
+
+{d:1,t:"Síndromes motores",q:"¿Qué significa “hemiparesia”?",o:[
+["Debilidad parcial de un lado del cuerpo.","Correcta. Paresia es debilidad parcial y “hemi” indica que afecta a un hemicuerpo."],
+["Pérdida completa del movimiento de las cuatro extremidades.","Incorrecta. Eso es tetraplejia."],
+["Debilidad parcial de ambas extremidades inferiores.","Incorrecta. Eso es paraparesia."],
+["Pérdida completa del movimiento de una sola extremidad.","Incorrecta. Eso es monoplejia."]]},
+
+{d:1,t:"Síndromes motores",q:"La enfermedad de Parkinson se produce principalmente por la degeneración de neuronas dopaminérgicas en:",o:[
+["La sustancia negra, pars compacta.","Correcta. Su degeneración reduce la dopamina en el cuerpo estriado (vía nigroestriatal) y produce hipocinesia."],
+["El núcleo caudado.","Incorrecta. El caudado forma parte del estriado, que recibe la dopamina; no es el sitio primario de degeneración en Parkinson."],
+["El cerebelo.","Incorrecta. La lesión cerebelosa produce ataxia, dismetría y temblor de intención, no parkinsonismo."],
+["El núcleo subtalámico.","Incorrecta. Su lesión se asocia a movimientos involuntarios excesivos (por ejemplo, hemibalismo)."]]},
+
+{d:1,t:"Conceptos generales",q:"¿Qué característica diferencia a la resonancia magnética (RM) de la tomografía computarizada (TC)?",o:[
+["La RM no utiliza radiación ionizante y tiene alta sensibilidad para la isquemia precoz.","Correcta. La RM entrega imágenes estructurales de alta resolución sin radiación, y tiene buena visualización de la fosa posterior."],
+["La TC visualiza mejor la fosa posterior que la RM.","Incorrecta. Es al revés: la TC tiene una visualización pobre de la fosa posterior."],
+["La RM requiere un trazador radioactivo para mostrar el metabolismo.","Incorrecta. Eso describe al PET, una técnica de neuroimagen funcional."],
+["La RM es el examen de primera línea en la hemorragia subaracnoidea.","Incorrecta. La TC es el examen de elección o de primera línea en hemorragia subaracnoidea, trauma e hidrocefalia."]]},
+
+// ---------- INTERMEDIAS ----------
+{d:2,t:"Síndromes motores",q:"Un paciente no logra realizar movimientos rápidos alternantes, presenta temblor que aumenta al acercarse a un objetivo y marcha inestable, sin pérdida de fuerza. ¿Qué síndrome sugiere?",o:[
+["Síndrome cerebeloso.","Correcta. Disdiadococinesia, temblor de intención y ataxia sin parálisis son el núcleo del síndrome cerebeloso."],
+["Síndrome de primera motoneurona.","Incorrecta. La MNS produce debilidad, espasticidad, hiperreflexia y Babinski, no incoordinación sin paresia."],
+["Síndrome de segunda motoneurona.","Incorrecta. La MNI produce debilidad, atrofia, hipotonía y fasciculaciones."],
+["Síndrome parkinsoniano.","Incorrecta. El temblor parkinsoniano es de reposo y disminuye con el movimiento; aquí el temblor aparece durante el movimiento (de intención)."]]},
+
+{d:2,t:"Pares craneales",q:"Tras un ACV, un paciente presenta caída de la comisura labial derecha, pero arruga la frente simétricamente. ¿Cómo se interpreta?",o:[
+["Lesión central (MNS) del facial: el segmento superior de la cara tiene inervación bilateral y se conserva.","Correcta. En la lesión central el compromiso predomina en la mitad inferior de la cara, que recibe inervación contralateral."],
+["Lesión periférica del nervio facial derecho.","Incorrecta. La lesión periférica compromete toda la hemicara, incluida la frente."],
+["Lesión del trigémino derecho.","Incorrecta. El trigémino no inerva la musculatura de la expresión facial."],
+["Lesión bilateral del núcleo del facial.","Incorrecta. Una lesión bilateral produciría compromiso de ambos lados de la cara, no una asimetría inferior derecha aislada."]]},
+
+{d:2,t:"Pares craneales",q:"En la prueba de Weber, el sonido lateraliza hacia el oído afectado. ¿Qué tipo de hipoacusia sugiere?",o:[
+["Hipoacusia de conducción.","Correcta. En la hipoacusia de conducción el oído afectado percibe mejor la transmisión ósea, por eso el sonido lateraliza hacia él."],
+["Hipoacusia sensorioneural.","Incorrecta. En la sensorioneural el Weber lateraliza hacia el lado sano, porque el oído afectado no capta bien el estímulo."],
+["Audición normal.","Incorrecta. Con audición normal el Weber es negativo: no hay lateralización."],
+["Lesión de la rama vestibular del VIII.","Incorrecta. El Weber explora la rama coclear (audición); la vestibular se explora con Romberg, Unterberger, Dix-Hallpike, etc."]]},
+
+{d:2,t:"Pares craneales",q:"Al decir “A”, el hemivelo derecho no se eleva y la úvula se desplaza hacia la izquierda. ¿Qué hallazgo es y qué lado está lesionado?",o:[
+["Signo de la cortina por lesión del complejo IX–X derecho.","Correcta. El lado afectado cae como una cortina y la úvula es traccionada hacia el lado indemne (izquierdo)."],
+["Signo de la cortina por lesión del complejo IX–X izquierdo.","Incorrecta. La úvula se desvía hacia el lado sano; si se va a la izquierda, el lado lesionado es el derecho."],
+["Lesión del hipogloso derecho.","Incorrecta. El XII mueve la lengua; no explica la caída del velo del paladar."],
+["Lesión del trigémino derecho.","Incorrecta. El V inerva el tensor del velo, pero la elevación velar que se observa al decir “A” depende del complejo IX–X."]]},
+
+{d:2,t:"Pares craneales",q:"Al protruir la lengua, esta se desvía a la izquierda; además hay atrofia y fasciculaciones en la hemilengua izquierda. ¿Cuál es la interpretación?",o:[
+["Lesión periférica (MNI) del hipogloso izquierdo.","Correcta. La lengua se desvía hacia el lado lesionado; la atrofia y las fasciculaciones indican lesión de MNI."],
+["Lesión central (MNS) derecha sin compromiso periférico.","Incorrecta. Una lesión central derecha también desviaría la lengua a la izquierda, pero no produciría atrofia ni fasciculaciones."],
+["Lesión periférica del hipogloso derecho.","Incorrecta. En la lesión periférica la lengua se desvía hacia el lado lesionado, que aquí es el izquierdo."],
+["Lesión del glosofaríngeo izquierdo.","Incorrecta. El IX es sensitivo/gustativo para la lengua; no produce desviación ni atrofia lingual."]]},
+
+{d:2,t:"Pares craneales",q:"En una lesión motora unilateral del trigémino (MNI), al abrir la boca la mandíbula:",o:[
+["Se desvía hacia el lado afectado.","Correcta. Los pterigoideos del lado sano empujan la mandíbula hacia el lado débil, junto con hipoestesia ipsilateral y posibles fasciculaciones del masetero y el temporal."],
+["Se desvía hacia el lado sano.","Incorrecta. La desviación es hacia el lado lesionado, porque el lado sano no tiene oposición."],
+["Cae por completo, sin poder cerrarse.","Incorrecta. La caída mandibular con imposibilidad de movimiento ocurre en la lesión bilateral."],
+["No se modifica, porque la lesión unilateral nunca da signos.","Incorrecta. En la lesión de MNS unilateral el déficit puede ser leve o nulo, pero en la lesión de MNI sí aparece desviación."]]},
+
+{d:2,t:"Conceptos generales",q:"¿Cuál de estas estructuras corresponde a fibras de asociación intrahemisféricas?",o:[
+["Fascículo arqueado.","Correcta. El fascículo arqueado, el longitudinal superior e inferior y el uncinado conectan regiones dentro del mismo hemisferio."],
+["Cuerpo calloso.","Incorrecta. El cuerpo calloso está formado por fibras comisurales (interhemisféricas)."],
+["Cápsula interna.","Incorrecta. La cápsula interna contiene fibras de proyección (ascendentes y descendentes)."],
+["Pedúnculos cerebrales.","Incorrecta. Están en la cara anterior del mesencéfalo y transportan fibras de proyección."]]},
+
+{d:2,t:"Conceptos generales",q:"Una lesión del giro supramarginal (AB 40) en el hemisferio dominante se ha asociado principalmente a:",o:[
+["Agrafia (trastorno de la escritura).","Correcta. El giro supramarginal realiza la integración simbólica para la escritura."],
+["Alteración de la lectura por pérdida de la integración visual-auditiva-táctil.","Incorrecta. Esa integración para la lectura corresponde al giro angular (AB 39)."],
+["Pérdida de la audición en ambos oídos.","Incorrecta. La audición cortical se procesa en el giro de Heschl (temporal), y cada oído tiene representación bilateral."],
+["Hemianopsia homónima.","Incorrecta. La hemianopsia se relaciona con la vía óptica retroquiasmática o con la corteza occipital."]]},
+
+{d:2,t:"Síndromes motores",q:"Una hipertonía que aumenta con la velocidad del estiramiento y cede bruscamente (en “navaja”) corresponde a:",o:[
+["Espasticidad, propia de lesión de primera motoneurona.","Correcta. La espasticidad es velocidad-dependiente y se acompaña de hiperreflexia, clono y Babinski."],
+["Rigidez extrapiramidal.","Incorrecta. La rigidez parkinsoniana no depende de la velocidad: se mantiene durante todo el rango de movimiento."],
+["Hipotonía por lesión de segunda motoneurona.","Incorrecta. La MNI disminuye el tono (flacidez)."],
+["Distonía.","Incorrecta. La distonía son contracciones sostenidas que generan posturas anormales; no es una hipertonía velocidad-dependiente."]]},
+
+{d:2,t:"Síndromes motores",q:"Las contracciones musculares sostenidas que generan posturas anormales corresponden a:",o:[
+["Distonía.","Correcta. Es un trastorno hipercinético extrapiramidal caracterizado por contracciones sostenidas."],
+["Corea.","Incorrecta. La corea son movimientos rápidos, irregulares e impredecibles."],
+["Balismo.","Incorrecta. El balismo son movimientos bruscos, amplios y violentos de las extremidades."],
+["Tics.","Incorrecta. Los tics son movimientos o vocalizaciones breves, repetitivos y estereotipados."]]},
+
+// ---------- DIFÍCILES ----------
+{d:3,t:"Síndromes motores",q:"¿Qué secuencia fisiopatológica explica la hipocinesia en la enfermedad de Parkinson?",o:[
+["↓ dopamina estriatal → ↓ vía directa y ↑ vía indirecta → ↑ inhibición del tálamo → ↓ estimulación de la corteza motora.","Correcta. El desbalance hacia la vía inhibidora reduce la facilitación talamocortical del movimiento."],
+["↓ dopamina estriatal → ↑ vía directa → ↓ inhibición del tálamo → ↑ estimulación de la corteza.","Incorrecta. Esa secuencia produciría exceso de movimiento (hipercinesia), no hipocinesia."],
+["↑ dopamina estriatal → ↑ vía indirecta → ↑ estimulación de la corteza motora.","Incorrecta. En Parkinson la dopamina disminuye, y la vía indirecta inhibe el movimiento."],
+["Lesión del tracto corticoespinal → pérdida de la modulación inhibitoria → hipertonía.","Incorrecta. Eso explica la espasticidad del síndrome de MNS, no la hipocinesia extrapiramidal."]]},
+
+{d:3,t:"Síndromes motores",q:"Un paciente presenta movimientos bruscos, amplios y violentos de un hemicuerpo. La estructura más probablemente comprometida es:",o:[
+["El núcleo subtalámico (anatómicamente diencéfalo, funcionalmente ganglio basal).","Correcta. Sus neuronas glutamatérgicas ejercen control sobre las vías motoras; su daño se asocia a hemibalismo y a un aumento de movimientos involuntarios."],
+["La sustancia negra pars compacta.","Incorrecta. Su degeneración produce hipocinesia (Parkinson), no balismo."],
+["El vermis cerebeloso.","Incorrecta. Su lesión produce ataxia de tronco y de marcha, no movimientos balísticos."],
+["La corteza motora primaria (AB 4).","Incorrecta. Su lesión produce paresia contralateral (MNS), no movimientos involuntarios amplios."]]},
+
+{d:3,t:"Pares craneales",q:"¿Cuál de las siguientes estructuras recibe inervación corticobulbar predominantemente CONTRALATERAL (atípica)?",o:[
+["El músculo geniogloso (XII), que permite la protrusión lingual.","Correcta. Junto con la mitad inferior de la cara (VII) y el ECM (XI), el geniogloso recibe inervación contralateral."],
+["Los músculos masticatorios (V).","Incorrecta. El núcleo motor del V recibe inervación bilateral; por eso una lesión unilateral de MNS da déficit leve o nulo."],
+["Los músculos intrínsecos laríngeos (X).","Incorrecta. El X recibe inervación corticobulbar bilateral."],
+["El músculo frontal (segmento superior del VII).","Incorrecta. El segmento superior de la cara tiene inervación bilateral; por eso la frente se respeta en la parálisis facial central."]]},
+
+{d:3,t:"Pares craneales",q:"Una paciente presenta pérdida de ambos campos visuales temporales (hemianopsia heterónima bitemporal). ¿Dónde se localiza la lesión?",o:[
+["En el quiasma óptico.","Correcta. En el quiasma se cruzan las fibras nasales, que miran los campos temporales; una lesión quiasmática (por ejemplo, un adenoma hipofisario) las compromete bilateralmente."],
+["En el nervio óptico (lesión prequiasmática).","Incorrecta. La lesión prequiasmática produce amaurosis homolateral."],
+["En la cintilla óptica (retroquiasmática).","Incorrecta. La lesión retroquiasmática produce hemianopsia homónima contralateral."],
+["En las radiaciones ópticas.","Incorrecta. Su lesión produce típicamente cuadrantopsias."]]},
+
+{d:3,t:"Pares craneales",q:"Al iluminar el ojo derecho ninguna pupila se contrae; al iluminar el ojo izquierdo ambas pupilas se contraen. ¿Dónde está la falla?",o:[
+["En la vía aferente del ojo derecho (II par derecho).","Correcta. La aferencia del reflejo fotomotor depende del II y la eferencia del III. Como ambas pupilas responden al iluminar el izquierdo, los III están indemnes y la falla es la entrada de luz por el derecho."],
+["En la vía eferente del ojo derecho (III par derecho).","Incorrecta. Si fallara el III derecho, la pupila derecha no se contraería con ninguna iluminación, pero aquí sí se contrae al iluminar el ojo izquierdo."],
+["En ambos III pares.","Incorrecta. Las dos pupilas se contraen al iluminar el izquierdo, así que la eferencia está conservada."],
+["En la vía simpática cervical.","Incorrecta. La vía simpática dilata la pupila (midriasis); no explica la falta de reflejo al iluminar un solo ojo."]]},
+
+{d:3,t:"Pares craneales",q:"Respecto del reflejo nauseoso, ¿qué afirmación es correcta?",o:[
+["Su aferencia es el IX, su eferencia el IX y el X, y su ausencia aislada no necesariamente es patológica.","Correcta. Su ausencia debe interpretarse en el contexto clínico, junto con el velo, la voz y la deglución."],
+["Su ausencia siempre confirma disfagia orofaríngea con aspiración.","Incorrecta. La ausencia aislada no demuestra por sí sola una alteración ni equivale a aspiración."],
+["Su aferencia es el V y su eferencia el VII.","Incorrecta. Esa combinación corresponde al reflejo glabelar (aferencia V, eferencia VII)."],
+["Se explora tocando la córnea con algodón.","Incorrecta. Eso es el reflejo corneal; el nauseoso se explora estimulando la pared posterior de la faringe con un bajalengua."]]},
+
+{d:3,t:"Síndromes motores",q:"Paciente con debilidad de predominio distal en las cuatro extremidades, arreflexia y Babinski ausente. ¿Cuál es la orientación clínica más probable?",o:[
+["Neuropatía periférica.","Correcta. La debilidad distal orienta a neuropatía, y la arreflexia orienta a compromiso de MNI o del nervio."],
+["Miopatía.","Incorrecta. La miopatía produce debilidad de predominio proximal."],
+["Lesión de primera motoneurona.","Incorrecta. La MNS cursa con hiperreflexia y puede presentar Babinski (+)."],
+["Síndrome cerebeloso.","Incorrecta. El síndrome cerebeloso produce incoordinación sin parálisis; no es la causa típica de debilidad distal con arreflexia."]]},
+
+{d:3,t:"Pares craneales",q:"Un paciente con un ACV hemisférico unilateral no presenta alteraciones masticatorias, mientras que otro con lesiones corticobulbares bilaterales no logra movilizar adecuadamente la mandíbula para hablar ni masticar. ¿Qué lo explica?",o:[
+["El núcleo motor del V recibe inervación corticobulbar bilateral: la lesión unilateral de MNS da un déficit leve o nulo, y la bilateral, un compromiso severo.","Correcta. Por eso el daño bilateral afecta la producción de sonidos y la preparación del bolo, y el unilateral rara vez afecta el habla."],
+["El V recibe inervación exclusivamente contralateral, por lo que toda lesión unilateral produce parálisis masticatoria.","Incorrecta. La inervación del V es bilateral (típica), no contralateral."],
+["La masticación depende del VII, que no se afecta en lesiones hemisféricas.","Incorrecta. Los músculos masticatorios dependen del V (rama mandibular)."],
+["Las lesiones bilaterales afectan solo la sensibilidad facial, no la motricidad.","Incorrecta. El compromiso bilateral de MNS afecta la motricidad mandibular."]]},
+
+{d:3,t:"Pares craneales",q:"Un nistagmo bidireccional que se incrementa al mirar hacia el lado de la lesión orienta a un origen:",o:[
+["Cerebeloso.","Correcta. El nistagmo cerebeloso es bidireccional y aumenta con la mirada hacia el lado lesionado."],
+["Vestibular periférico.","Incorrecta. El nistagmo vestibular es unidireccional (horizontal o rotatorio)."],
+["Optocinético fisiológico.","Incorrecta. El optocinético es una respuesta normal provocada por un tambor con barras claras y oscuras."],
+["De tronco, con opsoclonus.","Incorrecta. El opsoclonus son movimientos oculares multidireccionales, no un nistagmo bidireccional dependiente de la mirada."]]},
+
+{d:3,t:"Conceptos generales",q:"Paciente de 2 horas de evolución con vértigo, ataxia y disartria de inicio súbito; se sospecha un infarto cerebeloso. ¿Qué examen tiene mejor rendimiento para confirmarlo?",o:[
+["RM, por su alta sensibilidad a la isquemia precoz y su buena visualización de la fosa posterior.","Correcta. La TC tiene baja sensibilidad a la isquemia precoz y una pobre visualización de la fosa posterior, justo donde está el cerebelo."],
+["TC, por ser el examen de primera línea en toda patología vascular.","Incorrecta. La TC es de elección en la hemorragia subaracnoidea, el trauma o la hidrocefalia, pero es poco sensible para un infarto precoz de fosa posterior."],
+["PET con trazador radioactivo.","Incorrecta. El PET es neuroimagen funcional/metabólica; no es el examen para confirmar un infarto agudo."],
+["Radiografía simple de cráneo.","Incorrecta. La radiografía no muestra el parénquima cerebral; es una técnica histórica superada."]]}
+],
+cases:[
+{title:"Debilidad derecha al despertar",v:"Raúl, 67 años, hipertenso, despierta con dificultad para mover el brazo y la pierna derechos. Al examen: fuerza disminuida en el hemicuerpo derecho, reflejos osteotendíneos aumentados a derecha, Babinski (+) derecho y aumento del tono al movilizar rápidamente el codo. La comisura labial derecha está caída, pero frunce la frente de forma simétrica. Al protruir la lengua, esta se desvía levemente a la derecha. No hay atrofia ni fasciculaciones. Su habla es algo imprecisa.",
+items:[
+{q:"¿Qué conjunto de hallazgos es el más relevante para definir el síndrome motor?",o:[
+["Hiperreflexia, Babinski (+), espasticidad y ausencia de atrofia y fasciculaciones.","Correcta. Es la constelación típica de lesión de primera motoneurona."],
+["Debilidad y alteración del habla.","Incorrecta. Son hallazgos inespecíficos: aparecen tanto en MNS como en MNI."],
+["Desviación lingual y caída de la comisura.","Incorrecta. Orientan al compromiso de pares craneales, pero por sí solos no definen si la lesión es central o periférica."],
+["Hipertensión arterial y edad.","Incorrecta. Son factores de riesgo, no signos que definan el síndrome."]]},
+{q:"¿Dónde se localiza más probablemente la lesión?",o:[
+["En el hemisferio izquierdo (corteza motora o vía corticoespinal/corticobulbar antes de la decusación).","Correcta. Los signos son de MNS y derechos; el control motor es contralateral."],
+["En el hemisferio derecho.","Incorrecta. Una lesión hemisférica derecha produciría signos en el hemicuerpo izquierdo."],
+["En el nervio facial derecho y en el hipogloso derecho.","Incorrecta. Una lesión periférica de estos nervios daría compromiso de toda la hemicara y atrofia lingual."],
+["En el asta anterior de la médula cervical.","Incorrecta. Produciría signos de MNI (atrofia, fasciculaciones, hiporreflexia) y no afectaría la cara."]]},
+{q:"¿Por qué la parálisis facial es central y no periférica?",o:[
+["Porque respeta la frente: el segmento superior de la cara tiene inervación bilateral y el inferior, contralateral.","Correcta. En la parálisis central predomina la mitad inferior de la cara."],
+["Porque el paciente no presenta alteración del gusto.","Incorrecta. El gusto no es el criterio principal para distinguir central de periférico."],
+["Porque la comisura está caída.","Incorrecta. La caída de la comisura ocurre en ambos tipos; lo que diferencia es el compromiso de la frente."],
+["Porque hay Babinski (+).","Incorrecta. El Babinski indica MNS en la vía corticoespinal, pero no explica directamente el patrón facial."]]},
+{q:"Desde la fonoaudiología, ¿qué exploración debieras priorizar?",o:[
+["Explorar V, VII, IX–X y XII y la deglución, por su impacto en el habla y en la seguridad deglutoria.","Correcta. Son los pares con mayor relevancia fonoaudiológica, y el compromiso corticobulbar puede afectar el habla y la deglución."],
+["Explorar solo el I par (olfato), por ser el primero de la secuencia.","Incorrecta. El olfato no se explora de rutina y no es prioritario en este cuadro."],
+["Solicitar directamente un PET.","Incorrecta. No es una conducta fonoaudiológica ni es el examen de elección en un ACV agudo."],
+["No evaluar hasta que el paciente recupere la fuerza.","Incorrecta. La evaluación temprana permite detectar riesgo deglutorio y orientar la intervención."]]}
+],
+open:{q:"Justifica por qué este cuadro corresponde a un síndrome de primera motoneurona y no de segunda motoneurona, y explica por qué la lengua se desvía a la derecha.",
+model:"Corresponde a un síndrome de MNS por lesión hemisférica izquierda (probable ACV). Presenta debilidad con espasticidad (hipertonía velocidad-dependiente), hiperreflexia y Babinski (+), sin atrofia ni fasciculaciones, que serían esperables en MNI. La parálisis facial es central porque respeta la frente: el segmento superior tiene inervación bilateral. El geniogloso recibe inervación corticobulbar contralateral; al lesionarse la vía izquierda se debilita el geniogloso derecho, y la lengua se desvía hacia el lado débil (derecho).",
+rubric:["Menciona hiperreflexia, Babinski y/o espasticidad como signos de MNS.","Contrasta con la MNI: ausencia de atrofia, fasciculaciones e hipotonía.","Explica que la parálisis facial es central porque respeta la frente (inervación bilateral del segmento superior).","Explica la desviación lingual por la inervación contralateral del geniogloso y la lesión izquierda."]}},
+
+{title:"Voz nasal y lengua atrófica",v:"Carmen, 45 años, consulta por 3 semanas de voz “gangosa”, dificultad para tragar líquidos (tose y le sale líquido por la nariz) y sensación de lengua “torpe”. Al examen: atrofia y fasciculaciones en la hemilengua izquierda, que se desvía a la izquierda al protruir. Al decir “A”, el hemivelo izquierdo no se eleva y la úvula se va a la derecha. Los reflejos de las extremidades son normales y no hay Babinski.",
+items:[
+{q:"¿Qué hallazgos orientan a lesión de segunda motoneurona?",o:[
+["Atrofia y fasciculaciones linguales.","Correcta. Son signos de denervación, propios de MNI."],
+["Voz gangosa.","Incorrecta. La hipernasalidad indica insuficiencia velar, pero puede verse tanto en MNS como en MNI."],
+["Reflejos de extremidades normales.","Incorrecta. Apoya que no hay compromiso corticoespinal, pero no es en sí un signo de MNI."],
+["Dificultad para tragar líquidos.","Incorrecta. La disfagia es inespecífica respecto del tipo de motoneurona."]]},
+{q:"¿Qué estructuras están comprometidas?",o:[
+["IX–X y XII izquierdos (nivel bulbar o periférico).","Correcta. Signo de la cortina con úvula hacia el lado sano (IX–X izquierdo) y lengua desviada hacia el lado lesionado con atrofia (XII izquierdo)."],
+["IX–X y XII derechos.","Incorrecta. La úvula se va hacia el lado sano y la lengua hacia el lado lesionado: ambos signos apuntan a la izquierda."],
+["V y VII izquierdos.","Incorrecta. No hay compromiso masticatorio ni de la expresión facial descrito."],
+["Corteza motora derecha.","Incorrecta. Una lesión cortical daría signos de MNS, sin atrofia ni fasciculaciones."]]},
+{q:"¿Por qué NO corresponde a una lesión central del hipogloso?",o:[
+["Porque la lesión central no produce atrofia ni fasciculaciones; estas indican denervación periférica.","Correcta. En la lesión de MNS la lengua puede desviarse, pero se conserva el trofismo."],
+["Porque la lengua se desvía.","Incorrecta. La desviación ocurre tanto en la lesión central como en la periférica."],
+["Porque la paciente es joven.","Incorrecta. La edad no diferencia lesión central de periférica."],
+["Porque hay disfagia.","Incorrecta. La disfagia puede aparecer en ambos tipos de lesión."]]},
+{q:"¿Cuál es la conducta fonoaudiológica prioritaria?",o:[
+["Evaluar la deglución por riesgo de aspiración (tos y regurgitación nasal con líquidos) y caracterizar habla y voz.","Correcta. La seguridad deglutoria es prioritaria; la regurgitación nasal sugiere un cierre velofaríngeo insuficiente."],
+["Concluir que no hay riesgo porque el reflejo nauseoso podría estar presente.","Incorrecta. La presencia o ausencia del reflejo nauseoso no define la seguridad deglutoria."],
+["Indicar ejercicios de olfato.","Incorrecta. El olfato (I) no está comprometido ni es relevante aquí."],
+["Postergar la evaluación hasta tener neuroimagen.","Incorrecta. La evaluación clínica deglutoria no debe esperar si hay signos de riesgo."]]}
+],
+open:{q:"Justifica por qué se trata de una lesión de MNI de los pares IX, X y XII izquierdos y no de una lesión de MNS. Menciona el signo de la cortina.",
+model:"La atrofia y las fasciculaciones linguales indican denervación (MNI), y no hay signos de MNS en las extremidades (reflejos normales, sin Babinski). La lengua se desvía hacia el lado lesionado (izquierdo) en la lesión periférica del XII. El signo de la cortina, con caída del hemivelo izquierdo y úvula traccionada hacia el lado sano (derecho), indica lesión del complejo IX–X izquierdo. Clínicamente se traduce en hipernasalidad y regurgitación nasal, con riesgo deglutorio.",
+rubric:["Identifica atrofia y fasciculaciones como signos de MNI.","Señala la ausencia de signos de MNS (reflejos normales, sin Babinski).","Explica el signo de la cortina y que la úvula se va hacia el lado sano.","Relaciona los hallazgos con el impacto en voz/resonancia y deglución."]}},
+
+{title:"Temblor que se calma al moverse",v:"Hernán, 70 años, consulta porque su esposa nota que “se mueve lento” desde hace dos años. Presenta temblor en la mano derecha cuando está en reposo, que disminuye al tomar un vaso. Al movilizar pasivamente el codo hay una resistencia constante durante todo el recorrido, que no depende de la velocidad. Camina con pasos cortos y casi no balancea los brazos. Su voz se ha vuelto baja y monótona. Los reflejos son normales y no hay Babinski.",
+items:[
+{q:"¿Cuál de estos hallazgos es clave para diferenciarlo de un síndrome cerebeloso?",o:[
+["El temblor es de reposo y disminuye con el movimiento.","Correcta. El temblor cerebeloso es de intención: aparece o aumenta durante el movimiento."],
+["La edad del paciente.","Incorrecta. La edad no diferencia ambos síndromes."],
+["La presencia de alteraciones de la voz.","Incorrecta. Ambos síndromes pueden alterar el habla (disartria hipocinética vs atáxica)."],
+["Los reflejos normales.","Incorrecta. Pueden estar normales en ambos cuadros."]]},
+{q:"¿Qué estructura está principalmente comprometida?",o:[
+["La sustancia negra pars compacta (vía nigroestriatal).","Correcta. Hipocinesia, rigidez y temblor de reposo son los signos de parkinsonismo por déficit dopaminérgico."],
+["El tracto corticoespinal.","Incorrecta. Su lesión daría espasticidad, hiperreflexia y Babinski."],
+["El cerebelo.","Incorrecta. Daría ataxia, dismetría y temblor de intención."],
+["El asta anterior medular.","Incorrecta. Daría atrofia, fasciculaciones e hiporreflexia."]]},
+{q:"La resistencia constante al movimiento pasivo, independiente de la velocidad, se diferencia de la espasticidad en que:",o:[
+["Es rigidez extrapiramidal; la espasticidad aumenta con la velocidad del estiramiento.","Correcta. La espasticidad (MNS) es velocidad-dependiente, en “navaja”; la rigidez se mantiene en todo el recorrido."],
+["Es exactamente lo mismo que la espasticidad.","Incorrecta. Tienen distinto mecanismo y distinta semiología."],
+["Indica lesión de MNI.","Incorrecta. La MNI produce hipotonía, no aumento del tono."],
+["Indica lesión cerebelosa.","Incorrecta. El cerebelo lesionado tiende a producir hipotonía, no rigidez."]]},
+{q:"Fisiopatológicamente, la lentitud de movimientos se explica por:",o:[
+["Disminución de la vía directa y aumento de la indirecta, con mayor inhibición talámica y menor estimulación cortical.","Correcta. Los núcleos basales regulan el movimiento; el desbalance inhibitorio produce hipocinesia."],
+["Aumento de la vía directa, con exceso de estimulación cortical.","Incorrecta. Eso produciría hipercinesias."],
+["Pérdida de modulación inhibitoria sobre los reflejos medulares.","Incorrecta. Ese es el mecanismo de los signos de MNS."],
+["Denervación de la musculatura esquelética.","Incorrecta. Ese es el mecanismo de los signos de MNI."]]}
+],
+open:{q:"Justifica por qué este cuadro corresponde a un síndrome extrapiramidal hipocinético y no a un síndrome de MNS ni a un síndrome cerebeloso.",
+model:"Es un síndrome extrapiramidal hipocinético (parkinsonismo): presenta bradicinesia, rigidez independiente de la velocidad, temblor de reposo que cede con el movimiento, marcha a pasos cortos y voz baja y monótona. No es MNS porque los reflejos son normales, no hay Babinski y el aumento del tono no es velocidad-dependiente (no es espasticidad). No es cerebeloso porque el temblor es de reposo y no de intención, y no hay dismetría ni disdiadococinesia. El mecanismo es la degeneración dopaminérgica de la sustancia negra pars compacta, que desbalancea las vías directa e indirecta.",
+rubric:["Identifica bradicinesia, rigidez y temblor de reposo.","Diferencia rigidez de espasticidad (dependencia de la velocidad) y descarta MNS.","Diferencia temblor de reposo de temblor de intención y descarta síndrome cerebeloso.","Menciona la sustancia negra o el déficit de dopamina como mecanismo."]}},
+
+{title:"Choca con todo a ambos lados",v:"Daniela, 38 años, relata que hace meses “choca” con personas y objetos por ambos costados y tiene cefaleas frecuentes. Lee la tabla de Snellen completa con cada ojo. En la exploración por confrontación, al tapar cada ojo, no detecta los dedos del examinador en el campo temporal; los campos nasales están conservados.",
+items:[
+{q:"¿Cómo se denomina el defecto campimétrico?",o:[
+["Hemianopsia heterónima bitemporal.","Correcta. Compromete mitades distintas en cada ojo: el campo temporal derecho y el temporal izquierdo."],
+["Hemianopsia homónima derecha.","Incorrecta. La homónima compromete el mismo lado del campo en ambos ojos."],
+["Cuadrantopsia homónima superior.","Incorrecta. Comprometería solo un cuadrante, del mismo lado en ambos ojos."],
+["Amaurosis bilateral.","Incorrecta. La amaurosis es pérdida completa de visión, y la paciente tiene agudeza normal."]]},
+{q:"¿Dónde se localiza la lesión?",o:[
+["En el quiasma óptico.","Correcta. Ahí se cruzan las fibras nasales, que perciben los campos temporales."],
+["En el nervio óptico derecho.","Incorrecta. La lesión prequiasmática produce amaurosis del ojo homolateral."],
+["En la cintilla óptica izquierda.","Incorrecta. Produciría hemianopsia homónima derecha."],
+["En la corteza occipital (AB 17).","Incorrecta. La lesión retroquiasmática u occipital produce defectos homónimos."]]},
+{q:"Si la agudeza visual es normal, ¿por qué igual existe una alteración?",o:[
+["Porque una agudeza visual conservada no excluye un defecto del campo visual.","Correcta. Agudeza y campo visual son funciones distintas del II par y deben explorarse por separado."],
+["Porque la tabla de Snellen solo evalúa la visión de colores.","Incorrecta. La visión de colores se evalúa con las tablas de Ishihara."],
+["Porque la tabla de Snellen evalúa la visión de cerca a 30 cm.","Incorrecta. Snellen evalúa la visión lejana; la de Jaeger, la cercana."],
+["Porque la cefalea altera la agudeza visual.","Incorrecta. No es la explicación del hallazgo."]]},
+{q:"¿Qué examen permite caracterizar con mayor precisión el defecto?",o:[
+["La campimetría de Goldmann.","Correcta. Es el examen más preciso del campo visual; la confrontación es solo un tamizaje."],
+["Las tablas de Ishihara.","Incorrecta. Evalúan discromatopsias."],
+["La prueba de Rinne.","Incorrecta. Explora la audición (VIII)."],
+["El reflejo corneal.","Incorrecta. Explora el V (aferencia) y el VII (eferencia)."]]}
+],
+open:{q:"Explica por qué una lesión en el quiasma produce pérdida de ambos campos temporales y por qué esto no ocurre en una lesión de la cintilla óptica.",
+model:"En el quiasma se cruzan las fibras nasales de cada retina, y las fibras nasales perciben el campo temporal. Una lesión quiasmática central (por ejemplo, un adenoma hipofisario) compromete esas fibras de ambos ojos y produce una hemianopsia heterónima bitemporal. En la cintilla (retroquiasmática) ya viajan juntas las fibras que representan el mismo hemicampo de ambos ojos, por eso su lesión produce una hemianopsia homónima contralateral. La agudeza conservada no excluye el defecto de campo.",
+rubric:["Explica que en el quiasma se cruzan las fibras nasales.","Relaciona las fibras nasales con la percepción del campo temporal.","Contrasta con la lesión retroquiasmática (hemianopsia homónima contralateral).","Menciona que la agudeza normal no descarta un defecto de campo, o sugiere una causa (por ejemplo, tumor hipofisario)."]}},
+
+{title:"No puede cerrar el ojo",v:"Jorge, 55 años, despierta hace 2 días sin poder cerrar el ojo derecho. Al examen no arruga la frente a derecha, no logra cerrar el párpado derecho y la comisura labial derecha está caída. Al comer, los alimentos se le quedan entre la mejilla y la encía derecha, y se le escapa líquido por la comisura. Refiere ojo derecho seco y que la comida le “sabe distinto” en la parte anterior de la lengua. El resto del examen neurológico es normal.",
+items:[
+{q:"¿Cuál es el hallazgo que define el tipo de parálisis facial?",o:[
+["El compromiso de toda la hemicara derecha, incluida la frente.","Correcta. Cuando se compromete la frente, la parálisis facial es periférica."],
+["La caída de la comisura labial.","Incorrecta. Aparece tanto en la parálisis central como en la periférica."],
+["La edad del paciente.","Incorrecta. No diferencia el tipo de lesión."],
+["La rapidez de instalación.","Incorrecta. La forma de inicio no define si la lesión es central o periférica."]]},
+{q:"¿Dónde se localiza la lesión?",o:[
+["En el nervio facial derecho (lesión periférica, MNI).","Correcta. Compromete toda la musculatura facial del lado afectado, además de las funciones lagrimal y gustativa."],
+["En la corteza motora izquierda.","Incorrecta. Daría una parálisis facial central, que respeta la frente."],
+["En el trigémino derecho.","Incorrecta. El V es sensitivo de la cara y motor de la masticación; no cierra el párpado ni mueve la comisura."],
+["En el hipogloso derecho.","Incorrecta. El XII mueve la lengua."]]},
+{q:"La alteración del gusto en los 2/3 anteriores de la lengua se explica porque:",o:[
+["El VII conduce el gusto de los 2/3 anteriores de la lengua.","Correcta. Su compromiso produce disgeusia en esa zona."],
+["El IX conduce el gusto de los 2/3 anteriores.","Incorrecta. El IX conduce el gusto del tercio posterior."],
+["El V conduce el gusto de toda la lengua.","Incorrecta. El V aporta la sensibilidad general de los 2/3 anteriores, no el gusto."],
+["El XII conduce el gusto lingual.","Incorrecta. El XII es exclusivamente motor."]]},
+{q:"¿Qué alteración deglutoria es esperable?",o:[
+["Alteración de la etapa preparatoria oral: reducido cierre labial y tensión bucal, con escape anterior y residuo en el vestíbulo.","Correcta. El VII controla el esfínter labial y el buccinador participa en la tensión bucal."],
+["Ausencia del reflejo deglutorio faríngeo.","Incorrecta. El reflejo faríngeo depende del IX y el X; no se espera en una lesión aislada del VII."],
+["Disfunción del esfínter esofágico inferior.","Incorrecta. Corresponde a la etapa esofágica, que no depende del VII."],
+["Imposibilidad de masticar por debilidad del masetero.","Incorrecta. El masetero depende del V."]]}
+],
+open:{q:"Justifica por qué se trata de una parálisis facial periférica y no central, e indica qué consecuencias funcionales esperas para la alimentación.",
+model:"Es periférica porque compromete toda la hemicara derecha, incluida la frente y el cierre palpebral. En la parálisis central se respeta el segmento superior, que tiene inervación bilateral. También se alteran funciones del nervio que no aparecen en una lesión central típica: ojo seco (glándula lagrimal) y gusto de los 2/3 anteriores. En la alimentación se espera un reducido cierre labial con escape anterior de líquidos y una tensión bucal disminuida, con residuos en el vestíbulo derecho (etapa preparatoria oral).",
+rubric:["Señala el compromiso de la frente o del cierre palpebral como criterio de lesión periférica.","Explica la inervación bilateral del segmento superior en la lesión central.","Menciona el gusto de los 2/3 anteriores y/o la función lagrimal del VII.","Describe el impacto en la etapa preparatoria oral (cierre labial, escape, residuo vestibular)."]}}
+]});
+
+// UNIDAD 2 — la alternativa correcta SIEMPRE es la primera (índice 0)
+UNITS.push({
+id:"u2",
+num:"Unidad 2",
+title:"Trastornos del desarrollo en niños y adolescentes",
+topics:["RPM, RGD y discapacidad intelectual","TEA, TDAH y trastornos específicos del aprendizaje","Vigilancia del desarrollo psicomotor"],
+questions:[
+// ---------- FÁCILES ----------
+{d:1,t:"RPM / DI",q:"¿Qué criterio se utiliza para diagnosticar retraso del desarrollo psicomotor (RPM)?",o:[
+["Un rendimiento de 2 desviaciones estándar bajo lo esperado en al menos dos áreas del desarrollo.","Correcta. Es el criterio entregado en clase: la secuencia lenta para la edad debe afectar al menos dos áreas."],
+["Un CI menor a 70 medido con WISC-V.","Incorrecta. Ese es un criterio de discapacidad intelectual y requiere edades en que el CI es medible (WISC-V: 6 a 16 años)."],
+["El retraso en un único hito motor, como la marcha.","Incorrecta. Un hito aislado puede ser una variante normal; el RPM exige compromiso de al menos dos áreas."],
+["La pérdida de habilidades ya adquiridas.","Incorrecta. La regresión es un signo de alarma distinto (por ejemplo, en el síndrome de Rett); no define al RPM."]]},
+
+{d:1,t:"RPM / DI",q:"Según la definición de Luckasson y cols. (2002), la discapacidad intelectual comienza:",o:[
+["Antes de los 18 años.","Correcta. Las limitaciones del funcionamiento intelectual y de la conducta adaptativa deben manifestarse durante el período del desarrollo."],
+["Antes de los 3 años.","Incorrecta. Puede detectarse antes de los 3 años, pero el criterio de inicio es antes de los 18."],
+["En cualquier momento de la vida.","Incorrecta. Si el déficit aparece en la adultez se habla de deterioro adquirido, no de DI."],
+["Después de la escolarización.","Incorrecta. No se exige escolarización; se exige que el inicio ocurra en el período del desarrollo."]]},
+
+{d:1,t:"RPM / DI",q:"¿Qué rango de CI corresponde a discapacidad intelectual leve?",o:[
+["69 – 50.","Correcta. Según la tabla de clase: DI leve 69–50, moderada 49–35, severa 34–20 y profunda bajo 20."],
+["79 – 70.","Incorrecta. Ese rango corresponde a limítrofe."],
+["49 – 35.","Incorrecta. Ese rango corresponde a DI moderada."],
+["89 – 80.","Incorrecta. Ese rango corresponde a normal lento."]]},
+
+{d:1,t:"RPM / DI",q:"¿Qué profesional es el competente para el proceso de evaluación diagnóstica del CI?",o:[
+["El psicólogo.","Correcta. Aplica instrumentos válidos, confiables y estandarizados, como WISC o WAIS."],
+["El fonoaudiólogo.","Incorrecta. El fonoaudiólogo evalúa lenguaje y comunicación, y aporta a la conducta adaptativa, pero no mide el CI."],
+["El terapeuta ocupacional.","Incorrecta. Contribuye en la evaluación de habilidades prácticas y AVD, no en el CI."],
+["El docente de aula.","Incorrecta. Aporta observación en contexto, pero no aplica pruebas de inteligencia."]]},
+
+{d:1,t:"RPM / DI",q:"¿Qué cuadro se asocia a trisomía 21, hipotonía, cardiopatías congénitas y pliegue palmar único?",o:[
+["Síndrome de Down.","Correcta. Además se asocia a DI, anomalías intestinales e hipoacusia."],
+["Síndrome de Pierre Robin.","Incorrecta. Se caracteriza por micrognatia, glosoptosis y paladar hendido."],
+["Síndrome de Angelman.","Incorrecta. Se debe a la pérdida de expresión del gen materno UBE3A."],
+["Síndrome de Rett.","Incorrecta. Se asocia al gen MECP2 del cromosoma X, en niñas, con regresión."]]},
+
+{d:1,t:"RPM / DI",q:"¿Qué característica corresponde al síndrome de Rett?",o:[
+["Afecta principalmente a niñas, no es visible al nacer y se manifiesta entre el 1.º y el 2.º año (gen MECP2, cromosoma X).","Correcta. Es progresivo, con deterioro cognitivo, conductas similares al TEA, convulsiones y marcha atáxica."],
+["Es una trisomía del cromosoma 21.","Incorrecta. Eso es el síndrome de Down."],
+["Se produce por un desarrollo defectuoso del primer arco branquial.","Incorrecta. Eso es el síndrome de Pierre Robin."],
+["Es más frecuente en varones y se evidencia al nacer.","Incorrecta. Rett afecta a niñas y no es visible al nacimiento."]]},
+
+{d:1,t:"TEA / TDAH / TEAp",q:"¿Qué caracteriza al trastorno del espectro autista (TEA)?",o:[
+["Interacción social disminuida, deficiencias en la comunicación verbal y no verbal, y conductas repetitivas con intereses restringidos.","Correcta. Es una afección del neurodesarrollo multidimensional (Alcalá y Ochoa, 2022)."],
+["Dificultad aislada en la lectura con inteligencia normal.","Incorrecta. Eso describe un trastorno específico del aprendizaje con dificultad en la lectura."],
+["Inatención e hiperactividad sin alteración de la interacción social.","Incorrecta. Eso orienta a TDAH."],
+["Pérdida de audición que retrasa el lenguaje.","Incorrecta. Es una causa sensorial de retraso del lenguaje, no TEA."]]},
+
+{d:1,t:"TEA / TDAH / TEAp",q:"Un niño que lee “sol” cuando la palabra escrita es “luna” comete un error característico de:",o:[
+["Dislexia profunda.","Correcta. Es el trastorno lector más severo: no lee pseudopalabras ni palabras conocidas y comete errores semánticos."],
+["Dislexia superficial.","Incorrecta. Su dificultad principal está en las palabras irregulares y los homófonos."],
+["Dislexia fonológica.","Incorrecta. Falla en las pseudopalabras y las palabras poco familiares, con errores mayoritariamente visuales."],
+["Discalculia.","Incorrecta. Es un trastorno del aprendizaje con dificultad matemática."]]},
+
+{d:1,t:"Vigilancia del DPM",q:"Según Álvarez y cols. (2009), el “retraso” del desarrollo se refiere a:",o:[
+["Una demora o lentitud en la secuencia normal de adquisición de hitos.","Correcta. En el retraso no hay nada intrínsecamente anormal; el niño se comporta como uno menor."],
+["Un patrón intrínsecamente anormal para cualquier edad.","Incorrecta. Eso define al trastorno del desarrollo (su paradigma es el autismo)."],
+["Un diagnóstico definitivo que se mantiene de por vida.","Incorrecta. El retraso es un diagnóstico temporal."],
+["La pérdida de hitos ya adquiridos.","Incorrecta. Eso es regresión, no retraso."]]},
+
+{d:1,t:"RPM / DI",q:"¿Qué instrumento evalúa el CI y las habilidades cognitivas entre los 6 y los 16 años?",o:[
+["WISC-V (Escala de inteligencia de Wechsler para niños).","Correcta. Es la escala de inteligencia para ese rango etario."],
+["Escala Bayley.","Incorrecta. Evalúa el desarrollo cognitivo, motor y del lenguaje entre 1 y 42 meses."],
+["Escala de Conners.","Incorrecta. Identifica problemas de conducta, atención e hiperactividad desde los 6 años."],
+["Test de Denver.","Incorrecta. Evalúa el desarrollo motor, de lenguaje, social y adaptativo hasta los 6 años."]]},
+
+// ---------- INTERMEDIAS ----------
+{d:2,t:"RPM / DI",q:"La credulidad, la ingenuidad y el seguimiento de reglas forman parte de las habilidades adaptativas:",o:[
+["Sociales.","Correcta. Las habilidades sociales incluyen relaciones interpersonales, responsabilidad, autoestima, credulidad, ingenuidad y seguimiento de reglas y leyes."],
+["Conceptuales.","Incorrecta. Las conceptuales incluyen lenguaje, lectoescritura, concepto de dinero y direcciones personales."],
+["Prácticas.","Incorrecta. Las prácticas incluyen AVD (comida, aseo, vestuario), AIVD y actividades ocupacionales."],
+["Ejecutivas.","Incorrecta. No es una de las tres categorías de conducta adaptativa (conceptuales, sociales y prácticas)."]]},
+
+{d:2,t:"RPM / DI",q:"¿Cómo se distribuye la discapacidad intelectual según su severidad?",o:[
+["Leve 85%, moderada 10%, severa 4% y profunda 1%.","Correcta. La gran mayoría se encuentra en el rango leve."],
+["Leve 10%, moderada 85%, severa 4% y profunda 1%.","Incorrecta. La forma más frecuente es la leve, no la moderada."],
+["Distribución pareja: 25% en cada grado.","Incorrecta. La distribución es claramente asimétrica a favor del grado leve."],
+["Profunda 50% y el resto repartido.","Incorrecta. La DI profunda es la menos frecuente (1%)."]]},
+
+{d:2,t:"RPM / DI",q:"Un recién nacido presenta micrognatia, glosoptosis (lengua desplazada hacia la faringe), paladar hendido y compromiso respiratorio. ¿Qué síndrome sugiere?",o:[
+["Síndrome de Pierre Robin.","Correcta. Se debe a un desarrollo defectuoso del primer arco branquial; puede asociarse a atresia coanal."],
+["Síndrome de Down.","Incorrecta. Presenta hipotonía, cardiopatías y pliegue palmar único, no esta tríada."],
+["Síndrome de Angelman.","Incorrecta. Se asocia a prognatismo (no a micrognatia), epilepsia y microcefalia."],
+["Síndrome de Rett.","Incorrecta. No es visible al nacer y se manifiesta con regresión entre el 1.º y el 2.º año."]]},
+
+{d:2,t:"RPM / DI",q:"¿Qué combinación es característica del síndrome de Angelman?",o:[
+["Mutación o falta de expresión del gen materno UBE3A, con retraso del DPM, epilepsia, prognatismo y microcefalia.","Correcta. También presenta estrabismo, rigidez en la marcha y alteraciones deglutorias; inicia antes de los 3 años."],
+["Gen MECP2 del cromosoma X, solo en niñas, con regresión tras un desarrollo normal.","Incorrecta. Eso corresponde al síndrome de Rett."],
+["Trisomía 21 con cardiopatía congénita.","Incorrecta. Eso corresponde al síndrome de Down."],
+["Micrognatia y paladar hendido.","Incorrecta. Eso corresponde al síndrome de Pierre Robin."]]},
+
+{d:2,t:"TEA / TDAH / TEAp",q:"En el modelo dual de lectura, ¿qué caracteriza a la vía subléxica?",o:[
+["Transforma cada grafema en fonema de forma serial; es más lenta, pero permite leer cualquier palabra, incluidas las pseudopalabras.","Correcta. Se activa sobre todo en palabras de baja frecuencia o desconocidas."],
+["Reconoce la palabra de forma directa a partir del léxico ortográfico.","Incorrecta. Eso describe la vía léxica, más rápida, para palabras de alta frecuencia."],
+["Distribuye el léxico en conexiones entre ortografía, fonología y semántica.","Incorrecta. Eso describe el modelo conexionista (de triángulo)."],
+["Solo permite leer palabras irregulares.","Incorrecta. Las palabras irregulares requieren la vía léxica, porque no se ajustan a las reglas grafema-fonema."]]},
+
+{d:2,t:"TEA / TDAH / TEAp",q:"Un niño lee bien palabras conocidas y desconocidas, pero lee “Ollibood” en vez de “Hollywood” y confunde “tuvo” con “tubo”. Corresponde a:",o:[
+["Dislexia superficial.","Correcta. Tiene graves dificultades con las palabras irregulares y los homófonos porque depende de la conversión grafema-fonema (vía léxica afectada)."],
+["Dislexia fonológica.","Incorrecta. En ella falla la lectura de pseudopalabras y palabras poco familiares, no de las irregulares."],
+["Dislexia profunda.","Incorrecta. En ella no se leen ni pseudopalabras ni palabras conocidas, y aparecen errores semánticos."],
+["Lectura normal.","Incorrecta. La dificultad sistemática con irregulares y homófonos no es esperable."]]},
+
+{d:2,t:"TEA / TDAH / TEAp",q:"En el TDAH, el bajo peso al nacer, la exposición a tóxicos durante el embarazo y la negligencia corresponden a factores:",o:[
+["Ambientales.","Correcta. La clase distingue factores temperamentales, ambientales y genéticos."],
+["Temperamentales.","Incorrecta. El factor temperamental es una menor inhibición conductual (mayor esfuerzo por controlarse)."],
+["Genéticos.","Incorrecta. El factor genético se refiere a la herencia."],
+["Protectores.","Incorrecta. Son factores de riesgo, no protectores."]]},
+
+{d:2,t:"Vigilancia del DPM",q:"¿Cuál es la diferencia entre una herramienta de cribado y una de evaluación del desarrollo?",o:[
+["El cribado detecta niños de riesgo; la evaluación identifica trastornos específicos en los niños detectados.","Correcta. Son etapas distintas: primero se detecta y luego se diagnostica."],
+["El cribado entrega el diagnóstico definitivo; la evaluación solo orienta.","Incorrecta. Es al revés."],
+["Ambas son sinónimos.","Incorrecta. El artículo enfatiza que deben distinguirse."],
+["La evaluación solo se usa en mayores de 6 años.","Incorrecta. Hay herramientas de evaluación desde edades tempranas (por ejemplo, Bayley)."]]},
+
+{d:2,t:"Vigilancia del DPM",q:"Según la Academia Americana de Pediatría, ¿cuándo se recomienda aplicar un cribado del desarrollo con una herramienta estandarizada?",o:[
+["A los 9, 18 y 24 o 30 meses, con un cribado adicional de autismo a los 18 meses.","Correcta. Es el algoritmo de vigilancia y cribado propuesto por la AAP."],
+["Solo cuando los padres manifiestan preocupación.","Incorrecta. Se recomienda un cribado sistemático a todos los niños, no solo ante preocupación."],
+["Únicamente al ingresar al colegio.","Incorrecta. Esperar a la escolarización retrasa la detección precoz."],
+["Cada mes durante el primer año y luego no más.","Incorrecta. No corresponde a la recomendación descrita."]]},
+
+{d:2,t:"Vigilancia del DPM",q:"Intervenir en un niño que ya presenta retraso del desarrollo para mejorar su funcionamiento y disminuir el grado de retraso corresponde a:",o:[
+["Prevención secundaria.","Correcta. Actúa sobre niños con retraso ya presente."],
+["Prevención primaria.","Incorrecta. Actúa sobre niños de riesgo biológico o social, reduciendo los factores de riesgo."],
+["Tratamiento compensador.","Incorrecta. Se dirige a discapacidades establecidas (por ejemplo, Down o PCI) para mejorar la calidad de vida."],
+["Cribado universal.","Incorrecta. El cribado es detección, no intervención."]]},
+
+// ---------- DIFÍCILES ----------
+{d:3,t:"Vigilancia del DPM",q:"¿Por qué se recomienda no usar el término “retraso del desarrollo” más allá de los 3, o como mucho los 5 años?",o:[
+["Porque es un diagnóstico temporal y a esa edad ya pueden aplicarse tests que miden la capacidad intelectual.","Correcta. El retraso se resuelve hacia la normalidad o se precisa como otro diagnóstico (por ejemplo, DI)."],
+["Porque después de los 5 años el desarrollo deja de evaluarse.","Incorrecta. El seguimiento continúa; lo que cambia es la posibilidad de medir el CI."],
+["Porque el retraso siempre se resuelve antes de los 5 años.","Incorrecta. No siempre se resuelve; puede derivar en DI u otra patología."],
+["Porque la ley lo prohíbe.","Incorrecta. Es una recomendación clínica, no una prohibición legal."]]},
+
+{d:3,t:"Vigilancia del DPM",q:"Un niño adquiere hitos fuera de la secuencia esperada, con un patrón cualitativamente anormal para cualquier edad. Esto se define como:",o:[
+["Trastorno del desarrollo, cuyo paradigma es el autismo.","Correcta. A diferencia del retraso, el trastorno implica una alteración de la esencia o del patrón del desarrollo."],
+["Retraso simple del desarrollo.","Incorrecta. En el retraso la secuencia es normal, aunque lenta."],
+["Retraso global del desarrollo.","Incorrecta. El RGD indica retraso en dos o más áreas, pero mantiene la lógica de lentitud."],
+["Variante normal del desarrollo.","Incorrecta. Una variante normal no altera la secuencia ni la calidad de los hitos."]]},
+
+{d:3,t:"Vigilancia del DPM",q:"En el estudio de Navarra, el 27% de los niños con problemas del desarrollo no tenía factores de riesgo, y también hubo niños de ese grupo que evolucionaron a patología. ¿Qué conclusión se desprende?",o:[
+["La vigilancia del desarrollo debe ser universal, independiente de la presencia de factores de riesgo.","Correcta. Es una de las conclusiones centrales del artículo."],
+["Solo deben vigilarse los niños prematuros o de bajo peso.","Incorrecta. Se perderían niños sin factores de riesgo que igual desarrollan patología."],
+["Los factores de riesgo no tienen relación con el desarrollo.","Incorrecta. El 73% sí tenía factores de riesgo; estos importan, pero no bastan para seleccionar a quién vigilar."],
+["La Atención Temprana no tiene efecto.","Incorrecta. Los metaanálisis muestran un efecto positivo, aunque moderado."]]},
+
+{d:3,t:"TEA / TDAH / TEAp",q:"Un niño lee bien palabras frecuentes, falla con pseudopalabras y palabras de baja frecuencia, y lee “mancha” por “marcha”. ¿Qué vía está alterada?",o:[
+["La vía subléxica (conversión grafema-fonema): dislexia fonológica.","Correcta. Depende de la vía léxica, por lo que falla en lo que no está almacenado en el léxico ortográfico."],
+["La vía léxica: dislexia superficial.","Incorrecta. En la superficial se leen bien las pseudopalabras y fallan las irregulares."],
+["Ambas vías por igual, con errores semánticos: dislexia profunda.","Incorrecta. No se describen errores semánticos ni falla con palabras conocidas."],
+["Ninguna; es un problema visual periférico.","Incorrecta. El efecto de frecuencia y la falla con pseudopalabras apuntan a un procesamiento lector, no a la agudeza visual."]]},
+
+{d:3,t:"TEA / TDAH / TEAp",q:"¿Qué diferencia al modelo conexionista (de triángulo) del modelo dual de lectura?",o:[
+["En el conexionista, el léxico está distribuido en las conexiones entre ortografía, fonología y semántica, sin un lugar definido.","Correcta. Es un modelo interactivo; las palabras frecuentes se procesan antes porque ya están en la red."],
+["El conexionista propone dos rutas independientes: léxica y subléxica.","Incorrecta. Eso es el modelo dual."],
+["El conexionista no considera la semántica.","Incorrecta. La semántica es uno de sus tres dominios."],
+["En el conexionista, las palabras frecuentes se procesan más lento.","Incorrecta. Se procesan antes."]]},
+
+{d:3,t:"RPM / DI",q:"Respecto del desarrollo lingüístico-comunicativo en la DI, ¿qué afirmación es correcta?",o:[
+["En la DI leve y moderada se sigue la secuencia normal, pero más lenta; en la severa y profunda los procesos de adquisición son distintos.","Correcta. Además, el desarrollo es disarmónico, hay diferencias interindividuales y algunos aspectos quedan incompletos en la adultez."],
+["En todos los grados la secuencia es distinta a la de la población normal.","Incorrecta. En los grados leve y moderado la secuencia se conserva."],
+["En la DI leve el lenguaje se desarrolla de forma armónica y completa.","Incorrecta. Se describe un desarrollo disarmónico y aspectos incompletos."],
+["Los aspectos cognitivos y sociales no influyen en el rendimiento lingüístico.","Incorrecta. Sí influyen en el rendimiento global."]]},
+
+{d:3,t:"RPM / DI",q:"Un niño de 3 años presenta retraso en las áreas motora, de lenguaje y social. ¿Cuál es el diagnóstico más prudente en este momento?",o:[
+["Retraso global del desarrollo, con seguimiento, porque a esa edad el CI aún no puede medirse con confiabilidad.","Correcta. El retraso es un diagnóstico temporal; la DI requiere una medición válida del CI y de la conducta adaptativa."],
+["Discapacidad intelectual moderada.","Incorrecta. Sería prematuro sin una medición estandarizada válida del CI."],
+["Trastorno específico del aprendizaje.","Incorrecta. Exige escolarización y afecta habilidades académicas específicas."],
+["Desarrollo normal; no requiere acción.","Incorrecta. El compromiso de varias áreas es un signo de alarma que requiere intervención temprana."]]},
+
+{d:3,t:"Vigilancia del DPM",q:"Sobre los falsos positivos de los tests de cribado, el artículo plantea que:",o:[
+["Cerca del 70% de los falsos positivos puntúa bajo el percentil 25 en variables predictoras del éxito escolar, por lo que igual se benefician.","Correcta. Son un grupo de riesgo; la sobrederivación no sería un problema real."],
+["Los falsos positivos justifican no usar herramientas de cribado.","Incorrecta. El artículo argumenta lo contrario."],
+["Los falsos positivos son niños con desarrollo superior al promedio.","Incorrecta. Tienden a puntuar bajo en inteligencia, lenguaje, conducta adaptativa o rendimiento académico."],
+["Los falsos positivos no existen en los tests validados.","Incorrecta. La sensibilidad y la especificidad rondan el 70–80%, así que existen."]]},
+
+{d:3,t:"Vigilancia del DPM",q:"¿Qué afirmación sobre las herramientas de cribado es correcta según el artículo?",o:[
+["La Canadian Guide recomienda en contra del test de Denver, y en España se aconseja difundir la escala Haizea-Llevant.","Correcta. Además, se recomienda usar instrumentos validados para la población de referencia."],
+["El test de Denver es el instrumento con mejor sensibilidad y especificidad.","Incorrecta. Su sensibilidad (56–83%) y especificidad (43–80%) son de las más bajas de la tabla."],
+["Antes de los 2 años, los tests tienen un fuerte valor predictivo para cualquier retraso.","Incorrecta. Solo predicen con fuerza en retrasos severos y profundos."],
+["El M-CHAT se usa para el CI entre 6 y 16 años.","Incorrecta. El M-CHAT es un cuestionario para padres de cribado de autismo entre 16 y 48 meses."]]},
+
+{d:3,t:"Vigilancia del DPM",q:"¿Cuál de los siguientes es un factor de riesgo BIOLÓGICO de recién nacido de riesgo neurológico, según el Libro Blanco de la Atención Temprana?",o:[
+["Apgar menor a 7 a los 5 minutos.","Correcta. El criterio es Apgar menor a 3 al minuto o menor a 7 a los 5 minutos."],
+["Madre adolescente.","Incorrecta. Es un factor de riesgo social, no biológico."],
+["Peso de nacimiento de 2.300 g con edad gestacional de 38 semanas.","Incorrecta. El criterio es un peso menor a 1.500 g, menor al p10, o una edad gestacional menor a 32 semanas."],
+["Familia con dificultades económicas acusadas.","Incorrecta. La deprivación económica acusada es un factor de riesgo social."]]}
+],
+cases:[
+{title:"No responde a su nombre",v:"Agustín, 2 años 6 meses, es traído porque “habla poco y vive en su mundo”. Casi no responde cuando lo llaman por su nombre y no señala para mostrar cosas. Repite frases de dibujos animados fuera de contexto. Pasa largos ratos alineando autos por color y presenta crisis intensas si cambian el camino al jardín. Su desarrollo motor es adecuado y la audición fue evaluada como normal.",
+items:[
+{q:"¿Qué hallazgos son nucleares para la sospecha diagnóstica?",o:[
+["Déficit de comunicación e interacción social, junto con conductas repetitivas e inflexibilidad.","Correcta. Ambos dominios son necesarios para sospechar TEA."],
+["El desarrollo motor adecuado.","Incorrecta. Es un dato a favor de que no se trata de un retraso global, pero no define el cuadro."],
+["La audición normal.","Incorrecta. Descarta una causa sensorial, pero no es un hallazgo nuclear."],
+["La edad de 2 años y medio.","Incorrecta. La edad no define el diagnóstico."]]},
+{q:"¿Cuál es la hipótesis diagnóstica más probable?",o:[
+["Trastorno del espectro autista.","Correcta. Combina compromiso socio-comunicativo, ecolalia diferida, intereses restringidos y rigidez ante los cambios."],
+["Retraso simple del lenguaje.","Incorrecta. En el retraso simple la interacción social y la intención comunicativa están conservadas."],
+["TDAH.","Incorrecta. El TDAH no explica la falta de atención conjunta ni las conductas repetitivas e inflexibles."],
+["Hipoacusia.","Incorrecta. La audición es normal."]]},
+{q:"¿Por qué se considera un TRASTORNO y no un retraso del desarrollo?",o:[
+["Porque el patrón es cualitativamente anormal (no está en la secuencia esperada), no solo más lento.","Correcta. El paradigma del trastorno del desarrollo es el autismo."],
+["Porque hay compromiso de dos o más áreas.","Incorrecta. Eso define el retraso global, no la diferencia entre retraso y trastorno."],
+["Porque el niño tiene más de 2 años.","Incorrecta. La edad no diferencia retraso de trastorno."],
+["Porque el desarrollo motor es normal.","Incorrecta. No es el criterio diferenciador."]]},
+{q:"¿Qué conducta es la más adecuada?",o:[
+["Aplicar un cribado específico de autismo (M-CHAT, 16–48 meses) y derivar a evaluación multidisciplinaria e intervención temprana.","Correcta. El cribado no diagnostica, pero orienta la derivación oportuna."],
+["Esperar a los 5 años para ver si mejora.","Incorrecta. Retrasa la intervención temprana, que mejora el pronóstico."],
+["Aplicar el WISC-V para medir el CI.","Incorrecta. El WISC-V es para niños de 6 a 16 años."],
+["Aplicar la escala de Conners.","Incorrecta. Evalúa conducta y atención desde los 6 años; no es el cribado adecuado aquí."]]}
+],
+open:{q:"Justifica por qué este cuadro corresponde a TEA y no a un retraso simple del lenguaje ni a una hipoacusia.",
+model:"Corresponde a una sospecha de TEA porque presenta compromiso de la comunicación e interacción social (no responde a su nombre, no señala para compartir, ecolalia diferida sin función comunicativa) junto con conductas repetitivas e intereses restringidos (alinear autos, rigidez ante los cambios). No es un retraso simple del lenguaje: en él la intención comunicativa y la reciprocidad social están conservadas y el desarrollo es solo más lento, mientras que aquí el patrón es cualitativamente distinto. No es una hipoacusia porque la audición es normal y la hipoacusia no explica las conductas repetitivas.",
+rubric:["Identifica el déficit socio-comunicativo (respuesta al nombre, señalar, ecolalia).","Identifica las conductas repetitivas e inflexibilidad.","Distingue trastorno (patrón cualitativamente anormal) de retraso (lentitud).","Descarta hipoacusia y/o propone cribado y derivación oportuna."]}},
+
+{title:"Lee “casa”, pero no “tefo”",v:"Benjamín, 8 años, cursa 3.º básico. Su profesora nota que lee bien palabras que ve con frecuencia (“casa”, “mamá”, “perro”), pero se bloquea con palabras nuevas y con pseudopalabras (“tefo”, “blamu”). Comete errores como leer “carta” por “cartón” o “mancha” por “marcha”. Su comprensión oral, su razonamiento y sus matemáticas son adecuados para su edad. Audición y visión normales.",
+items:[
+{q:"¿Qué hallazgo es el más característico del cuadro?",o:[
+["La falla en pseudopalabras y palabras de baja frecuencia, con buena lectura de palabras frecuentes.","Correcta. Refleja un efecto de frecuencia y la dependencia de la vía léxica."],
+["Las matemáticas adecuadas.","Incorrecta. Ayuda a especificar que la dificultad es lectora, pero no caracteriza el subtipo."],
+["La audición normal.","Incorrecta. Descarta una causa sensorial; no es lo característico."],
+["La edad del niño.","Incorrecta. No es un hallazgo diagnóstico."]]},
+{q:"¿Cuál es la hipótesis diagnóstica?",o:[
+["Trastorno específico del aprendizaje con dificultad en la lectura: dislexia fonológica.","Correcta. Afecta la vía subléxica, con errores mayoritariamente visuales."],
+["Dislexia superficial.","Incorrecta. En ella las pseudopalabras se leen bien y fallan las irregulares y los homófonos."],
+["Dislexia profunda.","Incorrecta. En ella fallan también las palabras conocidas y hay errores semánticos."],
+["Discapacidad intelectual leve.","Incorrecta. Su razonamiento y su rendimiento en otras áreas son adecuados."]]},
+{q:"¿Qué tarea permite diferenciar mejor la dislexia fonológica de la superficial?",o:[
+["Comparar la lectura de pseudopalabras con la de palabras irregulares u homófonos.","Correcta. La fonológica falla en pseudopalabras; la superficial, en irregulares y homófonos."],
+["Evaluar solo la velocidad lectora de un texto.","Incorrecta. Es una medida inespecífica, que no diferencia el subtipo."],
+["Aplicar la escala Bayley.","Incorrecta. Es para menores de 42 meses."],
+["Evaluar el cálculo mental.","Incorrecta. No discrimina entre subtipos de dislexia."]]},
+{q:"¿Qué condición debe descartarse para hablar de un trastorno ESPECÍFICO del aprendizaje?",o:[
+["Discapacidad intelectual y alteraciones sensoriales que expliquen mejor la dificultad.","Correcta. La especificidad implica que la dificultad no se explica por un déficit global ni sensorial."],
+["Que el niño tenga hermanos.","Incorrecta. No es pertinente."],
+["Que le gusten las matemáticas.","Incorrecta. No es pertinente."],
+["Que asista a un colegio particular.","Incorrecta. El tipo de colegio no define el diagnóstico."]]}
+],
+open:{q:"Justifica por qué se trata de una dislexia fonológica y no de una dislexia superficial ni profunda. Usa el modelo dual de lectura.",
+model:"Según el modelo dual, la vía léxica reconoce palabras almacenadas (frecuentes) y la subléxica convierte grafemas en fonemas para leer palabras nuevas y pseudopalabras. Benjamín lee bien las palabras frecuentes (vía léxica conservada) y falla en pseudopalabras y palabras de baja frecuencia, con errores visuales/lexicalizaciones, lo que indica una alteración de la vía subléxica: dislexia fonológica. No es superficial porque en ella se leen bien las pseudopalabras y fallan las irregulares y los homófonos. No es profunda porque no falla con palabras conocidas ni comete errores semánticos.",
+rubric:["Describe las vías léxica y subléxica del modelo dual.","Relaciona la falla con pseudopalabras y baja frecuencia con la vía subléxica.","Diferencia de la dislexia superficial (irregulares y homófonos).","Diferencia de la dislexia profunda (errores semánticos y falla con palabras conocidas)."]}},
+
+{title:"Ingenua y con dificultad para el dinero",v:"Sofía, 9 años, fue evaluada por psicología con WISC-V: CI total 62. Desde pequeña “hizo todo más tarde” (caminó a los 20 meses, primeras frases a los 3 años), siguiendo el mismo orden de hitos que sus hermanos. Hoy le cuesta entender el valor del dinero y las direcciones, se deja convencer fácilmente por sus compañeros y necesita supervisión para algunas tareas de aseo y vestuario. Su lenguaje es simple, pero comunicativo.",
+items:[
+{q:"¿Qué criterios diagnósticos se cumplen?",o:[
+["Limitación del funcionamiento intelectual (CI bajo 70), limitación de la conducta adaptativa e inicio durante el desarrollo.","Correcta. Son los tres criterios (A, B y C) de la DI."],
+["Solo el CI bajo 70; la conducta adaptativa no es relevante.","Incorrecta. La conducta adaptativa es un criterio indispensable."],
+["Pérdida de habilidades adquiridas.","Incorrecta. No se describe regresión."],
+["Dificultad aislada en lectura.","Incorrecta. Las dificultades son globales, no específicas."]]},
+{q:"¿Cuál es el diagnóstico más preciso?",o:[
+["Discapacidad intelectual leve.","Correcta. Un CI de 62 está en el rango 69–50."],
+["Discapacidad intelectual moderada.","Incorrecta. Ese rango es 49–35."],
+["Inteligencia limítrofe.","Incorrecta. Ese rango es 79–70."],
+["Retraso global del desarrollo.","Incorrecta. A los 9 años, con el CI medido, corresponde un diagnóstico definitivo de DI."]]},
+{q:"¿A qué dominio adaptativo corresponde la dificultad con el dinero y las direcciones?",o:[
+["Conceptual.","Correcta. Incluye lenguaje, lectoescritura, concepto de dinero y direcciones."],
+["Social.","Incorrecta. En este caso, lo social se refleja en la credulidad e ingenuidad con sus compañeros."],
+["Práctico.","Incorrecta. En este caso, lo práctico se refleja en las tareas de aseo y vestuario."],
+["Motor.","Incorrecta. No es un dominio de la conducta adaptativa."]]},
+{q:"¿Cómo debería evaluarse la conducta adaptativa?",o:[
+["Con observación clínica e instrumentos complementarios, en un enfoque multidisciplinario (psicólogo, TO, educador diferencial, docentes, familia).","Correcta. La clase indica que no existen evaluaciones estandarizadas únicas y destaca el trabajo multidisciplinario."],
+["Solo con el CI del WISC-V.","Incorrecta. El CI no mide la conducta adaptativa."],
+["Únicamente preguntando a la niña.","Incorrecta. Se requieren múltiples informantes y la observación en contexto."],
+["Con la escala de Conners.","Incorrecta. Evalúa conducta, atención e hiperactividad, no conducta adaptativa global."]]}
+],
+open:{q:"Justifica el diagnóstico de discapacidad intelectual leve, ejemplificando con el caso cada dominio de la conducta adaptativa, y explica por qué no corresponde a un trastorno específico del aprendizaje.",
+model:"Cumple los criterios de DI: (A) funcionamiento intelectual limitado (CI 62, rango leve 69–50, medido por psicólogo con WISC-V); (B) limitación de la conducta adaptativa en los tres dominios: conceptual (dinero, direcciones), social (credulidad e ingenuidad) y práctico (supervisión en aseo y vestuario); (C) inicio en el período del desarrollo, con hitos tardíos pero en secuencia normal, como es esperable en DI leve. No es un TEAp porque la dificultad es global y no circunscrita a una habilidad académica, y el CI está bajo el rango normal.",
+rubric:["Menciona los tres criterios (CI, conducta adaptativa e inicio en el desarrollo).","Ubica el CI 62 en el rango de DI leve.","Ejemplifica los dominios conceptual, social y práctico con datos del caso.","Diferencia de TEAp (dificultad global vs específica)."]}},
+
+{title:"Pierde todo y no termina nada",v:"Martín, 8 años. Desde los 5 años, padres y profesores describen que no termina sus tareas, pierde sus útiles, parece no escuchar cuando le hablan, interrumpe, se levanta constantemente de su puesto y responde antes de que terminen la pregunta. Esto ocurre tanto en la casa como en el colegio y le ha traído conflictos con sus pares. Nació con bajo peso y la madre fumó durante el embarazo. Lee y calcula acorde a su curso. Hace amigos con facilidad, aunque luego se enojan con él por sus impulsos.",
+items:[
+{q:"¿Qué elementos son claves para la sospecha diagnóstica?",o:[
+["Inatención e hiperactividad/impulsividad persistentes, en más de un contexto, con interferencia en su funcionamiento.","Correcta. La presencia en casa y colegio y la afectación social son relevantes."],
+["Lectura y cálculo acordes a su curso.","Incorrecta. Ayuda a descartar un TEAp, pero no define el cuadro."],
+["Hacer amigos con facilidad.","Incorrecta. Apoya la conservación de la reciprocidad social; no es el núcleo del cuadro."],
+["Solo el antecedente de bajo peso.","Incorrecta. Es un factor de riesgo, no un criterio diagnóstico."]]},
+{q:"¿Cuál es la hipótesis diagnóstica?",o:[
+["TDAH de presentación combinada.","Correcta. Presenta tanto síntomas de inatención como de hiperactividad-impulsividad."],
+["Trastorno del espectro autista.","Incorrecta. Su interacción social es recíproca y no hay intereses restringidos ni conductas repetitivas."],
+["Trastorno específico del aprendizaje.","Incorrecta. Lee y calcula acorde a su curso."],
+["Discapacidad intelectual.","Incorrecta. Su rendimiento académico es adecuado."]]},
+{q:"El bajo peso de nacimiento y el tabaquismo materno corresponden a factores:",o:[
+["Ambientales.","Correcta. Incluyen agentes tóxicos durante el embarazo, bajo peso al nacer y negligencia."],
+["Temperamentales.","Incorrecta. Corresponden a una menor inhibición conductual."],
+["Genéticos.","Incorrecta. Corresponden a la herencia."],
+["Protectores.","Incorrecta. Son factores de riesgo."]]},
+{q:"¿Qué instrumento mencionado en clase apoya la evaluación de este cuadro a su edad?",o:[
+["Escala de Conners (desde los 6 años).","Correcta. Identifica problemas de conducta, atención e hiperactividad."],
+["Escala Bayley.","Incorrecta. Es para niños de 1 a 42 meses."],
+["Escala Brunet-Lézine.","Incorrecta. Mide el desarrollo de 1 mes a 6 años."],
+["M-CHAT.","Incorrecta. Es un cribado de autismo para niños de 16 a 48 meses."]]}
+],
+open:{q:"Justifica por qué corresponde a TDAH y no a TEA ni a un trastorno específico del aprendizaje.",
+model:"Corresponde a TDAH porque presenta inatención (no termina tareas, pierde útiles, no escucha) e hiperactividad-impulsividad (se levanta, interrumpe, responde antes), persistentes desde antes de los 12 años, en dos contextos (casa y colegio) y con interferencia social. Es de presentación combinada. No es TEA porque conserva la reciprocidad social (hace amigos con facilidad) y no hay conductas repetitivas ni intereses restringidos; sus conflictos derivan de la impulsividad. No es TEAp porque lee y calcula acorde a su curso. El bajo peso y el tabaquismo materno son factores ambientales de riesgo.",
+rubric:["Identifica síntomas de inatención y de hiperactividad-impulsividad.","Señala la persistencia en más de un contexto y la interferencia funcional.","Diferencia de TEA (reciprocidad social conservada, sin conductas repetitivas).","Diferencia de TEAp (rendimiento académico adecuado) y/o clasifica los factores ambientales."]}},
+
+{title:"Dejó de usar las manos",v:"Valentina, 18 meses. Su desarrollo pareció normal hasta cerca del año: balbuceaba, tomaba objetos y sonreía. Desde hace 5 meses dejó de balbucear, ya no toma juguetes con intención y realiza movimientos repetitivos de “lavarse” las manos frente a la boca. Su contacto visual disminuyó. La pediatra nota que el perímetro cefálico ha crecido menos de lo esperado y que la marcha inicial es inestable, con base amplia.",
+items:[
+{q:"¿Cuál es el hallazgo de mayor relevancia diagnóstica?",o:[
+["La regresión: pérdida de habilidades ya adquiridas tras un período de desarrollo aparentemente normal.","Correcta. La regresión es un signo de alarma mayor y orienta el diagnóstico."],
+["La marcha inestable aislada.","Incorrecta. Es relevante, pero inespecífica por sí sola."],
+["Ser de sexo femenino.","Incorrecta. Es un dato epidemiológico, no un hallazgo clínico central."],
+["La disminución del contacto visual aislada.","Incorrecta. Puede verse en TEA; lo que orienta el caso es el conjunto con regresión y estereotipias manuales."]]},
+{q:"¿Cuál es la hipótesis diagnóstica más probable?",o:[
+["Síndrome de Rett (gen MECP2, cromosoma X).","Correcta. Niña, no visible al nacer, manifestación entre el 1.º y el 2.º año, deterioro cognitivo, conducta similar al TEA y marcha atáxica."],
+["Síndrome de Angelman.","Incorrecta. En Angelman el retraso del DPM está presente desde el inicio, con prognatismo y epilepsia, sin un período normal seguido de regresión típica."],
+["Síndrome de Down.","Incorrecta. Es visible al nacer (hipotonía, rasgos y pliegue palmar)."],
+["Retraso simple del desarrollo.","Incorrecta. En el retraso no se pierden habilidades."]]},
+{q:"¿Qué la diferencia de un TEA de inicio temprano?",o:[
+["La pérdida del uso propositivo de las manos con estereotipias manuales, la desaceleración del crecimiento cefálico y la alteración motora progresiva.","Correcta. Estas características neurológicas no son propias del TEA."],
+["La disminución del contacto visual.","Incorrecta. Puede estar presente en ambos cuadros."],
+["La pérdida del balbuceo.","Incorrecta. Algunos niños con TEA también presentan regresión del lenguaje."],
+["La edad de inicio.","Incorrecta. Ambos pueden manifestarse en el 2.º año."]]},
+{q:"¿Cuál es la conducta más adecuada?",o:[
+["Derivar a neurología y genética, e iniciar Atención Temprana con seguimiento de la comunicación, la alimentación y la deglución.","Correcta. Requiere confirmación diagnóstica y un abordaje integral precoz."],
+["Esperar a los 3 años y reevaluar.","Incorrecta. La regresión exige derivación inmediata."],
+["Indicar solo estimulación del lenguaje en casa.","Incorrecta. Es insuficiente ante un cuadro neurológico progresivo."],
+["Aplicar el WISC-V.","Incorrecta. No corresponde a la edad."]]}
+],
+open:{q:"Justifica la sospecha de síndrome de Rett y explica por qué no corresponde a un síndrome de Angelman ni a un TEA.",
+model:"Se sospecha Rett porque es una niña con desarrollo aparentemente normal hasta cerca del año, seguido de regresión (pérdida del balbuceo y del uso propositivo de las manos), estereotipias manuales, menor contacto, desaceleración del perímetro cefálico y marcha atáxica. Es un cuadro progresivo ligado al gen MECP2 del cromosoma X. No es Angelman porque en este el retraso del DPM está presente desde el inicio (sin período normal seguido de regresión), con prognatismo y epilepsia, y se debe a la falta de expresión del gen materno UBE3A. No es un TEA aislado porque se agregan signos neurológicos (pérdida del uso de las manos, microcefalia adquirida, ataxia) que el TEA no explica.",
+rubric:["Identifica la regresión tras un período normal como clave.","Menciona las estereotipias manuales, la desaceleración cefálica y/o la marcha atáxica.","Diferencia de Angelman (retraso desde el inicio, UBE3A, prognatismo, epilepsia).","Diferencia de TEA (signos neurológicos agregados) y/o propone derivación oportuna."]}}
+]});
+
+// UNIDAD 3 — la alternativa correcta SIEMPRE es la primera (índice 0)
+UNITS.push({
+id:"u3",
+num:"Unidad 3",
+title:"Trastornos adquiridos de la comunicación y la deglución",
+topics:["Disartrias y apraxia del habla (dimensiones Clínica Mayo)","Afasias","Trastornos cognitivo-comunicativos y demencias","Disfagia en adultos"],
+questions:[
+// ---------- FÁCILES ----------
+{d:1,t:"Disartria / Apraxia",q:"Según Darley, Aronson y Brown (1969), la disartria es:",o:[
+["Un trastorno adquirido del habla por parálisis, debilidad o incoordinación de la musculatura, secundario a daño del SNC y/o SNP.","Correcta. Se origina en alteraciones del control muscular sobre los mecanismos del habla."],
+["Un trastorno de la planificación y programación de los movimientos del habla.","Incorrecta. Eso define la apraxia del habla."],
+["Un trastorno adquirido del lenguaje y de los procesos cognitivos que lo sustentan.","Incorrecta. Eso define la afasia (Chapey, 1986)."],
+["Un trastorno del desarrollo del habla en niños.","Incorrecta. La disartria se define aquí como un trastorno adquirido."]]},
+
+{d:1,t:"Disartria / Apraxia",q:"Una lesión del cerebelo produce típicamente una disartria:",o:[
+["Atáxica.","Correcta. El cerebelo coordina los movimientos rápidos y precisos del habla; su daño produce incoordinación."],
+["Flácida.","Incorrecta. Se asocia a lesión de la motoneurona inferior."],
+["Hipocinética.","Incorrecta. Se asocia al sistema extrapiramidal (por ejemplo, Parkinson)."],
+["Espástica.","Incorrecta. Se asocia a lesión bilateral de la motoneurona superior."]]},
+
+{d:1,t:"Disartria / Apraxia",q:"El análisis perceptual de la Clínica Mayo considera:",o:[
+["38 dimensiones agrupadas en 7 categorías.","Correcta. Las categorías son tono, intensidad, calidad de voz, respiración, prosodia, articulación y general."],
+["12 dimensiones agrupadas en 3 categorías.","Incorrecta. No corresponde al número de dimensiones ni de categorías."],
+["7 dimensiones agrupadas en 38 categorías.","Incorrecta. Los números están invertidos."],
+["Solo la inteligibilidad.","Incorrecta. La inteligibilidad es solo una de las dimensiones (la n.º 37)."]]},
+
+{d:1,t:"Afasias",q:"¿Qué síntoma se considera patognomónico de la afasia y está presente en todos sus tipos?",o:[
+["La anomia.","Correcta. Es la incapacidad para encontrar palabras en la modalidad oral y/o escrita."],
+["El agramatismo.","Incorrecta. Es típico de las afasias no fluentes (como la de Broca), no de todas."],
+["La jergafasia.","Incorrecta. Es propia de algunas afasias fluentes severas, como la de Wernicke."],
+["La ecolalia.","Incorrecta. Aparece en las afasias transcorticales, no en todas."]]},
+
+{d:1,t:"Afasias",q:"La afasia de Broca se caracteriza por discurso:",o:[
+["No fluente, con comprensión relativamente conservada y repetición alterada.","Correcta. Es la combinación del algoritmo de clasificación de Boston."],
+["Fluente, con comprensión alterada y repetición alterada.","Incorrecta. Eso corresponde a la afasia de Wernicke."],
+["No fluente, con comprensión conservada y repetición conservada.","Incorrecta. Eso corresponde a la afasia transcortical motora."],
+["Fluente, con comprensión conservada y repetición alterada.","Incorrecta. Eso corresponde a la afasia de conducción."]]},
+
+{d:1,t:"Afasias",q:"Un paciente nombra “lápiz” como “pleodise”. ¿Qué tipo de error es?",o:[
+["Neologismo: se deforma más del 50% de la palabra.","Correcta. Más de la mitad de los fonemas son ajenos a la palabra intentada."],
+["Parafasia fonémica.","Incorrecta. En ella la respuesta conserva sonidos similares al objetivo (por ejemplo, “látiz”)."],
+["Parafasia semántica.","Incorrecta. En ella se produce una palabra relacionada en significado (por ejemplo, “cuaderno”)."],
+["Circunloquio.","Incorrecta. Es la descripción del objeto ante la dificultad (por ejemplo, “para escribir”)."]]},
+
+{d:1,t:"TCC / Demencias",q:"En el DSM-5, el término “demencia” fue reemplazado por:",o:[
+["Trastorno neurocognitivo mayor.","Correcta. El deterioro cognitivo leve quedó como “trastorno neurocognitivo menor”."],
+["Trastorno neurocognitivo menor.","Incorrecta. Ese término reemplaza al deterioro cognitivo leve."],
+["Síndrome confusional.","Incorrecta. El síndrome confusional (delirium) es una entidad distinta."],
+["Trastorno cognitivo-comunicativo.","Incorrecta. Es un término de la ASHA que abarca dificultades comunicativas por alteración cognitiva."]]},
+
+{d:1,t:"Disfagia",q:"La aspiración laríngea se define como el ingreso de alimento:",o:[
+["Por debajo de las cuerdas vocales verdaderas.","Correcta. El ingreso por sobre las cuerdas vocales verdaderas se denomina penetración."],
+["Por sobre las cuerdas vocales verdaderas, sin sobrepasarlas.","Incorrecta. Eso es penetración laríngea."],
+["Hacia la cavidad nasal.","Incorrecta. Eso es regurgitación o escape nasal."],
+["Hacia el vestíbulo oral.","Incorrecta. Eso es residuo oral."]]},
+
+{d:1,t:"Disfagia",q:"¿Qué etapa de la deglución es involuntaria, dura alrededor de 1 segundo y comienza con el desencadenamiento del reflejo deglutorio?",o:[
+["La etapa faríngea.","Correcta. Incluye la elevación velofaríngea y laríngea, el cierre de los esfínteres laríngeos y la relajación del EES."],
+["La etapa preparatoria oral.","Incorrecta. Es voluntaria y de duración variable; su objetivo es formar el bolo."],
+["La etapa oral.","Incorrecta. Es voluntaria, dura alrededor de 1 segundo y expulsa el bolo hacia la orofaringe."],
+["La etapa esofágica.","Incorrecta. Es involuntaria, pero dura de 8 a 20 segundos."]]},
+
+{d:1,t:"TCC / Demencias",q:"¿Cuál de estos cambios cognitivos es esperable en el envejecimiento normal?",o:[
+["Enlentecimiento en el acceso a la información (fenómeno de “punta de la lengua”).","Correcta. También son esperables una menor velocidad de procesamiento, menos atención dividida y menos memoria de trabajo."],
+["Olvido de eventos completos, con frecuencia progresiva.","Incorrecta. Es característico de un trastorno de memoria patológico."],
+["Compromiso progresivo del autocuidado.","Incorrecta. En el envejecimiento normal el autocuidado se conserva, salvo por enfermedades."],
+["Dificultad progresiva para comprender órdenes.","Incorrecta. En el envejecimiento normal la comprensión de órdenes se conserva."]]},
+
+// ---------- INTERMEDIAS ----------
+{d:2,t:"Disartria / Apraxia",q:"¿Cuál es la diferencia clave entre la disartria y la apraxia del habla?",o:[
+["La disartria es un déficit neuromuscular con errores consistentes; la apraxia, un déficit de programación con errores variables.","Correcta. La inconsistencia del error es un sello de la apraxia del habla."],
+["La disartria afecta el lenguaje y la apraxia, la voz.","Incorrecta. Ambas son trastornos motores del habla."],
+["La apraxia siempre se acompaña de debilidad muscular.","Incorrecta. La apraxia no se explica por debilidad; si la hay, corresponde a otro trastorno coexistente."],
+["La disartria solo aparece en enfermedades degenerativas.","Incorrecta. Tiene múltiples etiologías: ACV, TEC, tumores, infecciones y otras."]]},
+
+{d:2,t:"Disartria / Apraxia",q:"Un paciente dice “buenos días” con fluidez al saludar, pero comete errores y ensaya varias veces al repetir esa misma frase a pedido. Este fenómeno se denomina:",o:[
+["Disociación automático-voluntaria, característica de la apraxia del habla.","Correcta. Las emisiones intencionadas presentan más errores que las automáticas o reactivas."],
+["Perseveración.","Incorrecta. Es la repetición inapropiada de una respuesta anterior tras cambiar la tarea."],
+["Ecolalia.","Incorrecta. Es la repetición automática de lo que dice otra persona."],
+["Disartria atáxica.","Incorrecta. En la disartria los errores no varían según si la emisión es automática o voluntaria."]]},
+
+{d:2,t:"Disartria / Apraxia",q:"¿Qué perfil de dimensiones de la Clínica Mayo es típico de la disartria hipocinética (Parkinson)?",o:[
+["Monotonía, monointensidad, acentuación reducida, silencios inadecuados y breves precipitaciones del habla.","Correcta. Refleja la reducción de la amplitud del movimiento propia del déficit dopaminérgico."],
+["Voz forzada-estrangulada, velocidad lenta e hipernasalidad.","Incorrecta. Es un perfil más propio de la disartria espástica."],
+["Quiebres articulatorios irregulares y acentuación excesiva y uniforme.","Incorrecta. Es un perfil propio de la disartria atáxica."],
+["Voz soplada continua, emisión nasal e inspiración audible.","Incorrecta. Es un perfil propio de la disartria flácida."]]},
+
+{d:2,t:"TCC / Demencias",q:"Un adulto mayor presenta quejas cognitivas recientes. ¿Cuál de las siguientes causas es potencialmente corregible y descartable por laboratorio?",o:[
+["Déficit de vitamina B12 o hipotiroidismo.","Correcta. Las causas nutricionales y tóxico-metabólicas o endocrinas se descartan por laboratorio."],
+["Enfermedad de Alzheimer.","Incorrecta. Es una causa degenerativa, adquirida y permanente."],
+["Degeneración lobar frontotemporal.","Incorrecta. Es degenerativa y no corregible."],
+["Secuela de TEC severo.","Incorrecta. Las causas traumáticas se consideran adquiridas y permanentes."]]},
+
+{d:2,t:"Afasias",q:"Paciente con habla fluida, comprensión conservada y gran dificultad para repetir, con parafasias fonémicas e intentos de autocorrección. ¿Qué afasia sugiere?",o:[
+["Afasia de conducción.","Correcta. Es fluente, comprende y no repite."],
+["Afasia de Wernicke.","Incorrecta. También es fluente y no repite, pero la comprensión está alterada."],
+["Afasia anómica.","Incorrecta. Es fluente, comprende y repite; su déficit principal es la anomia."],
+["Afasia transcortical sensorial.","Incorrecta. Es fluente con comprensión alterada y repetición conservada."]]},
+
+{d:2,t:"Afasias",q:"Paciente con discurso no fluente, comprensión conservada y repetición conservada. Corresponde a:",o:[
+["Afasia transcortical motora.","Correcta. La repetición conservada la distingue de la afasia de Broca."],
+["Afasia de Broca.","Incorrecta. En la de Broca la repetición está alterada."],
+["Afasia global.","Incorrecta. En la global están alteradas la comprensión y la repetición."],
+["Afasia transcortical mixta.","Incorrecta. En la transcortical mixta la comprensión está alterada."]]},
+
+{d:2,t:"TCC / Demencias",q:"Según el DSM-5, ¿qué criterio diferencia el trastorno neurocognitivo menor del mayor?",o:[
+["Si los déficits cognitivos interfieren o no con la independencia en las actividades cotidianas (por ejemplo, pagar cuentas o seguir tratamientos).","Correcta. En el menor la persona logra realizar las AVD sin asistencia, aunque con mayor esfuerzo o estrategias."],
+["El número de dominios cognitivos afectados.","Incorrecta. Ambos pueden afectar uno o más dominios."],
+["La edad del paciente.","Incorrecta. No es el criterio diferenciador."],
+["Que exista o no queja subjetiva.","Incorrecta. La queja puede estar en ambos (criterio A)."]]},
+
+{d:2,t:"TCC / Demencias",q:"¿Qué tipo de inteligencia tiende a mantenerse estable o incluso progresar con el envejecimiento?",o:[
+["La inteligencia cristalizada (información general y vocabulario).","Correcta. Permite expresar conocimientos previamente adquiridos."],
+["La inteligencia fluida.","Incorrecta. Alcanza su máximo en la adultez y luego desciende rápidamente en la tercera edad."],
+["La memoria de trabajo.","Incorrecta. Disminuye con el envejecimiento normal."],
+["La velocidad de procesamiento.","Incorrecta. Se enlentece con el envejecimiento."]]},
+
+{d:2,t:"Disfagia",q:"Una disfagia secundaria a traqueostomía, intubación orotraqueal prolongada o radioterapia se clasifica como:",o:[
+["Orgánica-mecánica, de tipo iatrogénico.","Correcta. La iatrogenia se produce por el efecto colateral de un procedimiento o intervención."],
+["Neurogénica.","Incorrecta. La neurogénica se origina en una alteración neurológica (ACV, TEC, enfermedades neurodegenerativas, etc.)."],
+["Psicógena.","Incorrecta. La psicógena no tiene una base estructural ni neurológica."],
+["Presbifagia.","Incorrecta. La presbifagia corresponde a los cambios deglutorios del envejecimiento y no es disfagia por sí sola."]]},
+
+{d:2,t:"Disfagia",q:"¿Qué es la presbifagia?",o:[
+["Los cambios del mecanismo deglutorio asociados al envejecimiento (mayores de 65 años), que por sí solos no constituyen disfagia.","Correcta. Incluyen menor percepción de olfato y gusto, y menor fuerza muscular."],
+["La disfagia de origen neurológico en adultos mayores.","Incorrecta. Si existe una causa neurológica, es una disfagia neurogénica."],
+["La aspiración sin tos en adultos mayores.","Incorrecta. Eso es aspiración silente."],
+["La disfagia esofágica por divertículo de Zenker.","Incorrecta. Es una causa orgánica-mecánica."]]},
+
+// ---------- DIFÍCILES ----------
+{d:3,t:"Disartria / Apraxia",q:"Paciente con voz soplada continua, hipernasalidad, emisión nasal, inspiración audible, frases cortas, y atrofia con fasciculaciones linguales. ¿Qué tipo de disartria presenta?",o:[
+["Flácida (motoneurona inferior).","Correcta. La debilidad con hipotonía y los signos de denervación explican la insuficiencia glótica y velar."],
+["Espástica (motoneurona superior).","Incorrecta. Su voz es forzada-estrangulada, y no presenta atrofia ni fasciculaciones."],
+["Hipocinética.","Incorrecta. Predominan la monotonía, la monointensidad y las precipitaciones, sin signos de denervación."],
+["Atáxica.","Incorrecta. Predominan los quiebres articulatorios irregulares y las alteraciones prosódicas, sin atrofia."]]},
+
+{d:3,t:"Disfagia",q:"¿Qué estructura del tronco cerebral recibe las aferencias e inicia y organiza la secuencia motora de la deglución?",o:[
+["El núcleo del tracto solitario (NTS).","Correcta. Es el centro que integra aferencias y organiza la secuencia; el núcleo ambiguo transmite sus órdenes motoras."],
+["El núcleo ambiguo.","Incorrecta. Transmite las órdenes motoras del NTS hacia las fibras del IX y el X."],
+["La corteza motora suplementaria.","Incorrecta. Participa en el control cortical, pero no es el centro de la deglución en el tronco."],
+["El cerebelo.","Incorrecta. Participa en la coordinación, pero no es el centro deglutorio del tronco."]]},
+
+{d:3,t:"Disartria / Apraxia",q:"¿Qué combinación de dimensiones de la Clínica Mayo orienta más a una disartria atáxica?",o:[
+["Quiebres articulatorios irregulares, acentuación excesiva y uniforme, y excesiva variación de la intensidad.","Correcta. Reflejan la incoordinación cerebelosa en la articulación y la prosodia."],
+["Monotonía, monointensidad y aumento de la velocidad en segmentos.","Incorrecta. Orientan a disartria hipocinética."],
+["Voz forzada-estrangulada y velocidad lenta.","Incorrecta. Orientan a disartria espástica."],
+["Voz soplada continua y emisión nasal.","Incorrecta. Orientan a disartria flácida."]]},
+
+{d:3,t:"Afasias",q:"Dos pacientes tienen discurso fluente y comprensión alterada. El paciente A repite bien, incluso de forma ecolálica; el paciente B no repite. ¿Qué afasias presentan?",o:[
+["A: transcortical sensorial; B: Wernicke.","Correcta. La repetición conservada separa la transcortical sensorial de la de Wernicke."],
+["A: Wernicke; B: transcortical sensorial.","Incorrecta. Está invertido: la de Wernicke no repite."],
+["A: conducción; B: anómica.","Incorrecta. Ambas tienen la comprensión conservada."],
+["A: transcortical mixta; B: global.","Incorrecta. Ambas son no fluentes."]]},
+
+{d:3,t:"Afasias",q:"Paciente con discurso no fluente, comprensión alterada y repetición conservada, con ecolalia. ¿Qué afasia presenta?",o:[
+["Afasia transcortical mixta.","Correcta. Es no fluente, no comprende y repite: queda aislada el área perisilviana."],
+["Afasia global.","Incorrecta. En la global la repetición también está alterada."],
+["Afasia transcortical motora.","Incorrecta. En la transcortical motora la comprensión está conservada."],
+["Afasia de Wernicke.","Incorrecta. La de Wernicke es fluente y no repite."]]},
+
+{d:3,t:"Afasias",q:"Un paciente diestro, sin antecedentes de zurdería familiar y con el hemisferio izquierdo intacto, presenta afasia tras una lesión del hemisferio derecho. ¿Qué diagnóstico corresponde?",o:[
+["Afasia cruzada (frecuencia del 2 al 5%).","Correcta. Se produce por una lesión del hemisferio derecho en una persona diestra."],
+["Trastorno cognitivo-comunicativo por LHD sin afasia.","Incorrecta. Si hay un trastorno lingüístico afásico, se denomina afasia cruzada."],
+["Afasia anómica.","Incorrecta. Es un tipo clínico, no explica la condición de lateralidad descrita."],
+["Agnosia auditiva.","Incorrecta. Es un trastorno del reconocimiento, no una afasia."]]},
+
+{d:3,t:"TCC / Demencias",q:"Tras una lesión del hemisferio derecho, una paciente comprende literalmente las bromas e ironías, se va por las ramas en la conversación y habla con prosodia plana, sin afasia. Estos déficits se clasifican como:",o:[
+["Extralingüísticos (discursivo-pragmáticos y prosódico-emocionales), dentro de un trastorno cognitivo-comunicativo.","Correcta. La LHD puede afectar el discurso, la pragmática y la prosodia sin una afasia propiamente tal."],
+["Lingüísticos (afasia de Broca).","Incorrecta. No hay agramatismo ni un perfil afásico no fluente."],
+["No lingüísticos (negligencia izquierda).","Incorrecta. La negligencia es un déficit no lingüístico, pero no explica las alteraciones de discurso y prosodia."],
+["Disartria flácida.","Incorrecta. La prosodia plana aquí tiene un origen emocional-pragmático, no neuromuscular."]]},
+
+{d:3,t:"TCC / Demencias",q:"Paciente con pérdida progresiva del significado de palabras y objetos, memoria episódica relativamente conservada y examen neurológico sin signos adicionales. ¿Qué etiología sugiere el algoritmo de demencias?",o:[
+["Demencia semántica (predominio del trastorno de memoria semántica).","Correcta. Es una forma de degeneración lobar frontotemporal con predominio semántico."],
+["Enfermedad de Alzheimer.","Incorrecta. En el Alzheimer predomina el trastorno de memoria episódica."],
+["Demencia frontotemporal variante conductual.","Incorrecta. En ella predomina el trastorno de conducta."],
+["Demencia por cuerpos de Lewy.","Incorrecta. Se acompaña de signos neurológicos (sintomatología extrapiramidal)."]]},
+
+{d:3,t:"Disfagia",q:"¿Qué mecanismo de apertura del esfínter esofágico superior corresponde a la “desinhibición del tronco cerebral”?",o:[
+["La relajación del segmento faringoesofágico.","Correcta. Los otros mecanismos son la tracción mecánica (elevación del hioides y la laringe) y la fuerza del bolo."],
+["La elevación del hueso hioides.","Incorrecta. Forma parte de la tracción mecánica."],
+["La retracción posterior de la lengua.","Incorrecta. Forma parte de la tracción mecánica y la propulsión."],
+["La fuerza ejercida por el bolo.","Incorrecta. Es el tercer mecanismo, independiente de la desinhibición."]]},
+
+{d:3,t:"Disfagia",q:"En una videofluoroscopía, el paciente deglute y luego, al respirar, aspira el material retenido en los senos piriformes. ¿En qué momento ocurre la aspiración y cuál es su causa probable?",o:[
+["Después de la deglución, por residuos debidos a una peristalsis faríngea alterada o a una disfunción cricofaríngea.","Correcta. Los residuos faríngeos que quedan tras la deglución pueden aspirarse al reanudar la respiración."],
+["Antes de la deglución, por retardo del reflejo faríngeo.","Incorrecta. En la aspiración antes de la deglución el bolo cae a la vía aérea antes de gatillarse el reflejo."],
+["Durante la deglución, por reducido cierre laríngeo.","Incorrecta. Ocurre mientras se deglute, no al respirar después."],
+["No es aspiración, sino penetración.","Incorrecta. Si el material pasa bajo las cuerdas vocales verdaderas, es aspiración."]]}
+],
+cases:[
+{title:"“Ca… ta… catástrofe”",v:"Elena, 58 años, sufrió un ACV isquémico en el territorio de la ACM izquierda hace 3 semanas. Comprende conversaciones y órdenes complejas. Su habla es lenta y con esfuerzo; busca la posición de los articuladores, se autocorrige y produce errores distintos cada vez que intenta repetir “catástrofe”. Sin embargo, al despedirse dice “chao, gracias” sin dificultad. La secuencia “pa-ta-ka” es desorganizada, mientras que “pa-pa-pa” es relativamente regular. Presenta leve debilidad facial inferior derecha y deglute sin dificultad.",
+items:[
+{q:"¿Qué hallazgos son más característicos del trastorno principal?",o:[
+["Errores inconsistentes, ensayo-error con autocorrección y disociación automático-voluntaria.","Correcta. Son signos nucleares de la apraxia del habla."],
+["La leve debilidad facial inferior derecha.","Incorrecta. Puede indicar una disartria UMN coexistente, pero no explica el cuadro principal."],
+["La comprensión conservada.","Incorrecta. Sirve para descartar una afasia relevante, pero no caracteriza el trastorno."],
+["La deglución normal.","Incorrecta. Es esperable en la apraxia del habla sin disartria, pero no es diagnóstica."]]},
+{q:"¿Cuál es el diagnóstico principal?",o:[
+["Apraxia del habla.","Correcta. Es una alteración de la planificación y programación de los movimientos del habla, secundaria a un ACV."],
+["Disartria flácida.","Incorrecta. No hay signos de MNI, y los errores serían consistentes."],
+["Afasia de Broca.","Incorrecta. La comprensión está conservada y no se describen anomia ni agramatismo predominantes."],
+["Disartria atáxica.","Incorrecta. No hay compromiso cerebeloso; los errores atáxicos son irregulares, pero sin disociación automático-voluntaria."]]},
+{q:"¿Qué dato diferencia mejor la apraxia del habla de una disartria en este caso?",o:[
+["La variabilidad de los errores en repeticiones sucesivas de la misma palabra.","Correcta. La disartria produce errores consistentes; la apraxia, errores variables."],
+["La lentitud del habla.","Incorrecta. Puede aparecer en ambos trastornos."],
+["La distorsión de sonidos.","Incorrecta. Puede aparecer en ambos trastornos."],
+["La etiología vascular.","Incorrecta. El ACV puede causar ambos trastornos."]]},
+{q:"¿Qué tarea es la más útil para confirmar la sospecha?",o:[
+["Movimientos secuenciados (“pa-ta-ka”) y palabras de complejidad creciente, comparando emisiones automáticas con voluntarias.","Correcta. Tienen una alta demanda de planificación y programación motora."],
+["Solo la conversación espontánea.","Incorrecta. No controla la complejidad ni la disociación entre tareas."],
+["La denominación por confrontación visual.","Incorrecta. Explora la anomia (lenguaje), no la programación motora."],
+["La prueba de Weber.","Incorrecta. Explora la audición."]]}
+],
+open:{q:"Justifica por qué el cuadro corresponde a una apraxia del habla y no a una disartria ni a una afasia de Broca.",
+model:"Es una apraxia del habla porque hay una alteración de la planificación y programación de los movimientos articulatorios: errores inconsistentes en repeticiones sucesivas, conductas de ensayo-error con autocorrección, esfuerzo y búsqueda articulatoria, disociación automático-voluntaria (“chao, gracias” sin error) y mayor dificultad en secuencias (“pa-ta-ka”) que en movimientos alternantes simples. No es una disartria porque esta produce errores consistentes por un déficit neuromuscular (debilidad, incoordinación); la leve debilidad facial podría reflejar una disartria UMN leve coexistente, pero no explica el cuadro. No es una afasia de Broca porque la comprensión está conservada y no se describe anomia ni agramatismo.",
+rubric:["Menciona la inconsistencia del error y/o el ensayo-error.","Menciona la disociación automático-voluntaria o el efecto de la complejidad o secuencia.","Diferencia de la disartria (déficit neuromuscular, errores consistentes).","Diferencia de la afasia de Broca (comprensión conservada, sin anomia ni agramatismo)."]}},
+
+{title:"Habla “como si estuviera ebrio”",v:"Felipe, 34 años, sufrió un TEC con contusión cerebelosa hace 2 meses. Su familia dice que “habla como si estuviera ebrio”. Se observan quiebres articulatorios irregulares, acentuación excesiva y uniforme en sílabas que normalmente son átonas, variaciones bruscas de intensidad y prolongación de sonidos. No hay atrofia ni fasciculaciones. En el examen presenta dismetría en la prueba dedo-nariz y marcha con base amplia. Con oyentes no familiares se le entiende alrededor del 60%.",
+items:[
+{q:"¿Qué dimensiones perceptuales de la Clínica Mayo son más relevantes aquí?",o:[
+["Quiebres articulatorios, acentuación excesiva y uniforme, y excesiva variación de la intensidad.","Correcta. Es el núcleo perceptual de la disartria atáxica."],
+["Voz soplada continua e inspiración audible.","Incorrecta. Son propias de la disartria flácida."],
+["Monotonía y breves precipitaciones.","Incorrecta. Son propias de la disartria hipocinética."],
+["Voz forzada-estrangulada.","Incorrecta. Es propia de la disartria espástica."]]},
+{q:"¿Qué tipo de disartria presenta y cuál es la localización de la lesión?",o:[
+["Disartria atáxica por lesión cerebelosa.","Correcta. Se acompaña de dismetría y marcha atáxica."],
+["Disartria flácida por lesión de MNI.","Incorrecta. No hay atrofia, fasciculaciones ni hipotonía focal descrita."],
+["Disartria hipocinética por lesión extrapiramidal.","Incorrecta. No hay rigidez, bradicinesia ni temblor de reposo."],
+["Apraxia del habla por lesión frontal izquierda.","Incorrecta. Los errores no muestran disociación automático-voluntaria, y hay signos cerebelosos."]]},
+{q:"¿Qué signo neurológico asociado apoya el diagnóstico?",o:[
+["La dismetría (dificultad para alcanzar un blanco con precisión).","Correcta. Es un signo del síndrome cerebeloso."],
+["El signo de Babinski.","Incorrecta. Es un signo de MNS."],
+["Las fasciculaciones.","Incorrecta. Son un signo de MNI."],
+["El temblor de reposo.","Incorrecta. Es un signo extrapiramidal."]]},
+{q:"¿Cómo se redacta correctamente el diagnóstico de estructura y función según la CIF?",o:[
+["Disartria atáxica moderada (alrededor de un 60% de inteligibilidad).","Correcta. Se indica el tipo de trastorno, el grado de severidad y una referencia a la inteligibilidad."],
+["Limitación moderada para conversar con desconocidos.","Incorrecta. Eso corresponde al nivel de actividad."],
+["Restricción para volver a su trabajo.","Incorrecta. Eso corresponde al nivel de participación."],
+["TEC hace dos meses.","Incorrecta. Es la etiología o condición de salud, no el diagnóstico fonoaudiológico de estructura y función."]]}
+],
+open:{q:"Justifica el tipo de disartria y explica por qué no corresponde a una disartria flácida ni a una apraxia del habla.",
+model:"Es una disartria atáxica: la lesión es cerebelosa (contusión post-TEC) y el perfil perceptual muestra incoordinación (quiebres articulatorios irregulares, acentuación excesiva y uniforme, variaciones excesivas de intensidad, sonidos prolongados), junto con signos cerebelosos asociados (dismetría, marcha con base amplia). No es flácida porque no hay signos de MNI (atrofia, fasciculaciones, hipotonía) ni el perfil de voz soplada e hipernasalidad. No es una apraxia del habla porque se trata de un déficit de control motor (ejecución y coordinación), no de programación: no se describe disociación automático-voluntaria ni ensayo-error. Diagnóstico CIF: disartria atáxica moderada (alrededor de un 60% de inteligibilidad).",
+rubric:["Identifica al menos dos dimensiones Mayo propias de la ataxia.","Relaciona con la lesión cerebelosa y los signos asociados (dismetría o marcha).","Descarta la disartria flácida (sin signos de MNI).","Descarta la apraxia del habla y/o redacta el diagnóstico con tipo y severidad."]}},
+
+{title:"Habla mucho, pero no se entiende",v:"Osvaldo, 72 años, fue internado por un ACV. Habla en abundancia, con una prosodia y una articulación aparentemente normales, pero su discurso tiene escaso contenido: “el cumplo del parcio se me fue con la tenidosa…”. No logra seguir órdenes simples como “cierre los ojos”, y tampoco repite frases cortas. Parece no notar sus errores y se molesta cuando no le entienden. No presenta hemiparesia.",
+items:[
+{q:"¿Qué características del discurso son relevantes?",o:[
+["Discurso fluente, abundante (logorrea), con parafasias y neologismos: jergafasia.","Correcta. La articulación y la prosodia se conservan, con una abundante producción parafásica."],
+["Discurso no fluente con agramatismo.","Incorrecta. Su producción es abundante y sin esfuerzo."],
+["Estereotipia verbal.","Incorrecta. La estereotipia es una producción reducida a uno o pocos elementos recurrentes."],
+["Ecolalia.","Incorrecta. No repite lo que se le dice; de hecho, no logra repetir."]]},
+{q:"¿Qué tipo de afasia presenta y dónde se localiza la lesión?",o:[
+["Afasia de Wernicke, por lesión de la porción posterior del giro temporal superior izquierdo (AB 22).","Correcta. Es fluente, con comprensión alterada y repetición alterada."],
+["Afasia de Broca, por lesión frontal inferior izquierda (AB 44-45).","Incorrecta. La de Broca es no fluente y con comprensión relativamente conservada."],
+["Afasia de conducción.","Incorrecta. En la de conducción la comprensión está conservada."],
+["Afasia anómica.","Incorrecta. En la anómica la comprensión y la repetición están conservadas."]]},
+{q:"¿Qué dato permite descartar una afasia transcortical sensorial?",o:[
+["Que no repite.","Correcta. La transcortical sensorial también es fluente y con comprensión alterada, pero conserva la repetición."],
+["Que no comprende.","Incorrecta. La transcortical sensorial también tiene la comprensión alterada."],
+["Que es fluente.","Incorrecta. La transcortical sensorial también es fluente."],
+["Que no tiene hemiparesia.","Incorrecta. No diferencia ambas afasias."]]},
+{q:"Su falta de conciencia de los errores corresponde a:",o:[
+["Anosognosia.","Correcta. Es la falta de conciencia o el desconocimiento del trastorno, frecuente en la afasia de Wernicke."],
+["Agnosia.","Incorrecta. Es la alteración del reconocimiento de un estímulo con la capacidad sensorial conservada."],
+["Apraxia ideomotora.","Incorrecta. Es la alteración para realizar gestos o manipular objetos."],
+["Acalculia.","Incorrecta. Es el trastorno adquirido del cálculo."]]}
+],
+open:{q:"Clasifica la afasia usando el algoritmo fluencia–comprensión–repetición y justifica por qué no es una afasia de conducción ni una transcortical sensorial. Redacta además el diagnóstico de estructura y función según la CIF.",
+model:"Siguiendo el algoritmo: el discurso es fluente (abundante, sin esfuerzo, con prosodia y articulación conservadas), la comprensión está alterada (no sigue órdenes simples) y la repetición está alterada; esto corresponde a una afasia de Wernicke (lesión temporal posterior superior izquierda, AB 22), con jergafasia, neologismos y anosognosia. No es de conducción porque en ella la comprensión está conservada. No es transcortical sensorial porque en ella la repetición está conservada. Diagnóstico de estructura y función: afasia de Wernicke + grado de severidad (por ejemplo, severa según la escala de severidad de Boston), con los trastornos asociados que corresponda.",
+rubric:["Aplica correctamente fluente / no comprende / no repite.","Descarta la afasia de conducción por la comprensión.","Descarta la afasia transcortical sensorial por la repetición.","Redacta el diagnóstico CIF con tipo y severidad (o menciona la jergafasia o la anosognosia)."]}},
+
+{title:"Ahora su hija paga las cuentas",v:"Rosa, 74 años, llega con su hija. Hace un año comenzó a olvidar conversaciones completas y a repetir las mismas preguntas varias veces al día. Hace 3 meses se perdió volviendo de la feria, en un trayecto que hacía hace 20 años. Su hija tuvo que hacerse cargo de pagar las cuentas, porque Rosa olvidaba hacerlo o pagaba dos veces. No presenta fluctuaciones de conciencia. Los exámenes de B12 y TSH son normales y no hay signos neurológicos focales ni extrapiramidales.",
+items:[
+{q:"¿Qué hallazgo NO es esperable en el envejecimiento normal?",o:[
+["El olvido de eventos completos, con empeoramiento progresivo.","Correcta. En el envejecimiento normal se olvidan fragmentos o detalles, y los olvidos no aumentan."],
+["El enlentecimiento leve al recordar nombres.","Incorrecta. Es esperable (fenómeno de “punta de la lengua”)."],
+["La mayor distracción ante estímulos irrelevantes.","Incorrecta. Es esperable por la menor capacidad de inhibición."],
+["La menor velocidad para aprender cosas nuevas.","Incorrecta. Es esperable en el envejecimiento normal."]]},
+{q:"Según el DSM-5, ¿qué diagnóstico corresponde?",o:[
+["Trastorno neurocognitivo mayor, porque los déficits interfieren con su independencia en actividades instrumentales (pagar cuentas).","Correcta. Hay un declive significativo con pérdida de independencia."],
+["Trastorno neurocognitivo menor.","Incorrecta. En él se conserva la independencia en las AVD instrumentales."],
+["Envejecimiento normal.","Incorrecta. El perfil es progresivo y afecta su funcionalidad."],
+["Síndrome confusional.","Incorrecta. No hay fluctuaciones de conciencia ni un inicio agudo."]]},
+{q:"¿Por qué es relevante que la B12 y la TSH sean normales?",o:[
+["Porque permiten descartar causas potencialmente corregibles (nutricionales y endocrinas) de la alteración cognitiva.","Correcta. Antes de asumir una causa degenerativa, se descartan las causas corregibles."],
+["Porque confirman la enfermedad de Alzheimer.","Incorrecta. Solo descartan otras causas; no confirman el Alzheimer."],
+["Porque descartan la demencia vascular.","Incorrecta. La demencia vascular se estudia con neuroimagen y el perfil temporal."],
+["Porque indican que no requiere evaluación fonoaudiológica.","Incorrecta. La evaluación cognitivo-comunicativa sigue siendo pertinente."]]},
+{q:"Según el algoritmo de demencias, ¿cuál es la etiología más probable?",o:[
+["Enfermedad de Alzheimer: predominio del trastorno de memoria episódica, sin signos neurológicos adicionales.","Correcta. Es el perfil típico de la demencia tipo Alzheimer."],
+["Demencia frontotemporal variante conductual.","Incorrecta. En ella predomina el trastorno de conducta."],
+["Demencia por cuerpos de Lewy.","Incorrecta. Se acompaña de sintomatología extrapiramidal."],
+["Demencia vascular.","Incorrecta. Requiere un perfil temporal relacionado con ACV y lesiones vasculares en la neuroimagen."]]}
+],
+open:{q:"Justifica por qué corresponde a un trastorno neurocognitivo mayor y no a un trastorno neurocognitivo menor ni a un síndrome confusional, y fundamenta la etiología probable.",
+model:"Hay un declive cognitivo significativo respecto de su nivel previo (preocupación de la familia y olvidos de eventos completos, progresivos, con desorientación topográfica), y los déficits interfieren con su independencia en actividades instrumentales: su hija debe pagar las cuentas. Por eso es un TNC mayor y no menor, porque en el menor la persona realiza las AVD sin asistencia, aunque con mayor esfuerzo. No es un síndrome confusional porque no hay fluctuación de conciencia ni un inicio agudo (criterio C). Se descartaron causas corregibles (B12 y TSH normales). Por el predominio de la memoria episódica, sin signos neurológicos adicionales, la etiología más probable es la enfermedad de Alzheimer.",
+rubric:["Señala la interferencia en las AVD instrumentales como criterio de TNC mayor.","Diferencia del TNC menor (independencia conservada).","Descarta el síndrome confusional (sin fluctuación ni inicio agudo) y/o las causas corregibles.","Fundamenta el Alzheimer por el predominio de la memoria episódica sin signos neurológicos."]}},
+
+{title:"Voz “mojada” después de tomar agua",v:"Alfredo, 80 años, cursa con secuelas de un ACV de tronco cerebral. Su familia nota que, después de tomar agua, su voz suena “mojada” y que a veces tose varios segundos después de tragar. En otras ocasiones no tose. Tuvo una neumonía hace dos meses y ha bajado de peso. Al palpar la deglución se percibe una elevación laríngea reducida.",
+items:[
+{q:"¿Qué hallazgos son signos de alarma de una deglución insegura?",o:[
+["Voz húmeda tras la deglución, tos tardía, neumonía previa y baja de peso.","Correcta. Sugieren residuos o aspiración y comprometen la seguridad y la eficacia de la deglución."],
+["Solo la edad del paciente.","Incorrecta. La edad por sí sola no indica disfagia."],
+["La ausencia de tos en algunas degluciones, que descarta la aspiración.","Incorrecta. La ausencia de tos puede deberse a una aspiración silente."],
+["Tomar agua sin derramar.","Incorrecta. La contención oral conservada no descarta un compromiso faríngeo."]]},
+{q:"¿Cómo se clasifica esta disfagia?",o:[
+["Orofaríngea neurogénica, con compromiso principal de la etapa faríngea.","Correcta. Tiene origen neurológico (ACV de tronco) y alteraciones faríngeas como la reducida elevación laríngea."],
+["Esofágica orgánica-mecánica.","Incorrecta. No se describe una causa estructural esofágica."],
+["Presbifagia.","Incorrecta. La presbifagia no es disfagia y no explica la neumonía ni la aspiración."],
+["Psicógena.","Incorrecta. Existe una causa neurológica clara."]]},
+{q:"¿Por qué es especialmente relevante que en algunas degluciones NO tosa?",o:[
+["Porque podría existir aspiración silente, sin tos refleja por una alteración de la sensibilidad.","Correcta. La ausencia de tos no garantiza una deglución segura."],
+["Porque indica que la deglución se normalizó.","Incorrecta. Es un error frecuente de interpretación."],
+["Porque confirma penetración sin aspiración.","Incorrecta. Sin evaluación instrumental no puede afirmarse."],
+["Porque descarta compromiso del IX y el X.","Incorrecta. Al contrario, puede reflejar un compromiso sensitivo laríngeo-faríngeo."]]},
+{q:"¿Cuál es la conducta más adecuada?",o:[
+["Complementar la evaluación clínica con una evaluación instrumental (videofluoroscopía o evaluación endoscópica) para precisar el momento y la causa de la aspiración.","Correcta. Permite identificar la aspiración silente y su mecanismo (antes, durante o después)."],
+["Indicar que siga bebiendo agua normalmente, porque a veces tose.","Incorrecta. Expone al paciente a un riesgo de nueva neumonía."],
+["Evaluar solo el olfato.","Incorrecta. No es pertinente."],
+["Esperar a que tosa en todas las degluciones.","Incorrecta. La ausencia de tos no es un indicador de seguridad."]]}
+],
+open:{q:"Justifica por qué este cuadro corresponde a una disfagia orofaríngea neurogénica y no a una presbifagia, e indica en qué momento de la deglución podría estar ocurriendo la aspiración y por qué.",
+model:"Es una disfagia orofaríngea neurogénica porque tiene origen neurológico (ACV de tronco, donde están los núcleos del tracto solitario y ambiguo y los núcleos de los pares IX, X y XII) y afecta la seguridad (neumonía, voz húmeda, tos tardía) y la eficacia (baja de peso). No es presbifagia, que corresponde a cambios del envejecimiento que por sí solos no constituyen disfagia ni explican la aspiración y la neumonía. La aspiración podría ocurrir durante la deglución, por una reducida elevación y anteriorización laríngea con cierre insuficiente, y/o después, por residuos en la vallécula o los senos piriformes que se aspiran al reanudar la respiración (lo que explica la tos tardía). La ausencia ocasional de tos sugiere aspiración silente, por lo que se requiere una evaluación instrumental.",
+rubric:["Fundamenta el origen neurogénico (tronco cerebral, centro de la deglución o pares craneales).","Diferencia de la presbifagia (no es disfagia por sí sola).","Relaciona la reducida elevación laríngea o los residuos con aspiración durante y/o después de la deglución.","Menciona la aspiración silente y/o la necesidad de evaluación instrumental."]}}
+]});
+
+</script>
+<script>
+(function(){
+"use strict";
+// ---------- almacenamiento seguro ----------
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(k);}catch(e){}}
+};
+const K_NAME="np_nombre", K_HIST="np_historial", K_NAMES="np_nombres";
+const progKey=(name,uid)=>"np_prog_"+name.toLowerCase()+"_"+uid;
+const lastKey=(name,uid)=>"np_ultimo_"+name.toLowerCase()+"_"+uid;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const LET=["a","b","c","d"];
+const DIFF={1:"Fácil",2:"Intermedia",3:"Difícil"};
+const CLR={u1:"c1",u2:"c2",u3:"c3"};
+const fmt=n=>(Math.round(n*10)/10).toString().replace(".",",");
+const unitById=id=>UNITS.find(u=>u.id===id);
+
+const S={name:store.get(K_NAME,""),view:"home",unit:null,prog:null,tab:"q",caseIdx:null,result:null,filterName:"",filterUnit:""};
+const app=document.getElementById("app");
+const counterEl=document.getElementById("counter");
+
+// ---------- progreso ----------
+function newProgress(u){
+  const order=[];
+  [1,2,3].forEach(d=>{order.push(...shuffle(u.questions.map((q,i)=>q.d===d?i:-1).filter(i=>i>=0)));});
+  const perm={};u.questions.forEach((q,i)=>perm[i]=shuffle([0,1,2,3]));
+  const cperm={};u.cases.forEach((c,ci)=>c.items.forEach((it,ii)=>cperm[ci+"-"+ii]=shuffle([0,1,2,3])));
+  return {name:S.name,uid:u.id,started:Date.now(),order,perm,ans:{},cperm,cans:{},open:{},pos:0,done:false};
+}
+function score(u,p){
+  let alt=0,byD={1:0,2:0,3:0},ans=0;
+  u.questions.forEach((q,i)=>{if(p.ans[i]!==undefined){ans++;if(p.ans[i]===0){alt++;byD[q.d]++;}}});
+  let cas=0,cans=0,caseDetail=[];
+  u.cases.forEach((c,ci)=>{let s=0;c.items.forEach((it,ii)=>{const a=p.cans[ci+"-"+ii];if(a!==undefined){cans++;if(a===0)s++;}});
+    const o=p.open[ci];if(o&&o.score!==undefined&&o.final){cans++;s+=o.score;}cas+=s;caseDetail.push(s);});
+  return {alt,cas,total:alt+cas,byD,answered:ans+cans,max:u.questions.length+u.cases.length*5,altMax:u.questions.length,casMax:u.cases.length*5,caseDetail};
+}
+function save(){if(S.prog&&S.unit)store.set(progKey(S.name,S.unit.id),S.prog);}
+
+// ---------- contador ----------
+function renderCounter(){
+  if(S.view!=="quiz"||!S.unit||!S.prog){counterEl.innerHTML="";return;}
+  const sc=score(S.unit,S.prog);
+  counterEl.innerHTML=
+    `<span class="chip">Alternativas <b>${sc.alt}/${sc.altMax}</b></span>`+
+    `<span class="chip">Casos <b>${fmt(sc.cas)}/${sc.casMax}</b></span>`+
+    `<span class="chip total">Total <b>${fmt(sc.total)}/${sc.max}</b></span>`+
+    `<span class="chip sub">Respondidas ${sc.answered}/${sc.max}</span>`;
+}
+
+// ---------- vistas ----------
+function go(view){S.view=view;render();window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});}
+function render(){
+  if(S.view==="home")renderHome();
+  else if(S.view==="units")renderUnits();
+  else if(S.view==="quiz")renderQuiz();
+  else if(S.view==="summary")renderSummary();
+  else if(S.view==="results")renderResults();
+  renderCounter();
+  document.getElementById("navResults").style.display=S.view==="results"?"none":"";
+  document.getElementById("navHome").style.display=(S.view==="home"||S.view==="units")?"none":"";
+}
+
+function renderHome(){
+  const names=store.get(K_NAMES,[]);
+  app.innerHTML=`<div class="card hero">
+    <div class="big">🧠</div>
+    <h1>Neuropsiquiatría en el curso de la vida</h1>
+    <p class="muted">Repaso para el examen: 3 unidades, 90 preguntas de alternativas y 15 casos clínicos.</p>
+    <div class="home-form">
+      <label for="nm" class="small muted" style="text-align:left;font-weight:700">¿Quién va a estudiar hoy?</label>
+      <input id="nm" class="input" list="nmlist" placeholder="Escribe tu nombre" maxlength="40" value="${esc(S.name)}" autocomplete="off">
+      <datalist id="nmlist">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+      <button class="btn" data-a="start">Comenzar ✨</button>
+      <button class="btn ghost" data-a="results">Ver resultados</button>
+    </div>
+  </div>
+  <p class="foot">Tu progreso y tus puntajes se guardan en este navegador.</p>`;
+  const nm=document.getElementById("nm");
+  nm.addEventListener("keydown",e=>{if(e.key==="Enter")act("start");});
+  setTimeout(()=>nm.focus(),50);
+}
+
+function renderUnits(){
+  const hist=store.get(K_HIST,[]);
+  app.innerHTML=`<div class="row" style="justify-content:space-between">
+      <div><h1>Hola, ${esc(S.name)} 👋</h1><p class="muted" style="margin:0">Elige una unidad para practicar.</p></div>
+      <button class="btn ghost small" data-a="changeName">Cambiar nombre</button>
+    </div>
+    <div class="units">${UNITS.map(u=>{
+      const p=store.get(progKey(S.name,u.id),null);
+      const mine=hist.filter(h=>h.uid===u.id&&h.name.toLowerCase()===S.name.toLowerCase());
+      const best=mine.length?Math.max(...mine.map(h=>h.total)):null;
+      const max=u.questions.length+u.cases.length*5;
+      let status="",btns="";
+      if(p&&!p.done){const sc=score(u,p);const pc=Math.round(sc.answered/sc.max*100);
+        status=`<span class="pill prog">En progreso: ${sc.answered}/${sc.max} respondidas</span>`;
+        btns=`<div class="bar"><i style="width:${pc}%"></i></div><div class="row"><button class="btn" data-a="open" data-u="${u.id}">Continuar</button><button class="btn danger small" data-a="restart" data-u="${u.id}">Reiniciar</button></div>`;
+      }else{btns=`<div class="row"><button class="btn" data-a="open" data-u="${u.id}">Comenzar</button></div>`;}
+      return `<div class="unit ${CLR[u.id]}">
+        <span class="tag">${esc(u.num)}</span>
+        <h2>${esc(u.title)}</h2>
+        <ul>${u.topics.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+        <div class="meta"><span class="pill">${u.questions.length} alternativas</span><span class="pill">${u.cases.length} casos clínicos</span><span class="pill">${max} puntos</span>
+        ${best!==null?`<span class="pill best">Mejor puntaje: ${fmt(best)}/${max}</span>`:""}${mine.length?`<span class="pill">${mine.length} intento${mine.length>1?"s":""}</span>`:""}${status}</div>
+        ${btns}</div>`;}).join("")}</div>`;
+}
+
+// ----- cuestionario -----
+function openUnit(uid){
+  const u=unitById(uid);S.unit=u;
+  let p=store.get(progKey(S.name,uid),null);
+  if(!p||p.done||!p.order||p.order.length!==u.questions.length){p=newProgress(u);}
+  S.prog=p;S.tab="q";S.caseIdx=null;save();go("quiz");
+}
+
+function renderQuiz(){
+  const u=S.unit,p=S.prog,sc=score(u,p);
+  const casesDone=u.cases.filter((c,ci)=>caseComplete(ci)).length;
+  let html=`<div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <div><span class="tag pill" style="font-weight:800">${esc(u.num)}</span> <span class="small muted" style="font-weight:700">${esc(u.title)}</span></div>
+  </div>
+  <div class="tabs">
+    <button class="tab ${S.tab==="q"?"on":""}" data-a="tab" data-t="q">Alternativas (${Object.keys(p.ans).length}/${u.questions.length})</button>
+    <button class="tab ${S.tab==="c"?"on":""}" data-a="tab" data-t="c">Casos clínicos (${casesDone}/${u.cases.length})</button>
+  </div>`;
+  if(sc.answered===sc.max&&!p.done){html+=`<div class="card" style="margin-bottom:14px;background:var(--menta-l);border-color:#c7ebdc"><div class="row" style="justify-content:space-between"><b>🎉 ¡Respondiste todo! Ya puedes ver tu resultado final.</b><button class="btn" data-a="finish">Ver resultado</button></div></div>`;}
+  html+=S.tab==="q"?quizQuestion():(S.caseIdx===null?caseList():caseView(S.caseIdx));
+  app.innerHTML=html;
+}
+
+function optButtons(qobj,perm,chosen,act,key){
+  const answered=chosen!==undefined;
+  return `<div class="opts">${perm.map((oi,pos)=>{
+    const [txt,exp]=qobj.o[oi];let cls="";
+    if(answered){cls=oi===0?"ok":(oi===chosen?"bad":"dim");}
+    return `<button class="opt ${cls}" ${answered?"disabled":""} data-a="${act}" data-k="${key}" data-o="${oi}">
+      <span class="let">${LET[pos]}</span><span class="body">${esc(txt)}${answered?`<span class="exp">${esc(exp)}</span>`:""}</span></button>`;}).join("")}</div>
+    ${answered?`<div class="verdict ${chosen===0?"ok":"bad"}">${chosen===0?"✔ ¡Correcta!":"✘ Incorrecta: la respuesta correcta está marcada en verde."}</div>`:""}`;
+}
+
+function quizQuestion(){
+  const u=S.unit,p=S.prog,pos=Math.min(p.pos,p.order.length-1),qi=p.order[pos],q=u.questions[qi];
+  const dots=p.order.map((qq,i)=>{const a=p.ans[qq];const c=a===undefined?"":(a===0?"ok":"bad");
+    const sep=(i===10||i===20)?'<span style="flex-basis:100%;height:0"></span>':"";
+    return `${sep}<button class="dot ${c} ${i===pos?"cur":""}" data-a="goto" data-i="${i}" title="Pregunta ${i+1}">${i+1}</button>`;}).join("");
+  return `<div class="card">
+    <div class="qhead"><span class="diff d${q.d}">${DIFF[q.d]}</span><span class="topic">${esc(q.t)}</span><span class="spacer"></span><span class="small muted" style="font-weight:700">Pregunta ${pos+1} de ${p.order.length}</span></div>
+    <div class="qtext">${esc(q.q)}</div>
+    ${optButtons(q,p.perm[qi],p.ans[qi],"ans",qi)}
+    <div class="nav"><button class="btn ghost" data-a="prev" ${pos===0?"disabled":""}>← Anterior</button>
+    ${pos<p.order.length-1?`<button class="btn" data-a="next">Siguiente →</button>`:`<button class="btn" data-a="tab" data-t="c">Ir a casos clínicos →</button>`}</div>
+    <div class="dots-label">Fáciles 1–10 · Intermedias 11–20 · Difíciles 21–30</div>
+    <div class="dots">${dots}</div>
+  </div>`;
+}
+
+function caseComplete(ci){const c=S.unit.cases[ci],p=S.prog;return c.items.every((it,ii)=>p.cans[ci+"-"+ii]!==undefined)&&p.open[ci]&&p.open[ci].final;}
+function caseScore(ci){const c=S.unit.cases[ci],p=S.prog;let s=0;c.items.forEach((it,ii)=>{if(p.cans[ci+"-"+ii]===0)s++;});if(p.open[ci]&&p.open[ci].final)s+=p.open[ci].score;return s;}
+
+function caseList(){
+  const u=S.unit;
+  return `<div class="card"><h2>Casos clínicos</h2>
+  <p class="muted small" style="margin-top:0">Cada caso vale 5 puntos: 4 preguntas guiadas de alternativas (1 punto cada una) y una pregunta de desarrollo que autoevalúas con la pauta (0, 0,5 o 1 punto).</p>
+  <div class="case-list">${u.cases.map((c,ci)=>{const done=caseComplete(ci);
+    const started=c.items.some((it,ii)=>S.prog.cans[ci+"-"+ii]!==undefined)||S.prog.open[ci];
+    return `<button class="case-item" data-a="case" data-c="${ci}"><span class="case-num">${ci+1}</span>
+    <span class="grow"><b>${esc(c.title)}</b><br><span class="small muted">${done?`Completado · ${fmt(caseScore(ci))}/5 puntos`:(started?"En progreso":"Sin comenzar")}</span></span><span>${done?"✅":"→"}</span></button>`;}).join("")}</div></div>`;
+}
+
+function caseView(ci){
+  const c=S.unit.cases[ci],p=S.prog;
+  let html=`<div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="linkbtn" data-a="caseback">← Todos los casos</button><span class="small muted" style="font-weight:700">Caso ${ci+1} de ${S.unit.cases.length} · ${fmt(caseScore(ci))}/5</span></div>
+    <div class="vignette"><div class="lbl">Caso clínico ${ci+1}: ${esc(c.title)}</div><p style="margin:.4em 0 0">${esc(c.v)}</p></div>`;
+  let unlocked=true;
+  c.items.forEach((it,ii)=>{
+    if(!unlocked)return;
+    const k=ci+"-"+ii,a=p.cans[k];
+    html+=`<div class="step"><div class="step-h">Pregunta ${ii+1} de 5 · alternativas</div><div class="qtext">${esc(it.q)}</div>${optButtons(it,p.cperm[k],a,"cans",k)}</div>`;
+    if(a===undefined)unlocked=false;
+  });
+  if(unlocked){
+    const o=p.open[ci]||{text:"",shown:false,checks:[],score:undefined,final:false};
+    html+=`<div class="step"><div class="step-h">Pregunta 5 de 5 · desarrollo</div><div class="qtext">${esc(c.open.q)}</div>`;
+    if(!o.shown){
+      html+=`<textarea id="openTxt" class="input" placeholder="Escribe tu respuesta como si fuera la prueba: hipótesis, hallazgos que la apoyan y por qué no es otro cuadro parecido…">${esc(o.text||"")}</textarea>
+      <p class="small muted">Escribe al menos un par de líneas antes de ver la respuesta modelo.</p>
+      <button class="btn" data-a="reveal" data-c="${ci}">Ver respuesta modelo y pauta</button>`;
+    }else{
+      const n=c.open.rubric.length,ck=o.checks||[],nc=ck.filter(Boolean).length;
+      const sug=nc>=n?1:(nc>=Math.ceil(n/2)?0.5:0);
+      html+=`<div class="small muted" style="font-weight:700;margin-bottom:4px">Tu respuesta:</div><div class="mine">${esc(o.text)}</div>
+      <div class="model"><div class="lbl">Respuesta modelo</div><p style="margin:.4em 0 0">${esc(c.open.model)}</p></div>
+      <h3>Pauta: marca los puntos que incluiste</h3>
+      <div class="rubric">${c.open.rubric.map((r,ri)=>`<label><input type="checkbox" data-a="chk" data-c="${ci}" data-r="${ri}" ${ck[ri]?"checked":""} ${o.final?"disabled":""}><span>${esc(r)}</span></label>`).join("")}</div>`;
+      if(!o.final){
+        const cur=o.score!==undefined?o.score:sug;
+        html+=`<p class="small muted">Puntaje sugerido según la pauta: <b>${fmt(sug)}</b> (todos los puntos = 1; al menos la mitad = 0,5). Puedes ajustarlo:</p>
+        <div class="scorepick">${[0,0.5,1].map(v=>`<button class="${cur===v?"on":""}" data-a="pick" data-c="${ci}" data-v="${v}">${fmt(v)} pto${v===1?"":"s"}</button>`).join("")}</div>
+        <button class="btn" data-a="confirmOpen" data-c="${ci}">Confirmar puntaje</button>`;
+      }else{html+=`<p class="locked">✔ Puntaje registrado: ${fmt(o.score)} / 1</p>`;}
+    }
+    html+=`</div>`;
+  }
+  const last=ci===S.unit.cases.length-1;
+  html+=`<div class="nav"><button class="btn ghost" data-a="case" data-c="${ci-1}" ${ci===0?"disabled":""}>← Caso anterior</button>
+    ${last?`<button class="btn ghost" data-a="caseback">Volver a la lista</button>`:`<button class="btn" data-a="case" data-c="${ci+1}">Caso siguiente →</button>`}</div></div>`;
+  return html;
+}
+
+// ----- finalizar -----
+function finish(){
+  const u=S.unit,p=S.prog,sc=score(u,p);
+  if(sc.answered<sc.max)return;
+  const rec={name:S.name,uid:u.id,date:Date.now(),alt:sc.alt,cas:sc.cas,total:sc.total,max:sc.max,byD:sc.byD,caseDetail:sc.caseDetail};
+  if(!p.done){const h=store.get(K_HIST,[]);h.push(rec);store.set(K_HIST,h);p.done=true;}
+  store.set(lastKey(S.name,u.id),p);store.del(progKey(S.name,u.id));
+  S.result={rec,prog:p,uid:u.id};go("summary");
+}
+
+function renderSummary(){
+  const {rec,prog,uid}=S.result,u=unitById(uid),pct=Math.round(rec.total/rec.max*100);
+  const msg=pct>=85?"¡Excelente! 🌟":pct>=70?"¡Muy bien! 💙":pct>=55?"Vas bien, sigue repasando 💪":"A repasar con calma, ¡tú puedes! 🌱";
+  const wrong=prog.order.filter(qi=>prog.ans[qi]!==0);
+  const wrongCases=[];u.cases.forEach((c,ci)=>c.items.forEach((it,ii)=>{if(prog.cans[ci+"-"+ii]!==0)wrongCases.push({c,ci,it,ii});}));
+  app.innerHTML=`<div class="card" style="text-align:center">
+    <div class="confetti">🎓</div><h1>${msg}</h1><p class="muted">${esc(rec.name)} · ${esc(u.num)}: ${esc(u.title)}</p>
+    <div class="big-score">${fmt(rec.total)}<span style="font-size:1.3rem;color:var(--muted)"> / ${rec.max}</span></div>
+    <p class="muted" style="font-weight:700">${pct}% de logro</p>
+    <div class="stats">
+      <div class="stat"><div class="v">${rec.byD[1]}/10</div><div class="k">Fáciles</div></div>
+      <div class="stat"><div class="v">${rec.byD[2]}/10</div><div class="k">Intermedias</div></div>
+      <div class="stat"><div class="v">${rec.byD[3]}/10</div><div class="k">Difíciles</div></div>
+      <div class="stat"><div class="v">${fmt(rec.cas)}/25</div><div class="k">Casos clínicos</div></div>
+    </div>
+    <div class="row" style="justify-content:center"><button class="btn" data-a="toUnits">Volver a las unidades</button><button class="btn ghost" data-a="results">Ver historial</button></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Revisión de errores (${wrong.length+wrongCases.length})</h2>
+  ${wrong.length+wrongCases.length===0?`<p class="muted">¡No tuviste errores en las alternativas! 🎉</p>`:""}
+  ${wrong.map(qi=>{const q=u.questions[qi],ch=prog.ans[qi];return `<div class="review-item"><div class="small"><span class="diff d${q.d}">${DIFF[q.d]}</span> <span class="topic">${esc(q.t)}</span></div>
+    <div class="q" style="margin-top:6px">${esc(q.q)}</div>
+    <div class="small" style="color:var(--bad-ink)"><b>Marcaste:</b> ${esc(q.o[ch][0])}<br>${esc(q.o[ch][1])}</div>
+    <div class="small" style="color:var(--ok-ink);margin-top:6px"><b>Correcta:</b> ${esc(q.o[0][0])}<br>${esc(q.o[0][1])}</div></div>`;}).join("")}
+  ${wrongCases.map(w=>{const ch=prog.cans[w.ci+"-"+w.ii];return `<div class="review-item"><div class="small topic">Caso ${w.ci+1}: ${esc(w.c.title)}</div><div class="q" style="margin-top:6px">${esc(w.it.q)}</div>
+    <div class="small" style="color:var(--bad-ink)"><b>Marcaste:</b> ${esc(w.it.o[ch][0])}<br>${esc(w.it.o[ch][1])}</div>
+    <div class="small" style="color:var(--ok-ink);margin-top:6px"><b>Correcta:</b> ${esc(w.it.o[0][0])}<br>${esc(w.it.o[0][1])}</div></div>`;}).join("")}
+  </div>`;
+}
+
+// ----- resultados -----
+function renderResults(){
+  const hist=store.get(K_HIST,[]).slice().sort((a,b)=>b.date-a.date);
+  const names=[...new Set(hist.map(h=>h.name))];
+  if(S.filterName===""&&S.name&&names.some(n=>n.toLowerCase()===S.name.toLowerCase()))S.filterName=names.find(n=>n.toLowerCase()===S.name.toLowerCase());
+  const rows=hist.filter(h=>(!S.filterName||h.name===S.filterName)&&(!S.filterUnit||h.uid===S.filterUnit));
+  const d=t=>{const x=new Date(t);return x.toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit",year:"numeric"})+" "+x.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});};
+  const trend=UNITS.map(u=>{
+    const pts=hist.filter(h=>h.uid===u.id&&(!S.filterName||h.name===S.filterName)).sort((a,b)=>a.date-b.date).map(h=>Math.round(h.total/h.max*100));
+    return `<div class="card"><div class="small" style="font-weight:800">${esc(u.num)}</div>${spark(pts,u.id)}<div class="small muted">${pts.length?`${pts.length} intento${pts.length>1?"s":""} · último ${pts[pts.length-1]}% · mejor ${Math.max(...pts)}%`:"Sin intentos aún"}</div></div>`;}).join("");
+  app.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h1 style="margin:0">Resultados 📈</h1>
+    ${S.name?`<button class="btn ghost small" data-a="toUnits">Ir a las unidades</button>`:`<button class="btn ghost small" data-a="toHome">Inicio</button>`}</div>
+    <p class="muted">Historial de cuestionarios terminados. Así puedes ver si el estudio va mejorando.</p>
+    <div class="row">
+      <select class="input" id="fName"><option value="">Todas las personas</option>${names.map(n=>`<option ${n===S.filterName?"selected":""} value="${esc(n)}">${esc(n)}</option>`).join("")}</select>
+      <select class="input" id="fUnit"><option value="">Todas las unidades</option>${UNITS.map(u=>`<option ${u.id===S.filterUnit?"selected":""} value="${u.id}">${esc(u.num)}</option>`).join("")}</select>
+    </div>
+    <div class="trend">${trend}</div>
+    ${rows.length?`<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>Unidad</th><th>Alternativas</th><th>Casos</th><th>Total</th><th>%</th></tr></thead><tbody>
+    ${rows.map(h=>{const pc=Math.round(h.total/h.max*100);const col=pc>=70?"var(--ok-ink)":pc>=55?"#8a6a00":"var(--bad-ink)";
+      return `<tr><td>${d(h.date)}</td><td>${esc(h.name)}</td><td>${esc((unitById(h.uid)||{}).num||h.uid)}</td><td>${h.alt}/30 <span class="small muted">(${h.byD[1]}·${h.byD[2]}·${h.byD[3]})</span></td><td>${fmt(h.cas)}/25</td><td><b>${fmt(h.total)}/${h.max}</b></td><td class="pct" style="color:${col}">${pc}%</td></tr>`;}).join("")}
+    </tbody></table></div><p class="small muted">Entre paréntesis: correctas fáciles · intermedias · difíciles.</p>`:`<div class="empty">Aún no hay cuestionarios terminados${S.filterName?" para "+esc(S.filterName):""}. ¡Completa una unidad para ver tu puntaje aquí!</div>`}
+    ${hist.length?`<div style="margin-top:16px"><button class="btn danger small" data-a="clearHist">Borrar historial</button></div>`:""}
+  </div>`;
+  document.getElementById("fName").onchange=e=>{S.filterName=e.target.value;renderResults();};
+  document.getElementById("fUnit").onchange=e=>{S.filterUnit=e.target.value;renderResults();};
+}
+function spark(pts,uid){
+  const w=220,h=60,pad=6,col={u1:"#3f9fd0",u2:"#7d62cf",u3:"#3d9a77"}[uid];
+  if(!pts.length)return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}"><line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#dbe8f2" stroke-width="2"/></svg>`;
+  const xs=pts.map((p,i)=>pts.length===1?w/2:pad+i*(w-2*pad)/(pts.length-1));
+  const ys=pts.map(p=>h-pad-(p/100)*(h-2*pad));
+  const line=xs.map((x,i)=>`${i?"L":"M"}${x.toFixed(1)},${ys[i].toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Tendencia de puntajes">
+    <line x1="${pad}" y1="${(h-pad-(0.7)*(h-2*pad)).toFixed(1)}" x2="${w-pad}" y2="${(h-pad-(0.7)*(h-2*pad)).toFixed(1)}" stroke="#dbe8f2" stroke-dasharray="4 4"/>
+    <path d="${line}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${xs.map((x,i)=>`<circle cx="${x.toFixed(1)}" cy="${ys[i].toFixed(1)}" r="3.5" fill="#fff" stroke="${col}" stroke-width="2"><title>${pts[i]}%</title></circle>`).join("")}</svg>`;
+}
+
+// ---------- acciones ----------
+function act(a,el){
+  const d=el?el.dataset:{};
+  switch(a){
+    case "start":{const v=(document.getElementById("nm").value||"").trim().replace(/\s+/g," ");
+      if(!v){document.getElementById("nm").focus();return;}
+      S.name=v;store.set(K_NAME,v);const ns=store.get(K_NAMES,[]);if(!ns.some(n=>n.toLowerCase()===v.toLowerCase())){ns.push(v);store.set(K_NAMES,ns);}
+      S.filterName="";go("units");break;}
+    case "changeName":go("home");break;
+    case "results":S.filterName="";go("results");break;
+    case "toUnits":S.name?go("units"):go("home");break;
+    case "toHome":go(S.name?"units":"home");break;
+    case "open":openUnit(d.u);break;
+    case "restart":if(confirm("¿Reiniciar esta unidad? Se perderá el avance actual (el historial no se borra).")){store.del(progKey(S.name,d.u));openUnit(d.u);}break;
+    case "tab":S.tab=d.t;S.caseIdx=null;go("quiz");break;
+    case "ans":{const qi=+d.k;if(S.prog.ans[qi]!==undefined)return;S.prog.ans[qi]=+d.o;save();renderQuiz();renderCounter();break;}
+    case "next":S.prog.pos=Math.min(S.prog.pos+1,S.prog.order.length-1);save();go("quiz");break;
+    case "prev":S.prog.pos=Math.max(S.prog.pos-1,0);save();go("quiz");break;
+    case "goto":S.prog.pos=+d.i;save();go("quiz");break;
+    case "case":{const c=+d.c;if(c<0||c>=S.unit.cases.length)return;S.caseIdx=c;go("quiz");break;}
+    case "caseback":S.caseIdx=null;go("quiz");break;
+    case "cans":{const k=d.k;if(S.prog.cans[k]!==undefined)return;S.prog.cans[k]=+d.o;save();const y=window.scrollY;renderQuiz();renderCounter();window.scrollTo(0,y);break;}
+    case "reveal":{const ci=+d.c,t=(document.getElementById("openTxt").value||"").trim();
+      if(t.length<15){alert("Escribe tu respuesta (al menos un par de líneas) antes de ver la respuesta modelo. ¡Así practicas para la prueba de desarrollo!");return;}
+      S.prog.open[ci]={text:t,shown:true,checks:[],score:undefined,final:false};save();const y=window.scrollY;renderQuiz();window.scrollTo(0,y);break;}
+    case "chk":{const ci=+d.c,o=S.prog.open[ci];if(!o||o.final)return;o.checks=o.checks||[];o.checks[+d.r]=el.checked;o.score=undefined;save();const y=window.scrollY;renderQuiz();window.scrollTo(0,y);break;}
+    case "pick":{const o=S.prog.open[+d.c];if(!o||o.final)return;o.score=parseFloat(d.v);save();const y=window.scrollY;renderQuiz();window.scrollTo(0,y);break;}
+    case "confirmOpen":{const ci=+d.c,o=S.prog.open[ci],c=S.unit.cases[ci];if(!o||o.final)return;
+      if(o.score===undefined){const n=c.open.rubric.length,nc=(o.checks||[]).filter(Boolean).length;o.score=nc>=n?1:(nc>=Math.ceil(n/2)?0.5:0);}
+      o.final=true;save();const y=window.scrollY;renderQuiz();renderCounter();window.scrollTo(0,y);break;}
+    case "finish":finish();break;
+    case "clearHist":if(confirm("¿Borrar TODO el historial de resultados de este navegador? Esta acción no se puede deshacer.")){store.del(K_HIST);renderResults();}break;
+  }
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-a]");if(!el)return;
+  if(el.tagName==="INPUT")return; // checkboxes se manejan con change
+  if(el.disabled)return;act(el.dataset.a,el);
+});
+document.addEventListener("change",e=>{const el=e.target;if(el.matches('input[type="checkbox"][data-a]'))act(el.dataset.a,el);});
+document.getElementById("navResults").onclick=()=>act("results");
+document.getElementById("navHome").onclick=()=>act("toHome");
+document.getElementById("brand").onclick=()=>act("toHome");
+
+// inicio
+S.view="home";
+render();
+})();
+
+</script>
+</body>
+</html>
