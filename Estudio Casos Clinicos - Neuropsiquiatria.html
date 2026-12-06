@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio · Casos clínicos · Neuropsiquiatría en el curso de la vida</title>
+<style>
+:root{
+  --bg:#f5f7f8; --card:#ffffff; --ink:#1c2a33; --muted:#5b6b75; --line:#dde4e8;
+  --pri:#1b5e7f; --pri2:#e6f1f6; --acc:#d9822b; --acc2:#fdf1e4;
+  --ok:#2f855a; --ok2:#e6f4ec; --warn:#b7791f; --bad:#c53030; --bad2:#fdecec;
+  --ef:#1b5e7f; --act:#2c7a7b; --par:#6b46c1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+header{background:var(--pri);color:#fff;padding:18px 20px 0}
+.hwrap{max-width:1100px;margin:0 auto}
+header h1{margin:0;font-size:1.35rem;font-weight:650}
+header .sub{opacity:.85;font-size:.92rem;margin-top:2px}
+.hstats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.pill b{font-weight:700}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;color:#d6e8f0;padding:10px 14px;font-size:.95rem;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;font-family:inherit}
+nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav button.on{background:var(--bg);color:var(--pri);font-weight:650}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 80px}
+section.tab{display:none}
+section.tab.on{display:block}
+h2{font-size:1.4rem;margin:0 0 6px;color:var(--pri)}
+h3{font-size:1.12rem;margin:22px 0 8px}
+h4{margin:14px 0 6px;font-size:1rem}
+p{margin:6px 0 10px}
+.lead{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tip{background:var(--acc2);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin:12px 0}
+.info{background:var(--pri2);border-left:4px solid var(--pri);padding:10px 14px;border-radius:8px;margin:12px 0}
+.bad{background:var(--bad2);border-left:4px solid var(--bad);padding:10px 14px;border-radius:8px;margin:12px 0}
+.okb{background:var(--ok2);border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin:12px 0}
+ul,ol{padding-left:22px;margin:6px 0 10px}
+li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--pri2);color:var(--pri);font-weight:650}
+.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--line);margin:10px 0}
+.tw table{border:0}
+.tw th:first-child,.tw td:first-child{border-left:0}
+.tw th:last-child,.tw td:last-child{border-right:0}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--pri2);color:var(--pri);font-weight:600;margin-right:4px}
+.tag.u2{background:#e9f5ee;color:#276749}
+.tag.u3{background:#efe9fb;color:#553c9a}
+.tag.ex{background:var(--acc2);color:#9c4d10}
+/* CIF arrows */
+.cif{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.cif div{border-radius:10px;padding:12px;color:#fff}
+.cif .a{background:var(--ef)} .cif .b{background:var(--act)} .cif .c{background:var(--par)}
+.cif b{display:block;font-size:.95rem;letter-spacing:.3px;margin-bottom:4px}
+.cif small{display:block;opacity:.92;font-size:.88rem}
+@media(max-width:700px){.cif{grid-template-columns:1fr}}
+.lbl{font-weight:700}
+.lbl.ef{color:var(--ef)} .lbl.act{color:var(--act)} .lbl.par{color:var(--par)} .lbl.ctx{color:var(--acc)}
+/* cases */
+.casehead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.casehead h3{margin:4px 0}
+.casetext{background:#fbfcfd;border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:.96rem}
+mark{background:#fff3c4;padding:0 2px;border-radius:3px}
+.keys{margin:10px 0}
+.key{display:grid;grid-template-columns:1fr 24px 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.key:last-child{border-bottom:0}
+.key .f{color:#444;font-style:italic}
+.key .arr{color:var(--acc);text-align:center;font-weight:700}
+.key .i{font-weight:600;color:var(--pri)}
+@media(max-width:600px){.key{grid-template-columns:1fr}.key .arr{display:none}.key .i:before{content:"→ ";color:var(--acc)}}
+.q{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}
+.q .qt{padding:10px 14px;font-weight:600;background:#f8fafb;border-radius:10px 10px 0 0}
+.q .qb{padding:10px 14px}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:.93rem;resize:vertical;background:#fffef8}
+textarea:focus{outline:2px solid var(--pri2);border-color:var(--pri)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--pri);font-weight:600;padding:4px 0;user-select:none}
+details .ans{background:var(--ok2);border-radius:8px;padding:10px 14px;margin-top:6px;font-size:.94rem}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.btn.small{padding:5px 10px;font-size:.82rem}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted);cursor:pointer;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.chk input{accent-color:var(--ok)}
+.chk.done{background:var(--ok2);color:var(--ok);border-color:#b7dfc6}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.subnav button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;font:inherit;font-size:.88rem;color:var(--ink)}
+.subnav button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.subnav button .d{color:var(--ok);font-weight:700}
+.formula{font-family:Consolas,Menlo,monospace;background:#1c2a33;color:#e8f1f5;padding:10px 14px;border-radius:8px;font-size:.88rem;overflow-x:auto;white-space:pre-wrap}
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fc{width:100%;max-width:620px;min-height:230px;perspective:1200px;cursor:pointer}
+.fc-in{position:relative;width:100%;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.fc-f{background:#fff;font-size:1.12rem;font-weight:600}
+.fc-b{background:var(--pri);color:#fff;transform:rotateY(180deg);font-size:.98rem}
+.fc-b ul{text-align:left}
+.fc small{position:absolute;top:10px;left:14px;font-size:.75rem;color:var(--muted);font-weight:500}
+.fc-b small{color:#cfe3ec}
+.fc-ctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;width:100%;max-width:620px}
+.bar div{height:100%;background:var(--ok);transition:width .3s}
+.timer{font-family:Consolas,Menlo,monospace;font-size:1.6rem;font-weight:700;color:var(--pri)}
+.timer.low{color:var(--bad)}
+.plan li{margin:6px 0}
+.small{font-size:.86rem;color:var(--muted)}
+.hide{display:none!important}
+@media print{header nav,.btn,textarea,.chk,.subnav{display:none!important} section.tab{display:block!important} details{display:block} details .ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <h1>Neuropsiquiatría en el curso de la vida · Estudio de casos clínicos</h1>
+    <div class="sub">Fonoaudiología · Examen escrito (30%) · Docente Rocío Vera G.</div>
+    <div class="hstats">
+      <span class="pill" id="countdown">Examen: 10/12/2026</span>
+      <span class="pill">Casos dominados: <b id="prog">0</b></span>
+      <span class="pill">Flashcards sabidas: <b id="fcprog">0</b></span>
+    </div>
+    <nav id="nav">
+      <button data-t="inicio" class="on">Inicio</button>
+      <button data-t="metodo">Método CIF</button>
+      <button data-t="escalas">Escalas</button>
+      <button data-t="resueltos">Casos de la clase</button>
+      <button data-t="simulacro">Simulacro</button>
+      <button data-t="repaso">Repaso rápido</button>
+      <button data-t="flash">Flashcards</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= INICIO ================= -->
+<section class="tab on" id="inicio">
+  <h2>¿Cómo es la prueba?</h2>
+  <p class="lead">Según la ficha técnica: examen escrito teórico-práctico, el 10 de diciembre, con ponderación de 30%.</p>
+  <div class="grid g3">
+    <div class="card"><h4>📋 2 casos clínicos</h4><p>Cada caso trae <b>4 preguntas de desarrollo</b> (8 en total).</p></div>
+    <div class="card"><h4>🧒 + 🧓 Unidades II y III</h4><p>Lo más probable es <b>un caso infantil</b> (trastornos del neurodesarrollo) y <b>un caso adulto</b> (disartria, apraxia, afasia, disfagia, demencias).</p></div>
+    <div class="card"><h4>🧠 Integrando la Unidad I</h4><p>Neuroanatomía, síndromes piramidal / extrapiramidal / cerebeloso y examen neurológico <b>dentro</b> de la respuesta.</p></div>
+  </div>
+  <div class="tip"><b>Lo que pide la profe:</b> “analizar críticamente los antecedentes, relacionar la teoría con el caso y <u>fundamentar</u>”. En cada respuesta hay que <b>citar el dato del caso</b> y explicar <b>por qué</b> lleva a esa conclusión. No basta con poner el diagnóstico.</div>
+
+  <h3>Cómo usar esta página</h3>
+  <ol>
+    <li><b>Método CIF</b> y <b>Escalas</b>: aprende la fórmula del diagnóstico y las 3 escalas (Boston, inteligibilidad, FOIS). Son la base de todas las respuestas.</li>
+    <li><b>Casos de la clase</b>: los 4 casos que entregó la profe, resueltos. Primero <b>escribe tu respuesta en el cuadro</b> y después abre la respuesta modelo para comparar.</li>
+    <li><b>Simulacro</b>: 5 casos nuevos con el mismo formato y un cronómetro, para practicar en condiciones de examen.</li>
+    <li><b>Repaso rápido</b> y <b>Flashcards</b>: tablas de diferenciales y preguntas cortas para la última repasada.</li>
+  </ol>
+  <p class="small">Todo lo que escribas y lo que marques como dominado queda guardado en este navegador.</p>
+
+  <h3>Plan sugerido hasta el examen</h3>
+  <div class="card plan">
+    <ul>
+      <li><b>Sáb 6 / Dom 7:</b> Método CIF + Escalas. Resolver por escrito el caso adulto de ejemplo y Camila.</li>
+      <li><b>Lun 8:</b> Jorge y Benjamín + Repaso rápido de la Unidad II (tabla de diferenciales) y de la Unidad I.</li>
+      <li><b>Mar 9:</b> Simulacro: 1 caso infantil + 1 caso adulto con cronómetro. Revisar con la respuesta modelo. Flashcards en la noche.</li>
+      <li><b>Mié 10 (mañana):</b> Solo flashcards y la fórmula CIF. Nada nuevo.</li>
+    </ul>
+  </div>
+
+  <h3>Las 4 preguntas que casi siempre aparecen</h3>
+  <div class="grid g2">
+    <div class="card"><b>1. Diagnóstico fonoaudiológico según CIF</b><br><span class="small">Estructura y función + actividad + participación (+ factores contextuales).</span></div>
+    <div class="card"><b>2. Fundamentación y diagnóstico diferencial</b><br><span class="small">Qué datos del caso lo sustentan y qué otros cuadros descartas, y por qué.</span></div>
+    <div class="card"><b>3. Integración con la Unidad I</b><br><span class="small">Localización de la lesión, síndrome neurológico, pares craneales, etiología.</span></div>
+    <div class="card"><b>4. Rol fonoaudiológico</b><br><span class="small">Qué evaluarías (con qué instrumento), cómo intervendrías, con quién trabajarías.</span></div>
+  </div>
+</section>
+
+<!-- ================= MÉTODO ================= -->
+<section class="tab" id="metodo">
+  <h2>Método: diagnóstico fonoaudiológico según CIF</h2>
+  <p class="lead">La CIF (OMS, 2001) es un modelo <b>biopsicosocial</b>: no describe solo el daño, sino también cómo afecta lo que la persona hace (actividad) y su vida real (participación), dentro de su contexto.</p>
+
+  <div class="cif">
+    <div class="a"><b>ESTRUCTURA Y FUNCIÓN</b><small>Tipo de trastorno + grado de severidad (+ etiología).</small><small style="margin-top:6px"><i>Ej: Disartria atáxica severa (15% inteligibilidad).</i></small></div>
+    <div class="b"><b>ACTIVIDAD</b><small><b>Limitación</b> + grado de severidad + tipo de actividades comunicativas.</small></div>
+    <div class="c"><b>PARTICIPACIÓN</b><small><b>Restricción</b> + grado de severidad + tipo de participación (<b>F</b>amiliar, <b>S</b>ocial, <b>L</b>aboral/escolar).</small></div>
+  </div>
+
+  <h3>La fórmula para escribir</h3>
+  <div class="formula">ESTRUCTURA Y FUNCIÓN:
+  [Trastorno] + [tipo] + [grado] + secundario a / asociado a [causa]
+  → "Afasia de Broca severa secundaria a hematoma intracerebral fronto-parietal izquierdo."
+
+ACTIVIDAD:
+  "Limitación [leve/moderada/severa] para [actividad comunicativa concreta]"
+  → "Limitación severa para expresar necesidades básicas y mantener una conversación."
+
+PARTICIPACIÓN:
+  "Restricción [grado] en la participación [familiar/social/laboral-escolar] debido a ..."
+  → "Restricción severa en la participación familiar, social y laboral."
+
+FACTORES CONTEXTUALES:
+  Ambientales (facilitadores o barreras) + Personales (no se codifican)</div>
+
+  <div class="tip"><b>Truco para no confundir:</b> <b>Actividad = limitación</b> (la tarea: hablar, conversar, comer, leer). <b>Participación = restricción</b> (el lugar de la vida: casa, trabajo, colegio, amigos). Si escribes “restricción para hablar”, está mal. Lo correcto es “limitación para hablar”.</div>
+
+  <h3>Componentes y códigos (apunte de la profe)</h3>
+  <div class="tw"><table>
+    <tr><th>Componente</th><th>Qué describe</th><th>Códigos de ejemplo</th></tr>
+    <tr><td><span class="lbl ef">Funciones corporales (b)</span> y <span class="lbl ef">Estructuras (s)</span></td><td>Órganos, sistemas y funciones fisiológicas implicadas.</td><td>b320 articulación del habla · b310 voz · s320 bulbo raquídeo · s330 nervios craneales del habla</td></tr>
+    <tr><td><span class="lbl act">Actividad (d)</span></td><td>Ejecución de una tarea. Las dificultades son <b>limitaciones</b>.</td><td>d330 hablar · d350 conversar · d550 comer (disfagia)</td></tr>
+    <tr><td><span class="lbl par">Participación (d)</span></td><td>Implicación en situaciones vitales. Las dificultades son <b>restricciones</b>.</td><td>d710 interacciones básicas · d720 relaciones personales · d750 educación o trabajo</td></tr>
+    <tr><td><span class="lbl ctx">Factores ambientales (e)</span></td><td>Entorno físico, social y actitudinal: <b>facilitadores o barreras</b>.</td><td>e310 familiares cercanos · e125 productos y tecnología para la comunicación (CAA, amplificadores)</td></tr>
+    <tr><td><span class="lbl ctx">Factores personales</span></td><td>Edad, género, motivación, afrontamiento, educación, cultura, apoyo emocional. <b>No se codifican.</b></td><td>—</td></tr>
+  </table></div>
+
+  <h3>Plantilla para cada respuesta de desarrollo</h3>
+  <div class="card">
+    <ol>
+      <li><b>Afirma</b> la conclusión en una frase. <i>“La usuaria presenta una afasia de Broca…”</i></li>
+      <li><b>Cita la evidencia del caso.</b> <i>“…ya que su discurso es no fluente (2-3 palabras por enunciado, habla enlentecida), presenta agramatismo y anomia…”</i></li>
+      <li><b>Conecta con la teoría.</b> <i>“…característico de lesiones del giro frontal inferior izquierdo (áreas 44-45 de Brodmann)…”</i></li>
+      <li><b>Descarta alternativas</b> (si corresponde). <i>“Se descarta afasia transcortical motora porque la repetición está alterada.”</i></li>
+      <li><b>Cierra con la implicancia funcional o clínica.</b> <i>“…lo que limita su comunicación en el contexto familiar y laboral.”</i></li>
+    </ol>
+  </div>
+
+  <h3>Errores que restan puntaje</h3>
+  <div class="bad">
+    <ul>
+      <li>Poner el diagnóstico sin el <b>grado de severidad</b> (o sin decir con qué escala lo calculaste).</li>
+      <li>Confundir <b>limitación</b> (actividad) con <b>restricción</b> (participación).</li>
+      <li>Responder con teoría general sin <b>citar datos concretos del caso</b>.</li>
+      <li>Olvidar la <b>deglución</b> cuando el caso menciona alimentación, sonda o “se atora”.</li>
+      <li>Olvidar los <b>factores contextuales</b> (familia, profesión, emociones) y el <b>trabajo en equipo</b>.</li>
+      <li>En niños: decir que el fono “diagnostica TEA o DI”. Esos diagnósticos los hace el equipo médico o psicológico. El fono diagnostica el <b>trastorno del lenguaje / comunicación</b> asociado.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ESCALAS ================= -->
+<section class="tab" id="escalas">
+  <h2>Escalas para poner el grado de severidad</h2>
+  <p class="lead">Cada diagnóstico de estructura y función necesita un grado. Estas son las 3 escalas del material del curso.</p>
+
+  <h3>1. Inteligibilidad del habla (disartria y apraxia del habla)</h3>
+  <p class="small">PEVH Disartria, formato abreviado (Toledo &amp; Tobar, Universidad de Chile)</p>
+  <div class="tw"><table>
+    <tr><th>Grado</th><th>% de palabras inteligibles</th></tr>
+    <tr><td><b>Leve</b></td><td>80% o más</td></tr>
+    <tr><td><b>Moderada</b></td><td>Entre 25% y 75%</td></tr>
+    <tr><td><b>Severa</b></td><td>20% o menos</td></tr>
+  </table></div>
+  <div class="tip">Siempre escribe el porcentaje entre paréntesis: <i>“Apraxia del habla severa (20% de inteligibilidad)”</i>. Si te dan un valor en los vacíos de la escala (por ejemplo 78% o 22%), menciona que está en el límite y justifica a cuál se acerca.</div>
+
+  <h3>2. Escala de severidad de la afasia (Boston)</h3>
+  <p class="small">Basada en la conversación libre, la descripción de una lámina y las fábulas de Esopo.</p>
+  <div class="tw"><table>
+    <tr><th style="width:60px">Grado</th><th>Descripción (resumida)</th><th style="width:120px">Severidad</th></tr>
+    <tr><td><b>0</b></td><td>Ausencia de habla o de comprensión auditiva.</td><td>Muy severa</td></tr>
+    <tr><td><b>1</b></td><td>Toda la comunicación es a partir de <b>expresiones incompletas</b>. El oyente debe inferir, preguntar y adivinar. Se intercambia poca información y <b>el peso de la conversación recae en el oyente</b>.</td><td>Severa</td></tr>
+    <tr><td><b>2</b></td><td>Con ayuda del examinador puede conversar sobre <b>temas familiares</b>. Fracasa a menudo al expresar ideas, pero <b>comparte el peso</b> de la conversación.</td><td>Moderada-severa</td></tr>
+    <tr><td><b>3</b></td><td>Puede referirse a casi todos los problemas de la vida diaria con poca o ninguna ayuda, pero ciertos temas le son muy difíciles o imposibles.</td><td>Moderada</td></tr>
+    <tr><td><b>4</b></td><td>Pérdida obvia de fluidez o de facilidad de comprensión, sin limitar significativamente las ideas.</td><td>Leve</td></tr>
+    <tr><td><b>5</b></td><td>Mínimos deterioros. Dificultades subjetivas que el oyente no nota.</td><td>Muy leve</td></tr>
+  </table></div>
+  <div class="tip">Busca en el caso las <b>palabras clave</b>: “expresiones incompletas / poco informativa” → grado 1. “Con ayuda conversa de temas familiares” → grado 2. La columna de severidad es una equivalencia orientativa. Si la profe usó otra, usa la de ella.</div>
+
+  <h3>3. FOIS: Escala Funcional de Ingesta Oral (disfagia)</h3>
+  <p class="small">Crary, Carnaby-Mann &amp; Groher, 2005</p>
+  <div class="tw"><table>
+    <tr><th style="width:70px">Nivel</th><th>Descripción</th><th>Cómo reconocerlo en el caso</th></tr>
+    <tr><td><b>1</b></td><td>Nada por boca.</td><td>Solo SNG / gastrostomía, “régimen cero”.</td></tr>
+    <tr><td><b>2</b></td><td>Dependiente de alimentación enteral con mínimas ingestas orales.</td><td>Sonda + “pruebas” o pequeñas cantidades en terapia.</td></tr>
+    <tr><td><b>3</b></td><td>Dependiente de alimentación enteral con ingesta oral <b>constante</b> de alimentos.</td><td>Alimentación <b>mixta</b>: SNG + papilla por boca.</td></tr>
+    <tr><td><b>4</b></td><td>Alimentación oral exclusiva con <b>una única</b> consistencia.</td><td>Sin sonda, pero solo papilla (o solo líquidos espesados).</td></tr>
+    <tr><td><b>5</b></td><td>Oral exclusiva con <b>múltiples</b> consistencias, pero con <b>preparación especial y compensaciones</b>.</td><td>Papilla + espesante + maniobras (mentón al pecho, etc.).</td></tr>
+    <tr><td><b>6</b></td><td>Oral exclusiva con múltiples consistencias <b>sin preparación especial</b>, pero con <b>limitación de alimentos</b>.</td><td>Come de todo, pero evita carnes duras o ciertos alimentos.</td></tr>
+    <tr><td><b>7</b></td><td>Oral exclusiva sin restricciones.</td><td>Come de todo con normalidad.</td></tr>
+  </table></div>
+  <div class="info"><b>Signos de alarma de disfagia</b> que debes reconocer en el caso: tos o “atoro” al comer o beber, voz húmeda después de tragar, escurrimiento de alimento, residuos en la boca, comidas muy prolongadas, baja de peso, neumonías a repetición. <b>Los líquidos finos (agua) son la consistencia más riesgosa</b> cuando hay retraso en el disparo de la deglución faríngea.</div>
+</section>
+
+<!-- ================= CASOS RESUELTOS ================= -->
+<section class="tab" id="resueltos">
+  <h2>Casos de la clase, resueltos</h2>
+  <p class="lead">Lee el caso, escribe tu respuesta y después abre la respuesta modelo. Las <mark>partes resaltadas</mark> son los datos clave que debes citar.</p>
+  <div class="subnav" id="sub-resueltos"></div>
+  <div id="cases-resueltos"></div>
+</section>
+
+<!-- ================= SIMULACRO ================= -->
+<section class="tab" id="simulacro">
+  <h2>Simulacro: casos nuevos</h2>
+  <p class="lead">25 casos de práctica con el mismo formato del examen: 16 de la Unidad II (2 de cada trastorno: TDL, fonológico, tartamudez, comunicación social, TEA, DI, TDAH y RGD) y 9 de la Unidad III. Están mezclados para que no sepas de antemano qué cuadro viene. Lee el caso, haz tu diagnóstico y después compara.</p>
+  <div class="card" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="timer" id="tm">30:00</span>
+    <label class="small">Minutos: <input id="tmMin" type="number" value="30" min="5" max="120" style="width:60px;padding:4px;border:1px solid var(--line);border-radius:6px"></label>
+    <button class="btn small" id="tmStart">Iniciar</button>
+    <button class="btn ghost small" id="tmReset">Reiniciar</button>
+    <button class="btn ghost small" id="rnd">🎲 Caso al azar</button>
+    <span class="small">Ponte un tiempo por caso para simular la prueba.</span>
+  </div>
+  <div class="subnav" id="sub-simulacro"></div>
+  <div id="cases-simulacro"></div>
+</section>
+
+<!-- ================= REPASO ================= -->
+<section class="tab" id="repaso">
+  <h2>Repaso rápido</h2>
+  <p class="lead">Tablas para integrar la Unidad I en las respuestas y hacer diagnósticos diferenciales.</p>
+  <div class="subnav" id="sub-repaso">
+    <button data-r="r1" class="on">Unidad I · Neuro</button>
+    <button data-r="r2">Unidad II · Infantil</button>
+    <button data-r="r3">Unidad III · Adulto</button>
+  </div>
+
+  <div id="r1" class="rp">
+    <h3>Síndromes motores → tipo de disartria</h3>
+    <div class="tw"><table>
+      <tr><th>Síndrome / lesión</th><th>Signos clínicos</th><th>Disartria</th><th>Habla característica</th></tr>
+      <tr><td><b>Neurona motora inferior</b> (núcleos de pares craneales, nervio, unión neuromuscular)</td><td>Flacidez, hipotonía, atrofia, fasciculaciones, hiporreflexia</td><td><b>Flácida</b></td><td>Hipernasalidad, voz soplada, consonantes imprecisas, emisión nasal</td></tr>
+      <tr><td><b>Piramidal / NMS bilateral</b> (vía corticobulbar)</td><td>Espasticidad, hiperreflexia, Babinski, clonus, risa y llanto espasmódicos</td><td><b>Espástica</b></td><td>Voz estrangulada-forzada, habla lenta, consonantes imprecisas, hipernasalidad</td></tr>
+      <tr><td><b>NMS unilateral</b> (ACV unilateral)</td><td>Hemiparesia contralateral, parálisis facial central (mitad inferior de la cara)</td><td><b>NMS unilateral</b></td><td>Imprecisión articulatoria leve, generalmente leve y transitoria</td></tr>
+      <tr><td><b>Extrapiramidal hipocinético</b> (ganglios basales, déficit de dopamina: Parkinson)</td><td>Bradicinesia, rigidez, temblor de reposo, hipomimia, marcha festinante</td><td><b>Hipocinética</b></td><td>Hipofonía, monotonía, monointensidad, aceleraciones (rushes), palilalia</td></tr>
+      <tr><td><b>Extrapiramidal hipercinético</b> (Huntington, distonías, corea)</td><td>Movimientos involuntarios: corea, distonía, tics</td><td><b>Hipercinética</b></td><td>Variaciones bruscas de intensidad y velocidad, cortes de voz, articulación irregular</td></tr>
+      <tr><td><b>Cerebeloso</b></td><td>Ataxia, dismetría, disdiadococinesia, temblor intencional, hipotonía, nistagmo, marcha atáxica con base amplia</td><td><b>Atáxica</b></td><td>Habla escandida, explosiva, errores articulatorios irregulares, prosodia excesiva e igualada</td></tr>
+      <tr><td><b>Mixta</b> (ELA: NMS + NMI; esclerosis múltiple)</td><td>Combinación de signos</td><td><b>Mixta</b></td><td>Ej. ELA: flácida + espástica</td></tr>
+    </table></div>
+
+    <h3>Pares craneales clave para el fono</h3>
+    <div class="tw"><table>
+      <tr><th>Par</th><th>Función relevante</th><th>Si se altera…</th></tr>
+      <tr><td><b>V · Trigémino</b></td><td>Masticación (motor). Sensibilidad de la cara y la boca.</td><td>Masticación débil, mandíbula desviada</td></tr>
+      <tr><td><b>VII · Facial</b></td><td>Expresión facial y labios. Gusto de los 2/3 anteriores de la lengua.</td><td>Escape de alimento por la comisura, bilabiales imprecisas. <i>Central</i> = solo mitad inferior contralateral. <i>Periférica</i> = toda la hemicara.</td></tr>
+      <tr><td><b>IX · Glosofaríngeo</b></td><td>Sensibilidad de la faringe, gusto del 1/3 posterior, reflejo nauseoso (aferente)</td><td>Reflejo nauseoso disminuido, disfagia</td></tr>
+      <tr><td><b>X · Vago</b></td><td>Velo del paladar, faringe y laringe (recurrente)</td><td>Hipernasalidad, voz soplada o disfónica, disfagia faríngea, tos débil</td></tr>
+      <tr><td><b>XI · Accesorio</b></td><td>Esternocleidomastoideo y trapecio</td><td>Dificultad postural de cabeza y hombros</td></tr>
+      <tr><td><b>XII · Hipogloso</b></td><td>Motricidad de la lengua</td><td>Lengua se desvía hacia el lado lesionado (lesión periférica), linguales imprecisas, mal control del bolo</td></tr>
+    </table></div>
+
+    <h3>Áreas cerebrales que debes ubicar</h3>
+    <div class="tw"><table>
+      <tr><th>Área</th><th>Ubicación</th><th>Cuadro si se lesiona</th></tr>
+      <tr><td>Broca</td><td>Giro frontal inferior izquierdo (áreas 44-45)</td><td>Afasia de Broca (no fluente), a menudo con apraxia del habla y hemiparesia derecha</td></tr>
+      <tr><td>Wernicke</td><td>Giro temporal superior posterior izquierdo (área 22)</td><td>Afasia de Wernicke (fluente, comprensión alterada)</td></tr>
+      <tr><td>Fascículo arqueado / supramarginal</td><td>Conecta Wernicke con Broca (parietal)</td><td>Afasia de conducción (repetición muy alterada)</td></tr>
+      <tr><td>Corteza motora primaria</td><td>Giro precentral (área 4)</td><td>Hemiparesia contralateral (síndrome piramidal)</td></tr>
+      <tr><td>Ínsula / corteza premotora izquierda</td><td>Frontal</td><td>Apraxia del habla (falla en la planificación motora)</td></tr>
+      <tr><td>Hipocampo / temporal medial</td><td>Lóbulo temporal</td><td>Alteración de memoria episódica (Alzheimer)</td></tr>
+      <tr><td>Ganglios basales / sustancia negra</td><td>Subcortical / mesencéfalo</td><td>Parkinson (hipocinesia), Huntington (hipercinesia)</td></tr>
+      <tr><td>Tronco encefálico (bulbo)</td><td>Núcleos de los pares IX, X, XII</td><td>Disfagia severa y disartria flácida (síndrome bulbar)</td></tr>
+    </table></div>
+    <div class="info"><b>Regla de oro:</b> las vías motoras se cruzan. Lesión hemisférica <b>izquierda</b> → hemiparesia <b>derecha</b> (y casi siempre afasia en diestros, porque el izquierdo es el hemisferio dominante para el lenguaje). Un dato como “escribe con la mano izquierda siendo diestra” sugiere hemiparesia derecha.</div>
+
+    <h3>Examen neurológico: qué se evalúa</h3>
+    <p>Conciencia y orientación → funciones superiores (lenguaje, memoria, praxias) → pares craneales → motor (fuerza, tono, trofismo) → reflejos (osteotendíneos, Babinski) → sensibilidad → coordinación (dedo-nariz, diadococinesia) → marcha y equilibrio.</p>
+  </div>
+
+  <div id="r2" class="rp hide">
+    <h3>Diagnóstico diferencial: trastornos del neurodesarrollo</h3>
+    <div class="tw"><table>
+      <tr><th>Cuadro</th><th>Lenguaje</th><th>Cognición / autonomía</th><th>Interacción social</th><th>Dato que lo delata en el caso</th></tr>
+      <tr><td><b>TDL</b> (Camila)</td><td>Alterado de forma persistente (morfosintaxis, léxico)</td><td>Normal</td><td>Normal, con interés por interactuar</td><td>“Pese a la estimulación sigue igual”, juego y autonomía normales</td></tr>
+      <tr><td><b>DI</b> (Jorge)</td><td>Alterado, acorde al déficit cognitivo</td><td><b>Déficit intelectual + adaptativo</b></td><td>Generalmente conservada</td><td>Dificultad para aprender y generalizar, necesita ayuda en las AVD</td></tr>
+      <tr><td><b>TEA</b> (Benjamín)</td><td>Estructura variable. <b>Pragmática siempre alterada</b>.</td><td>Variable</td><td><b>Alterada</b> (reciprocidad, atención conjunta)</td><td>Juega solo, intereses restringidos, estereotipias, rigidez ante cambios</td></tr>
+      <tr><td><b>Trastorno de la comunicación social (pragmático)</b></td><td>Pragmática alterada</td><td>Normal</td><td>Dificultad en el uso social</td><td>Igual a TEA en la comunicación, pero <b>sin</b> intereses restringidos ni conductas repetitivas</td></tr>
+      <tr><td><b>TDAH</b></td><td>Discurso desorganizado, pragmática afectada por impulsividad</td><td>Normal (puede bajar el rendimiento)</td><td>Busca pares, pero hay conflictos</td><td>Inatención, hiperactividad o impulsividad en 2 o más contextos por más de 6 meses</td></tr>
+      <tr><td><b>RGD / RDPM</b></td><td>Retraso</td><td>Retraso en 2 o más áreas del desarrollo</td><td>Variable</td><td>Menor de 5 años con retraso en varias áreas. Es un diagnóstico provisorio.</td></tr>
+      <tr><td><b>Trastorno fonológico</b></td><td>Solo el nivel fonológico (procesos de simplificación). Léxico y gramática normales.</td><td>Normal</td><td>Normal</td><td>Errores sistemáticos (“tasa” por casa) que <b>sí produce aislados</b>. En el trastorno fonético (articulatorio), el error es de un fonema y se mantiene incluso aislado.</td></tr>
+      <tr><td><b>Tartamudez</b> (trastorno de la fluidez)</td><td>Estructura normal. Fluidez alterada.</td><td>Normal</td><td>Normal (puede haber evitación)</td><td>Repeticiones de sílabas, prolongaciones, bloqueos y conductas asociadas. Mejora al cantar.</td></tr>
+      <tr><td><b>Hipoacusia</b></td><td>Retraso (fonológico y léxico)</td><td>Normal</td><td>Normal</td><td><b>Siempre se debe descartar</b> con audiometría antes de diagnosticar TDL</td></tr>
+    </table></div>
+
+    <h3>TEA · Criterios DSM-5 (resumen)</h3>
+    <div class="card">
+      <p><b>A. Déficits persistentes en comunicación e interacción social</b> (los 3):</p>
+      <ol><li>Reciprocidad socioemocional</li><li>Conductas comunicativas no verbales (contacto visual, gestos, atención conjunta)</li><li>Desarrollar, mantener y comprender relaciones</li></ol>
+      <p><b>B. Patrones restrictivos y repetitivos</b> (al menos 2 de 4):</p>
+      <ol><li>Movimientos, uso de objetos o habla estereotipados (aleteo, ecolalia)</li><li>Insistencia en la monotonía, rigidez con las rutinas</li><li>Intereses muy restringidos y fijos, de intensidad anormal</li><li>Hiper o hiporreactividad sensorial, interés inusual por aspectos sensoriales (por ejemplo, mirar ruedas)</li></ol>
+      <p><b>C.</b> Presente desde el período temprano del desarrollo. <b>D.</b> Causa deterioro significativo. <b>E.</b> No se explica mejor por DI o RGD.</p>
+      <p><b>Niveles de gravedad:</b> 1 = necesita apoyo · 2 = necesita apoyo sustancial · 3 = necesita apoyo muy sustancial.</p>
+    </div>
+
+    <h3>DI · Criterios DSM-5 (resumen)</h3>
+    <div class="card">
+      <p><b>A.</b> Déficit de las funciones intelectuales: razonamiento, resolución de problemas, planificación, pensamiento abstracto, aprendizaje académico y por experiencia.</p>
+      <p><b>B.</b> Déficit del comportamiento adaptativo en los dominios <b>conceptual</b> (lectura, escritura, matemáticas), <b>social</b> y <b>práctico</b> (autocuidado, organización).</p>
+      <p><b>C.</b> Inicio durante el período del desarrollo.</p>
+      <p><b>Gravedad</b> (leve, moderada, grave, profunda): se define según el <b>funcionamiento adaptativo</b>, no solo según el CI.</p>
+    </div>
+
+    <h3>Hitos de lenguaje (referenciales)</h3>
+    <div class="tw"><table>
+      <tr><th>Edad</th><th>Lo esperado</th></tr>
+      <tr><td>~12 meses</td><td>Primeras palabras, gestos de señalar, atención conjunta</td></tr>
+      <tr><td>~18 meses</td><td>Alrededor de 50 palabras</td></tr>
+      <tr><td>~2 años</td><td>Explosión léxica, combinaciones de 2 palabras</td></tr>
+      <tr><td>~3 años</td><td>Oraciones simples de 3-4 palabras, pronombres, preguntas</td></tr>
+      <tr><td>~4 años</td><td>Oraciones más largas, coordinadas y subordinadas emergentes, relatos simples</td></tr>
+      <tr><td>~5-6 años</td><td>Narraciones con estructura, oraciones complejas, mayoría de los fonemas adquiridos</td></tr>
+    </table></div>
+    <p class="small">Las edades son aproximadas. Usa los rangos que haya entregado tu curso.</p>
+
+    <h3>Instrumentos de evaluación infantil (Chile)</h3>
+    <ul>
+      <li><b>TECAL</b>: comprensión auditiva del lenguaje (vocabulario, morfología, sintaxis).</li>
+      <li><b>STSG</b>: morfosintaxis, comprensiva y expresiva.</li>
+      <li><b>TEPROSIF-R</b>: procesos de simplificación fonológica.</li>
+      <li><b>TEVI-R</b>: vocabulario pasivo.</li>
+      <li><b>EDNA</b>: discurso narrativo.</li>
+      <li><b>Protocolo pragmático</b> (Prutting y Kirchner): uso social del lenguaje.</li>
+      <li><b>CLP</b>: comprensión lectora (escolares).</li>
+      <li>Siempre: <b>anamnesis</b>, <b>evaluación auditiva</b> y <b>observación del juego</b>.</li>
+    </ul>
+  </div>
+
+  <div id="r3" class="rp hide">
+    <h3>Clasificación de las afasias</h3>
+    <div class="tw"><table>
+      <tr><th>Afasia</th><th>Fluencia</th><th>Comprensión</th><th>Repetición</th><th>Lesión típica</th></tr>
+      <tr><td><b>Broca</b></td><td>No fluente</td><td>Relativamente conservada (falla en oraciones complejas)</td><td>Alterada</td><td>Frontal inferior izquierdo</td></tr>
+      <tr><td><b>Wernicke</b></td><td>Fluente (parafasias, jerga)</td><td>Alterada</td><td>Alterada</td><td>Temporal superior posterior izquierdo</td></tr>
+      <tr><td><b>Conducción</b></td><td>Fluente (parafasias fonémicas, autocorrecciones)</td><td>Conservada</td><td><b>Muy alterada</b></td><td>Fascículo arqueado / supramarginal</td></tr>
+      <tr><td><b>Global</b></td><td>No fluente</td><td>Alterada</td><td>Alterada</td><td>Extensa, perisilviana (territorio completo de la ACM)</td></tr>
+      <tr><td><b>Transcortical motora</b></td><td>No fluente</td><td>Conservada</td><td><b>Conservada</b></td><td>Frontal, anterior o superior a Broca</td></tr>
+      <tr><td><b>Transcortical sensorial</b></td><td>Fluente</td><td>Alterada</td><td><b>Conservada</b> (ecolalia)</td><td>Temporo-parieto-occipital</td></tr>
+      <tr><td><b>Transcortical mixta</b></td><td>No fluente</td><td>Alterada</td><td><b>Conservada</b></td><td>Zonas limítrofes (aislamiento del área del lenguaje)</td></tr>
+      <tr><td><b>Anómica</b></td><td>Fluente</td><td>Conservada</td><td>Conservada</td><td>Variable (angular, temporal)</td></tr>
+    </table></div>
+    <div class="tip"><b>Árbol rápido:</b> ¿Es fluente? → ¿Comprende? → ¿Repite? Con esas 3 respuestas sale el tipo de afasia. <b>Si la repetición está conservada, es transcortical.</b></div>
+
+    <h3>Afasia vs apraxia del habla vs disartria</h3>
+    <div class="tw"><table>
+      <tr><th></th><th>Afasia</th><th>Apraxia del habla</th><th>Disartria</th></tr>
+      <tr><td>Qué falla</td><td>El <b>lenguaje</b> (todas las modalidades: hablar, comprender, leer, escribir)</td><td>La <b>planificación y programación motora</b> del habla</td><td>La <b>ejecución motora</b> (fuerza, tono, coordinación)</td></tr>
+      <tr><td>Errores</td><td>Parafasias, anomia, agramatismo</td><td><b>Inconsistentes</b>, ensayo-error, búsqueda articulatoria (groping), más errores en palabras largas</td><td><b>Consistentes</b>, distorsiones, afecta todos los subsistemas</td></tr>
+      <tr><td>Habla automática</td><td>Puede estar mejor</td><td><b>Mejor</b> que la voluntaria</td><td>Igual de afectada</td></tr>
+      <tr><td>Debilidad o alteración de tono</td><td>No (salvo hemiparesia asociada)</td><td>No</td><td><b>Sí</b></td></tr>
+      <tr><td>Lectura y escritura</td><td>Alteradas</td><td>Conservadas</td><td>Conservadas</td></tr>
+    </table></div>
+
+    <h3>Disfagia orofaríngea</h3>
+    <ul>
+      <li><b>Fases:</b> oral preparatoria (masticar, formar el bolo) → oral (propulsión) → faríngea (disparo, cierre laríngeo, refleja) → esofágica.</li>
+      <li><b>Evaluación:</b> evaluación clínica de la deglución (estructuras, pares craneales, pruebas con distintas consistencias), FOIS, <b>videofluoroscopía</b> o <b>FEES</b> (nasofibroscopía) cuando se sospecha aspiración.</li>
+      <li><b>Manejo:</b> modificación de consistencias (espesar líquidos), posturas (mentón al pecho, giro de cabeza), maniobras, ritmo y volumen del bolo, higiene oral, educación a la familia y cuidadores, ejercicios de fortalecimiento.</li>
+      <li><b>Prioridad:</b> la seguridad (evitar la neumonía aspirativa) va <b>antes</b> que la eficacia.</li>
+    </ul>
+
+    <h3>Deterioro cognitivo y demencias</h3>
+    <div class="tw"><table>
+      <tr><th>Cuadro</th><th>Clave</th><th>Lenguaje y comunicación</th></tr>
+      <tr><td><b>Deterioro cognitivo leve (DCL)</b></td><td>Declive cognitivo objetivable con <b>autonomía conservada</b> en las AVD</td><td>Anomia leve</td></tr>
+      <tr><td><b>Demencia</b> (trastorno neurocognitivo mayor)</td><td>Declive cognitivo que <b>interfiere con la autonomía</b></td><td>Según el tipo</td></tr>
+      <tr><td><b>Alzheimer</b></td><td>Memoria episódica primero; hipocampo y temporal medial; placas de amiloide y ovillos de tau</td><td>Anomia, circunloquios, discurso vacío. Al final, comprensión alterada.</td></tr>
+      <tr><td><b>Vascular</b></td><td>Infartos múltiples, curso escalonado, factores de riesgo vascular</td><td>Según la zona afectada. Lentitud de procesamiento.</td></tr>
+      <tr><td><b>Frontotemporal (variante conductual)</b></td><td>Cambios de conducta y personalidad, desinhibición; inicio más temprano</td><td>Pragmática alterada</td></tr>
+      <tr><td><b>Afasias progresivas primarias</b></td><td>El lenguaje es lo primero que se deteriora</td><td><i>No fluente</i> (agramatismo, apraxia) · <i>Semántica</i> (pérdida del significado) · <i>Logopénica</i> (anomia y repetición alterada)</td></tr>
+      <tr><td><b>Cuerpos de Lewy</b></td><td>Fluctuaciones, alucinaciones visuales, parkinsonismo</td><td>Puede haber disartria hipocinética</td></tr>
+    </table></div>
+    <p><b>Instrumentos:</b> MoCA (puntaje máximo 30; punto de corte original 26), MMSE, ACE-III. Siempre se complementan con la evaluación de la funcionalidad.</p>
+  </div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="tab" id="flash">
+  <h2>Flashcards</h2>
+  <p class="lead">Toca la tarjeta para darla vuelta. Marca “La sé” para sacarla del mazo.</p>
+  <div class="fc-wrap">
+    <div class="bar"><div id="fcbar" style="width:0%"></div></div>
+    <div class="small" id="fccount"></div>
+    <div class="fc" id="fc"><div class="fc-in"><div class="fc-f"><small id="fccat"></small><div id="fcq"></div></div><div class="fc-b"><small>Respuesta</small><div id="fca"></div></div></div></div>
+    <div class="fc-ctrl">
+      <button class="btn ghost" id="fcPrev">← Anterior</button>
+      <button class="btn" id="fcKnow">✓ La sé</button>
+      <button class="btn ghost" id="fcNext">Siguiente →</button>
+    </div>
+    <div class="fc-ctrl">
+      <button class="btn ghost small" id="fcShuf">Mezclar</button>
+      <button class="btn ghost small" id="fcReset">Reiniciar mazo</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- storage seguro ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('np_'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem('np_'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  window.scrollTo({top:0});
+});
+document.querySelectorAll('#sub-repaso button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#sub-repaso button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.rp').forEach(r=>r.classList.toggle('hide',r.id!==b.dataset.r));
+});
+
+/* ---------- cuenta regresiva ---------- */
+(function(){
+  const exam = new Date(2026,11,10);
+  const now = new Date(); now.setHours(0,0,0,0);
+  const d = Math.round((exam-now)/86400000);
+  const el = document.getElementById('countdown');
+  el.innerHTML = d>1 ? `Examen 10/12 · faltan <b>${d} días</b>` : d===1 ? 'Examen <b>mañana</b> · ¡tú puedes!' : d===0 ? '<b>Hoy es el examen</b> · ¡mucho éxito!' : 'Examen 10/12/2026';
+})();
+
+/* ---------- etiquetas CIF ---------- */
+const EF='<span class="lbl ef">Estructura y función:</span> ', AC='<span class="lbl act">Actividad:</span> ', PA='<span class="lbl par">Participación:</span> ', CX='<span class="lbl ctx">Factores contextuales:</span> ';
+
+/* ---------- CASOS ---------- */
+const CASES = {
+resueltos: [
+{
+ id:'adulto', short:'Caso adulto (ejemplo)', tag:'<span class="tag u3">Unidad III</span><span class="tag ex">Caso ejemplo de la profe</span>',
+ title:'Usuaria de 50 años: hematoma fronto-parietal izquierdo',
+ text:`Usuaria <mark>diestra</mark> de 50 años, casada, con 2 hijos. Ocupación: <mark>asistente social</mark>. Antecedentes mórbidos: <mark>HTA, dislipidemia y obesidad</mark>. En mayo de 2024 es llevada al Servicio de Urgencias por compromiso de conciencia. Los exámenes de neurodiagnóstico confirman un <mark>hematoma intracerebral fronto-parietal izquierdo</mark>. Al despertar presenta un trastorno de la comunicación y es derivada a fonoaudiología. En la evaluación se observa: usuaria vigil y cooperadora, <mark>angustiada</mark> por su estado. Se mantiene con <mark>alimentación mixta (SNG + vía oral papilla)</mark> hasta la reevaluación. El esposo afirma que <mark>aún se “atora” con líquidos (agua)</mark>.<br><br>
+En su discurso conversacional y descriptivo logra emitir <mark>2-3 palabras por enunciado</mark>, con un <mark>habla enlentecida y línea melódica plana</mark>. La comunicación es principalmente a través de <mark>expresiones incompletas, poco informativa</mark>. En la denominación por confrontación visual destacan <mark>latencias y circunloquios</mark>, además de <mark>agramatismo</mark>, más evidente en el discurso oral. <mark>Repetición alterada</mark>. Muestra dificultad en la <mark>comprensión de oraciones complejas</mark>. Agramatismo receptivo. <mark>Comprensión contextual adecuada</mark>. En la escritura se observa moderada dificultad a nivel descriptivo, con <mark>paragrafias grafémicas</mark>, y <mark>utiliza su mano izquierda</mark>. En la lectura le cuesta comprender palabras funcionales, lo que dificulta la comprensión de textos. Logra <mark>lenguaje automático con leve apoyo</mark>.<br><br>
+En el habla se evidencia distorsión consonántica leve, pero con mayor severidad <mark>conductas de ensayo-error, disprosodia y movimientos articulatorios tentativos</mark>. En una prueba de inteligibilidad obtiene <mark>20% de inteligibilidad</mark>.<br><br>
+La usuaria <mark>se aísla a nivel familiar</mark>, se frustra por no poder transmitir cómo se siente o lo que quiere, o por <mark>no poder escribir por WhatsApp</mark>. Además, <mark>no puede trabajar</mark>.`,
+ keys:[
+  ['2-3 palabras por enunciado, habla enlentecida, melodía plana','Lenguaje NO fluente'],
+  ['Agramatismo + latencias y circunloquios','Agramatismo expresivo + anomia'],
+  ['Repetición alterada','Descarta afasia transcortical motora'],
+  ['Comprensión contextual adecuada, falla en oraciones complejas','Comprensión relativamente conservada → Broca (no global)'],
+  ['Expresiones incompletas, poco informativa','Escala de Boston: grado 1 (severa)'],
+  ['Ensayo-error, movimientos tentativos, disprosodia','Apraxia del habla'],
+  ['20% de inteligibilidad','Severa'],
+  ['SNG + papilla, se atora con agua','Disfagia orofaríngea, FOIS 3, riesgo de aspiración con líquidos'],
+  ['Diestra que escribe con la mano izquierda','Probable hemiparesia derecha (síndrome piramidal)'],
+  ['Se aísla, no escribe WhatsApp, no trabaja','Restricción familiar, social y laboral']
+ ],
+ qs:[
+ {q:'1. Elabore el diagnóstico fonoaudiológico según el modelo CIF.',
+  a:`${EF}<ul>
+<li><b>Afasia de Broca severa</b> (grado 1 en la Escala de Severidad de Boston) secundaria a hematoma intracerebral fronto-parietal izquierdo.</li>
+<li><b>Apraxia del habla severa</b> (20% de inteligibilidad).</li>
+<li><b>Disfagia orofaríngea neurogénica, FOIS nivel 3</b> (depende de SNG con ingesta oral constante de papilla), con signos de aspiración con líquidos finos.</li></ul>
+${AC}Limitación severa para expresar necesidades básicas, ideas y emociones en la conversación, para comprender oraciones complejas y para leer y escribir mensajes (por ejemplo, por WhatsApp). Limitación para alimentarse e hidratarse por vía oral de forma segura.<br><br>
+${PA}Restricción severa en la participación <b>familiar</b> (se aísla), <b>social</b> (no puede comunicarse por mensajería) y <b>laboral</b> (no puede ejercer como asistente social).<br><br>
+${CX}<b>Ambientales:</b> esposo presente e involucrado (e310, facilitador). Todavía no cuenta con un sistema de CAA (e125), lo que hoy actúa como barrera. <b>Personales:</b> 50 años, diestra, profesión con alta demanda comunicativa, angustia y frustración por su estado, comorbilidades (HTA, dislipidemia, obesidad).`},
+ {q:'2. Fundamente los diagnósticos con los antecedentes del caso. ¿Qué cuadros descarta?',
+  a:`<b>Afasia de Broca:</b> el discurso es <b>no fluente</b> (2-3 palabras por enunciado, habla enlentecida, prosodia plana), con <b>agramatismo</b> y <b>anomia</b> (latencias y circunloquios). La comprensión está <b>relativamente conservada</b> (comprensión contextual adecuada), con falla solo en oraciones complejas (agramatismo receptivo). La <b>repetición está alterada</b>. La lectura y la escritura también están afectadas (paragrafias, dificultad con palabras funcionales), lo que confirma que es un trastorno del <b>lenguaje</b> y no solo del habla.
+<ul><li>Se descarta la <b>afasia global</b> porque la comprensión contextual está conservada.</li>
+<li>Se descarta la <b>transcortical motora</b> porque la repetición está alterada.</li>
+<li>Se descarta la <b>Wernicke</b> porque el discurso es no fluente y la comprensión está relativamente conservada.</li></ul>
+<b>Severidad grado 1:</b> la comunicación se realiza mediante expresiones incompletas y poco informativas, y el peso de la conversación recae en el oyente.<br><br>
+<b>Apraxia del habla:</b> predominan las conductas de <b>ensayo-error</b>, los <b>movimientos articulatorios tentativos</b> (búsqueda articulatoria) y la <b>disprosodia</b>, que son signos de una falla en la <b>planificación y programación motora</b>. La distorsión consonántica es solo leve, y el lenguaje automático sale mejor que el voluntario. Por eso se descarta que la disartria sea el cuadro principal (en la disartria los errores son consistentes y hay alteración de fuerza o tono). <b>Severa</b> por el 20% de inteligibilidad.<br><br>
+<b>Disfagia:</b> la alimentación es mixta (SNG + papilla) y el esposo refiere atoros con agua, signo clínico de posible <b>penetración o aspiración con líquidos finos</b>. Eso corresponde al FOIS 3.`},
+ {q:'3. Relacione el cuadro con la neuroanatomía y los síndromes neurológicos (Unidad I).',
+  a:`<ul>
+<li>La usuaria es <b>diestra</b>, por lo que su hemisferio <b>izquierdo es dominante para el lenguaje</b>. Un hematoma <b>fronto-parietal izquierdo</b> compromete el <b>giro frontal inferior (área de Broca, áreas 44-45 de Brodmann)</b> → afasia no fluente.</li>
+<li>El compromiso de la <b>corteza premotora e ínsula izquierdas</b> explica la <b>apraxia del habla</b> (planificación motora del habla).</li>
+<li>Que use la <b>mano izquierda para escribir</b> sugiere una <b>hemiparesia derecha</b> por lesión de la <b>vía piramidal (corticoespinal)</b> izquierda, que se cruza en el bulbo. Es un <b>síndrome piramidal contralateral</b>: en la fase aguda hay flacidez e hiporreflexia, y después espasticidad, hiperreflexia y Babinski.</li>
+<li>La <b>disfagia</b> se relaciona con la alteración del control cortical de la deglución (fase oral) y de la <b>vía corticobulbar</b>, que llega a los núcleos de los pares V, VII, IX, X y XII. Se puede asociar una parálisis facial central derecha (mitad inferior de la cara).</li>
+<li><b>Etiología:</b> ACV hemorrágico (hematoma intracerebral). La <b>HTA</b> es su principal factor de riesgo, y además tiene dislipidemia y obesidad como factores de riesgo vascular.</li></ul>`},
+ {q:'4. Describa el rol fonoaudiológico (evaluación e intervención).',
+  a:`<b>Prioridad 1: deglución</b> (seguridad, riesgo de neumonía aspirativa)
+<ul><li>Evaluación clínica de la deglución y derivación a evaluación instrumental (videofluoroscopía o FEES) por la sospecha de aspiración con líquidos.</li>
+<li>Indicar consistencias seguras: <b>espesar los líquidos</b> y mantener la papilla. Posturas y maniobras compensatorias (por ejemplo, flexión cervical o mentón al pecho), control de volumen y ritmo, higiene oral.</li>
+<li>Ejercicios para avanzar en la escala FOIS y, cuando sea seguro, retirar la SNG.</li>
+<li>Educar al esposo en signos de alarma y en la forma segura de alimentarla.</li></ul>
+<b>Lenguaje y habla</b>
+<ul><li>Evaluar con el Test de Boston (TBDA) y la escala de severidad. Para el habla, con el PEVH y la prueba de inteligibilidad.</li>
+<li>Intervención en afasia: estimulación de la denominación con claves semánticas y fonológicas, trabajo morfosintáctico y de comprensión de oraciones, y lectoescritura funcional (mensajes de WhatsApp).</li>
+<li><b>CAA</b> (tablero de comunicación, aplicación) para que exprese sus necesidades básicas desde ya.</li>
+<li>Apraxia del habla: estimulación integral (“mírame, escúchame, hazlo conmigo”), práctica motora repetida, de secuencias simples a complejas. Terapia de entonación melódica.</li></ul>
+<b>Enfoque biopsicosocial</b>
+<ul><li>Educar a la familia en estrategias de comunicación (frases cortas, dar tiempo, preguntas de sí o no).</li>
+<li>Derivar a psicología por la angustia y la frustración. Trabajo interdisciplinario con neurología, kinesiología (hemiparesia), terapia ocupacional (escritura, AVD), nutrición y enfermería.</li>
+<li>Meta a largo plazo: reintegración social y, si es posible, laboral.</li></ul>`}
+ ]
+},
+{
+ id:'camila', short:'Caso 4 · Camila', tag:'<span class="tag u2">Unidad II</span>',
+ title:'Camila, 4 años 3 meses',
+ text:`Camila tiene 4 años 3 meses y asiste a un jardín infantil desde hace algunos meses. Su educadora refiere que es <mark>participativa y se interesa por las actividades</mark>, aunque suele tener <mark>dificultades para expresar lo que quiere y para hacerse entender</mark>. <mark>Camina desde el año 3 meses</mark> y actualmente corre, salta y sube escaleras de manera independiente. En actividades cotidianas <mark>se desenvuelve de acuerdo con lo esperado para su edad</mark> y realiza tareas simples de manera autónoma.<br><br>
+El lenguaje es reducido: utiliza principalmente <mark>frases simples de dos a tres palabras</mark>, presenta <mark>dificultades para ampliar su vocabulario</mark> y le cuesta <mark>construir oraciones más complejas</mark> para expresar ideas o <mark>relatar experiencias</mark>. En ocasiones <mark>utiliza gestos</mark> para complementar. <mark>Comprende instrucciones simples</mark> y puede seguir instrucciones más complejas cuando se entregan de manera pausada y contextualizada. En el juego <mark>comprende la dinámica, usa los objetos de manera funcional y participa con otros niños</mark>. Muestra interés por interactuar y responde adecuadamente a las situaciones sociales. Sus padres señalan que las dificultades <mark>se han mantenido durante los últimos años, pese a las oportunidades de estimulación</mark>.`,
+ keys:[
+  ['Frases de 2-3 palabras a los 4 años 3 meses','Bajo lo esperado (a los 4 años se esperan oraciones más largas y complejas)'],
+  ['Le cuesta ampliar el vocabulario','Nivel léxico-semántico alterado'],
+  ['Le cuesta construir oraciones complejas y relatar','Nivel morfosintáctico y discurso narrativo alterados'],
+  ['Comprende instrucciones, más complejas con contexto','Comprensión relativamente conservada → predominio expresivo'],
+  ['Juego funcional, participa e interactúa','Pragmática y juego conservados → descarta TEA'],
+  ['Desarrollo motor y autonomía normales','Descarta DI y RGD'],
+  ['Persiste pese a la estimulación','Persistencia → TDL (no un retraso simple)'],
+  ['Usa gestos','Intención comunicativa conservada (facilitador)']
+ ],
+ qs:[
+ {q:'1. Elabore el diagnóstico fonoaudiológico según el modelo CIF.',
+  a:`${EF}<b>Trastorno del Desarrollo del Lenguaje (TDL)</b> de predominio expresivo, con compromiso de los niveles <b>morfosintáctico</b> y <b>léxico-semántico</b> (equivale al TEL expresivo del Decreto 170). El grado de severidad se determina con las pruebas estandarizadas.<br><br>
+${AC}Limitación para expresar deseos e ideas con oraciones completas, para relatar experiencias y para hacerse entender por interlocutores no familiares.<br><br>
+${PA}Restricción leve a moderada en la participación <b>escolar</b> (jardín) y <b>social</b> (comunicación con pares y adultos no familiares).<br><br>
+${CX}<b>Facilitadores:</b> es participativa y motivada, usa gestos, comprende cuando se le habla con pausas y contexto, y tiene una familia y educadora atentas (e310). <b>Personales:</b> 4 años 3 meses, interés por interactuar.`},
+ {q:'2. Fundamente el diagnóstico y realice el diagnóstico diferencial.',
+  a:`<b>Es TDL porque:</b> hay dificultades lingüísticas <b>persistentes</b> (se han mantenido durante años pese a la estimulación), bajo lo esperado para su edad (a los 4 años usa frases de 2-3 palabras), y <b>no se explican por otra condición</b>: su desarrollo motor es normal, su autonomía es acorde a la edad y su interacción social está conservada.<br><br>
+<b>Diagnósticos diferenciales:</b>
+<ul><li><b>TEA:</b> se descarta porque muestra interés por interactuar, juega con otros niños, hace juego funcional y responde adecuadamente a lo social.</li>
+<li><b>DI:</b> se descarta porque se desenvuelve según lo esperado en las AVD, comprende la dinámica del juego y sigue instrucciones.</li>
+<li><b>RGD:</b> se descarta porque los hitos motores son normales (marcha a los 15 meses).</li>
+<li><b>Retraso simple del lenguaje (hablante tardío):</b> se descarta por la persistencia más allá de los 4 años pese a la estimulación.</li>
+<li><b>Hipoacusia:</b> el caso no la menciona, y siempre hay que <b>descartarla con una evaluación auditiva</b> (audiometría o impedanciometría), porque es un criterio de exclusión.</li></ul>`},
+ {q:'3. Integre con la Unidad I: ¿qué relación tiene con el sistema nervioso?',
+  a:`<ul><li>El TDL es un <b>trastorno del neurodesarrollo</b>: no hay una lesión estructural focal (como en la afasia del adulto), sino una base <b>neurobiológica y genética</b> que afecta el desarrollo de las redes del lenguaje.</li>
+<li>Sus <b>hitos motores son normales</b> (marcha a los 15 meses, corre, salta, sube escaleras), lo que sugiere que no hay compromiso del sistema piramidal, extrapiramidal ni cerebeloso. Se espera un examen neurológico normal.</li>
+<li>Eso diferencia el TDL de un trastorno del lenguaje secundario a una lesión neurológica adquirida (afasia infantil) o asociado a otra condición del neurodesarrollo.</li></ul>`},
+ {q:'4. Describa el rol fonoaudiológico.',
+  a:`<b>Evaluación</b>
+<ul><li>Anamnesis completa (desarrollo, antecedentes familiares de trastornos del lenguaje).</li>
+<li>Derivar a <b>evaluación auditiva</b>.</li>
+<li>Pruebas: <b>TECAL</b> (comprensión), <b>STSG</b> (morfosintaxis comprensiva y expresiva), <b>TEPROSIF-R</b> (fonología), <b>TEVI-R</b> (vocabulario), discurso narrativo (EDNA), y observación del juego y de la pragmática.</li></ul>
+<b>Intervención</b> (niveles morfosintáctico y léxico-semántico)
+<ul><li>Estrategias de <b>andamiaje</b>: modelado, <b>expansión</b> (“auto” → “el auto rojo”), extensión, reformulación (recast) y preguntas abiertas.</li>
+<li>Ampliar el vocabulario por campos semánticos con apoyo visual y en contexto de juego.</li>
+<li>Pasar de frases de 2-3 palabras a oraciones más largas, coordinadas y simples; trabajar relatos con secuencias de láminas.</li>
+<li>Usar sus <b>fortalezas</b>: motivación, gestos e interés social.</li>
+<li><b>Orientar a la familia y a la educadora</b> para que usen estas estrategias en casa y en el jardín (generalización).</li>
+<li>Contexto chileno: escuela de lenguaje o PIE (NEE transitoria).</li></ul>`}
+ ]
+},
+{
+ id:'jorge', short:'Caso 5 · Jorge', tag:'<span class="tag u2">Unidad II</span>',
+ title:'Jorge, 8 años',
+ text:`Jorge tiene 8 años y cursa segundo básico. <mark>Desde pequeño ha mostrado un desarrollo más lento en varias áreas</mark>, por lo que <mark>recibió estimulación temprana</mark>. Asiste a clases regulares y también al <mark>aula de recursos</mark>. Su profesora señala que es participativo y tiene buena disposición, pero <mark>requiere apoyo frecuente para comprender y completar las actividades</mark>. Le cuesta <mark>comprender contenidos nuevos</mark> y necesita que las <mark>instrucciones sean repetidas y explicadas paso a paso</mark>. En lectoescritura <mark>reconoce sílabas simples, pero le cuesta comprender lo que lee</mark>. En matemáticas tiene dificultades con las operaciones básicas y para <mark>utilizar los aprendizajes en situaciones nuevas</mark>. En la vida diaria <mark>necesita ayuda para vestirse, organizar sus pertenencias y planificar</mark> algunas actividades, aunque <mark>se alimenta casi de manera independiente</mark>. Sus padres señalan que requiere apoyo para <mark>resolver problemas cotidianos</mark> y que ante una situación nueva suele necesitar que un adulto le indique cómo proceder. <mark>Mantiene un buen vínculo afectivo, es cariñoso y participa con sus compañeros</mark>. Las dificultades se han presentado <mark>desde el período del desarrollo</mark> y afectan su desempeño escolar y su <mark>autonomía en las actividades de la vida diaria</mark>.`,
+ keys:[
+  ['Desarrollo lento en varias áreas desde pequeño','Probable RGD previo; inicio en el desarrollo (criterio C de DI)'],
+  ['Le cuesta aprender cosas nuevas, resolver problemas y generalizar','Déficit intelectual (criterio A)'],
+  ['Necesita ayuda para vestirse, organizarse y planificar','Déficit adaptativo práctico (criterio B)'],
+  ['Dificultades en lectura y matemáticas','Déficit adaptativo conceptual (criterio B)'],
+  ['Reconoce sílabas, pero no comprende lo que lee','Comprensión lectora alterada'],
+  ['Necesita instrucciones paso a paso','Lenguaje comprensivo alterado'],
+  ['Cariñoso, participa con sus compañeros','Dominio social conservado → descarta TEA (facilitador)'],
+  ['Aula de recursos','PIE, NEE permanente']
+ ],
+ qs:[
+ {q:'1. Elabore el diagnóstico fonoaudiológico según el modelo CIF.',
+  a:`${EF}<b>Trastorno del lenguaje comprensivo y expresivo asociado a Discapacidad Intelectual</b> (grado probablemente leve, a confirmar con evaluación psicológica y de conducta adaptativa), con compromiso de la <b>comprensión lectora</b>.<br><br>
+${AC}Limitación para comprender instrucciones complejas y contenidos nuevos, para comprender textos leídos, para resolver problemas cotidianos y para aplicar lo aprendido a situaciones nuevas.<br><br>
+${PA}Restricción moderada en la participación <b>escolar</b> (rendimiento académico, necesita apoyo frecuente) y en la autonomía <b>familiar</b> (AVD). La participación social con sus pares está conservada.<br><br>
+${CX}<b>Facilitadores:</b> buena disposición, vínculo afectivo con la familia (e310), apoyo del aula de recursos o PIE, estimulación temprana previa. <b>Barreras posibles:</b> instrucciones verbales largas sin apoyo visual. <b>Personales:</b> 8 años, cariñoso, participativo.`},
+ {q:'2. Fundamente el diagnóstico y realice el diagnóstico diferencial.',
+  a:`Se cumplen los criterios del DSM-5 para DI:
+<ul><li><b>A. Déficit intelectual:</b> le cuesta comprender contenidos nuevos, resolver problemas y aplicar lo aprendido a situaciones nuevas.</li>
+<li><b>B. Déficit adaptativo:</b> en el dominio <b>conceptual</b> (lectura y matemáticas) y en el <b>práctico</b> (vestirse, organizar sus cosas, planificar). El dominio <b>social</b> está relativamente conservado.</li>
+<li><b>C. Inicio en el período del desarrollo:</b> “desde pequeño”, con estimulación temprana.</li></ul>
+Las dificultades del lenguaje son <b>secundarias al déficit cognitivo</b> global, no aisladas.<br><br>
+<b>Diagnósticos diferenciales:</b>
+<ul><li><b>TDL:</b> en el TDL la cognición no verbal y la autonomía son normales. Aquí hay un déficit global y adaptativo.</li>
+<li><b>Trastorno específico del aprendizaje:</b> la dificultad sería solo en la lectura o el cálculo, con inteligencia normal. Aquí también afecta las AVD y la resolución de problemas.</li>
+<li><b>TEA:</b> se descarta porque tiene buen vínculo, es cariñoso y participa con sus compañeros.</li></ul>
+<b>Gravedad:</b> el DSM-5 la define según el funcionamiento adaptativo. Que esté en un aula regular con PIE y se alimente casi solo orienta a un grado leve, pero eso lo confirma el equipo (psicología).`},
+ {q:'3. Integre con la Unidad I.',
+  a:`<ul><li>La DI es un <b>trastorno del neurodesarrollo</b> que afecta globalmente el funcionamiento cerebral.</li>
+<li><b>Etiologías posibles:</b> <i>prenatales</i> (genéticas, como el síndrome de Down o el X frágil; infecciones; alcohol), <i>perinatales</i> (hipoxia, prematurez) o <i>postnatales</i> (infecciones del SNC, TEC, desnutrición). Por eso conviene una evaluación neurológica o genética.</li>
+<li>El antecedente de <b>“desarrollo más lento en varias áreas”</b> en la primera infancia corresponde a lo que se diagnostica como <b>RGD / RDPM</b> en menores de 5 años, cuando todavía no se puede medir el CI. Con el tiempo, ese cuadro evolucionó a DI.</li>
+<li>Pide una evaluación del <b>desarrollo psicomotor</b> y un examen neurológico para descartar signos asociados.</li></ul>`},
+ {q:'4. Describa el rol fonoaudiológico.',
+  a:`<b>Evaluación</b>
+<ul><li>TECAL o STSG (comprensión y expresión), TEVI-R, evaluación del discurso narrativo (EDNA), <b>comprensión lectora</b> (por ejemplo, CLP), y evaluación funcional de la comunicación en la sala de clases.</li></ul>
+<b>Intervención</b>
+<ul><li>Lenguaje <b>comprensivo</b>: instrucciones cortas <b>paso a paso</b>, con apoyo visual (pictogramas, secuencias) y verificando que comprendió.</li>
+<li>Lenguaje <b>expresivo</b>: vocabulario funcional, estructuras oracionales y narración.</li>
+<li><b>Comprensión lectora</b>: estrategias antes, durante y después de leer, con textos funcionales y preguntas literales e inferenciales simples.</li>
+<li>Generalizar a situaciones reales de la vida diaria para favorecer la autonomía.</li></ul>
+<b>Equipo</b>
+<ul><li>Trabajo coordinado con el <b>PIE</b> (educadora diferencial, profesora, psicóloga, terapeuta ocupacional para las AVD) y con la familia.</li>
+<li>Adaptar las instrucciones y evaluaciones del aula, y aprovechar su buena disposición y su vínculo con sus compañeros.</li></ul>`}
+ ]
+},
+{
+ id:'benjamin', short:'Caso 6 · Benjamín', tag:'<span class="tag u2">Unidad II</span>',
+ title:'Benjamín, 5 años',
+ text:`Benjamín tiene 5 años y asiste a educación parvularia. Su educadora refiere que <mark>suele jugar solo</mark> y que pocas veces busca espontáneamente a otros niños. Cuando un compañero intenta <mark>mostrarle un juguete, en ocasiones no responde</mark> o continúa con su actividad. <mark>Le cuesta participar en juegos que requieren turnarse</mark> y necesita apoyo del adulto para incorporarse a actividades grupales. Su lenguaje <mark>incluye frases</mark>, pero presenta <mark>dificultades para utilizarlo con fines sociales</mark>. Puede <mark>hablar extensamente sobre temas que le interesan</mark>, aunque le cuesta <mark>mantener una conversación recíproca</mark> y responder a preguntas relacionadas con lo que otra persona está contando. Presenta un <mark>interés intenso por los vehículos</mark> y puede pasar largos períodos <mark>observando sus ruedas</mark> o clasificándolos según características específicas. Cuando <mark>cambia una rutina</mark> que conoce, puede molestarse intensamente y requiere bastante tiempo para adaptarse. También presenta <mark>movimientos repetitivos de las manos</mark> cuando está muy emocionado. En actividades de aprendizaje <mark>puede resolver tareas acordes con su edad</mark> cuando está interesado y comprende instrucciones simples. <mark>No presenta antecedentes de pérdida de habilidades</mark> previamente adquiridas.`,
+ keys:[
+  ['No responde cuando le muestran un juguete','Atención conjunta alterada (criterio A2)'],
+  ['Conversación no recíproca, monólogos sobre sus intereses','Reciprocidad socioemocional alterada (A1)'],
+  ['Juega solo, no busca a sus pares','Relaciones con pares alteradas (A3)'],
+  ['Movimientos repetitivos de manos','Estereotipias motoras (B1)'],
+  ['Se molesta con los cambios de rutina','Insistencia en la monotonía (B2)'],
+  ['Interés intenso por los vehículos, los clasifica','Intereses restringidos (B3)'],
+  ['Observa las ruedas largo rato','Interés sensorial inusual (B4)'],
+  ['Tareas acordes a su edad','Cognición conservada → descarta DI'],
+  ['Sin pérdida de habilidades','Sin regresión']
+ ],
+ qs:[
+ {q:'1. Elabore el diagnóstico fonoaudiológico según el modelo CIF.',
+  a:`${EF}<b>Trastorno del lenguaje en el nivel pragmático (comunicación social) asociado a Trastorno del Espectro Autista</b>. El nivel de apoyo lo define el equipo; por lo descrito, sería probablemente nivel 1 o 2.<br><br>
+${AC}Limitación para iniciar y mantener conversaciones recíprocas, respetar turnos, responder a temas que propone el interlocutor, compartir intereses (atención conjunta) y adaptarse a los cambios.<br><br>
+${PA}Restricción moderada en la participación <b>escolar y social</b> (juego con pares y actividades grupales). En lo <b>familiar</b>, su rigidez frente a los cambios de rutina afecta la dinámica de la casa.<br><br>
+${CX}<b>Facilitadores:</b> usa frases, su cognición es acorde a la edad, sus intereses intensos sirven como motivación y cuenta con apoyo del adulto. <b>Barreras:</b> cambios de rutina sin anticipación y ambientes poco estructurados. <b>Personales:</b> 5 años, interés por los vehículos.`},
+ {q:'2. Fundamente el diagnóstico y realice el diagnóstico diferencial.',
+  a:`Cumple con los criterios del DSM-5 para TEA:
+<ul><li><b>A (los 3):</b> reciprocidad socioemocional alterada (no mantiene una conversación recíproca y habla en monólogo de sus intereses), comunicación no verbal y <b>atención conjunta</b> alteradas (no responde cuando le muestran un juguete), y dificultad en las relaciones con sus pares (juega solo).</li>
+<li><b>B (al menos 2; tiene los 4):</b> estereotipias motoras (manos), insistencia en la monotonía (rutinas), intereses restringidos (vehículos) e interés sensorial (observar ruedas).</li>
+<li>Comenzó en la primera infancia, afecta su desempeño y <b>no se explica mejor por DI</b> (resuelve tareas acordes a su edad).</li></ul>
+<b>Diagnósticos diferenciales:</b>
+<ul><li><b>Trastorno de la comunicación social (pragmático):</b> tiene la misma dificultad pragmática, pero se descarta porque <b>sí hay patrones restrictivos y repetitivos</b> (criterio B).</li>
+<li><b>TDL:</b> su dificultad principal no es la estructura (usa frases), sino el <b>uso social</b> del lenguaje.</li>
+<li><b>DI:</b> se descarta porque su cognición es acorde a la edad.</li>
+<li><b>Regresión:</b> no hay pérdida de habilidades, lo que es relevante para descartar cuadros degenerativos.</li></ul>`},
+ {q:'3. Integre con la Unidad I.',
+  a:`<ul><li>El TEA es un <b>trastorno del neurodesarrollo</b> con base <b>neurobiológica</b> (conectividad cerebral atípica) y alta heredabilidad genética. No hay una lesión focal.</li>
+<li>El diagnóstico es <b>clínico y médico</b> (neurología o psiquiatría infantil), apoyado por instrumentos como el ADOS-2. El fono aporta la evaluación de la comunicación.</li>
+<li>Es importante el dato de que <b>no hay regresión</b>: una pérdida de habilidades obligaría a descartar cuadros neurológicos (por ejemplo, epilepsia o enfermedades neurodegenerativas).</li>
+<li>Las estereotipias motoras deben diferenciarse de los movimientos involuntarios de origen extrapiramidal (tics o corea): las estereotipias se asocian a estados emocionales (“cuando está muy emocionado”).</li></ul>`},
+ {q:'4. Describa el rol fonoaudiológico.',
+  a:`<b>Evaluación</b>
+<ul><li>Pragmática: protocolo pragmático (Prutting y Kirchner) y observación del juego y de la interacción.</li>
+<li>Estructura del lenguaje: TECAL, STSG y discurso narrativo, para saber si además hay compromiso estructural.</li>
+<li>Derivar o coordinar con neurología o psiquiatría infantil para el diagnóstico de TEA.</li></ul>
+<b>Intervención</b> (nivel pragmático y habilidades sociocomunicativas)
+<ul><li>Atención conjunta, <b>toma de turnos</b> en juegos estructurados, reciprocidad conversacional e iniciar y mantener un tema.</li>
+<li><b>Apoyos visuales:</b> agendas o anticipadores de rutinas, historias sociales y claves visuales de turno.</li>
+<li><b>Anticipar los cambios</b> para disminuir la desregulación.</li>
+<li>Usar sus <b>intereses (vehículos)</b> como puente para la interacción.</li>
+<li>Modelos naturalistas centrados en la familia (por ejemplo, SCERTS o los programas Hanen).</li>
+<li>Trabajo con la <b>familia y la escuela</b> para generalizar las habilidades al juego con pares. Equipo: educadora, psicología, terapia ocupacional (integración sensorial).</li></ul>`}
+ ]
+}
+],
+simulacro: [
+{
+ id:'s1', short:'Don Luis (68)', tag:'<span class="tag u3">Unidad III</span>',
+ title:'Don Luis, 68 años: enfermedad de Parkinson',
+ text:`Don Luis tiene 68 años, es profesor jubilado y tiene diagnóstico de enfermedad de Parkinson desde hace 7 años. Su esposa refiere que “habla cada vez más bajito” y que en las reuniones del club de jubilados le piden constantemente que repita, por lo que <b>ha dejado de asistir</b>. Al examen se observa rostro inexpresivo, temblor de reposo en la mano derecha, rigidez y lentitud de movimientos. Su habla presenta intensidad reducida, monotonía, ráfagas de habla acelerada y consonantes imprecisas. En una prueba de inteligibilidad obtiene <b>60%</b>. Se alimenta por vía oral con todas las consistencias, pero <b>evita carnes y alimentos duros</b> porque “le cuesta masticarlos”, y tose ocasionalmente con líquidos al final de las comidas.`,
+ qs:[
+ {q:'1. Diagnóstico fonoaudiológico según CIF.', a:`${EF}<b>Disartria hipocinética moderada</b> (60% de inteligibilidad) secundaria a enfermedad de Parkinson. <b>Disfagia orofaríngea leve, FOIS 6</b> (múltiples consistencias sin preparación especial, pero con limitación de alimentos).<br><br>${AC}Limitación moderada para hacerse entender en conversaciones, sobre todo en grupo o con ruido. Limitación leve para comer alimentos duros.<br><br>${PA}Restricción moderada en la participación <b>social</b> (dejó el club de jubilados) y probablemente también en la familiar.<br><br>${CX}Esposa atenta (facilitadora). Ambientes ruidosos (barrera). 68 años, profesor jubilado.`},
+ {q:'2. Fundamente el diagnóstico.', a:`Las características son las típicas de la disartria hipocinética: <b>hipofonía</b> (“habla más bajito”), <b>monotonía</b>, <b>aceleraciones</b> (ráfagas) e imprecisión consonántica. La severidad es <b>moderada</b> porque el 60% está entre 25% y 75%. Es <b>FOIS 6</b> porque come todas las consistencias sin preparación especial, pero evita algunos alimentos. La tos con líquidos al final de la comida sugiere fatiga y residuos, por lo que conviene vigilarlo.`},
+ {q:'3. Integración Unidad I.', a:`Es un <b>síndrome extrapiramidal hipocinético</b>: degeneración de las neuronas dopaminérgicas de la <b>sustancia negra</b> (vía nigroestriada), con disfunción de los <b>ganglios basales</b>. Los signos que presenta son bradicinesia, rigidez, temblor de reposo e hipomimia (rostro inexpresivo). La rigidez y la bradicinesia de la musculatura orofacial y laríngea explican la hipofonía, la monotonía y la dificultad para masticar.`},
+ {q:'4. Rol fonoaudiológico.', a:`Evaluación con el PEVH y la prueba de inteligibilidad, además de una evaluación clínica de la deglución (considerar videofluoroscopía por la tos). Intervención: <b>terapia de intensidad vocal</b> (por ejemplo, el enfoque LSVT LOUD: “piensa fuerte”), control de la velocidad y prosodia. En deglución: estrategias compensatorias, ritmo y volumen, comer en período “ON” de la medicación y adaptar las consistencias de las carnes. Educar a la esposa. Trabajo con neurología y kinesiología. Meta: que vuelva al club.`}
+ ]
+},
+{
+ id:'s2', short:'Sra. Rosa (59)', tag:'<span class="tag u3">Unidad III</span>',
+ title:'Sra. Rosa, 59 años: ACV cerebeloso',
+ text:`La Sra. Rosa tiene 59 años y es contadora. Hace 2 meses sufrió un ACV isquémico en el hemisferio cerebeloso. Presenta marcha inestable con aumento de la base de sustentación, dismetría en la prueba dedo-nariz y temblor intencional. Su habla es <b>escandida</b>, con variaciones excesivas de intensidad (“habla explosiva”), errores articulatorios <b>irregulares</b> y prolongación de fonemas. Obtiene <b>45%</b> de inteligibilidad. Se alimenta por vía oral sin restricciones. Teme volver a su trabajo porque atiende clientes por teléfono, y dice sentir vergüenza porque “la gente cree que está ebria”.`,
+ qs:[
+ {q:'1. Diagnóstico fonoaudiológico según CIF.', a:`${EF}<b>Disartria atáxica moderada</b> (45% de inteligibilidad) secundaria a un ACV isquémico cerebeloso. Deglución funcional (FOIS 7).<br><br>${AC}Limitación moderada para hacerse entender en la conversación, especialmente <b>por teléfono</b> (sin apoyo visual).<br><br>${PA}Restricción moderada en la participación <b>laboral</b> (atención de clientes) y <b>social</b> (vergüenza, estigma).<br><br>${CX}Factores personales: 59 años, trabajo con alta demanda comunicativa, vergüenza. Barrera: actitudes del entorno (“creen que está ebria”).`},
+ {q:'2. Fundamente.', a:`Tiene el habla típica de la ataxia: <b>escandida</b>, <b>explosiva</b>, con errores articulatorios <b>irregulares</b> y prolongaciones, por la falta de coordinación de los movimientos del habla. Es moderada porque el 45% está entre 25% y 75%. No hay disfagia porque se alimenta sin restricciones, lo que corresponde a FOIS 7.`},
+ {q:'3. Integración Unidad I.', a:`Es un <b>síndrome cerebeloso</b>: ataxia de la marcha con base amplia, <b>dismetría</b> (dedo-nariz) y <b>temblor intencional</b>. El cerebelo coordina la fuerza, el ritmo y la precisión del movimiento. Su lesión produce incoordinación del habla (disartria atáxica) sin debilidad. Se puede explorar con la diadococinesia oral (pa-ta-ka), que estará irregular.`},
+ {q:'4. Rol fonoaudiológico.', a:`Evaluación con el PEVH, la inteligibilidad y las diadococinesias. Intervención: <b>control de la velocidad</b> (tablero de ritmo, marcapasos, dividir en sílabas), prosodia y acentuación, coordinación fonorrespiratoria y estrategias para hablar por teléfono (frases cortas, confirmar que la entendieron). Educar a su entorno laboral. Derivar a psicología por la vergüenza. Kinesiología para la marcha.`}
+ ]
+},
+{
+ id:'s3', short:'Sr. Hugo (63)', tag:'<span class="tag u3">Unidad III</span>',
+ title:'Sr. Hugo, 63 años: infarto temporal izquierdo',
+ text:`El Sr. Hugo tiene 63 años, es diestro y trabajaba como taxista. Presenta un infarto temporal posterior izquierdo. Su habla es <b>fluida</b>, con abundantes palabras y prosodia adecuada, pero poco informativa, con parafasias semánticas, fonémicas y <b>neologismos</b>. La <b>comprensión auditiva está severamente alterada</b>, incluso para órdenes simples. La repetición está alterada. No parece darse cuenta de sus errores y se enoja cuando no le entienden. La lectura y la escritura están alteradas. <b>No presenta hemiparesia</b>. Se alimenta sin dificultad. Vive con su hija, quien dice que “habla harto, pero no se le entiende nada”.`,
+ qs:[
+ {q:'1. Diagnóstico fonoaudiológico según CIF.', a:`${EF}<b>Afasia de Wernicke severa</b> (grado 1 en la Escala de Boston: expresiones poco informativas y el peso de la conversación recae en el oyente) secundaria a un infarto temporal posterior izquierdo.<br><br>${AC}Limitación severa para comprender lo que le dicen, para transmitir información en la conversación y para leer y escribir.<br><br>${PA}Restricción severa en la participación <b>laboral</b> (no puede trabajar como taxista), <b>familiar</b> y <b>social</b>.<br><br>${CX}La hija es facilitadora. Factor personal: anosognosia y enojo.`},
+ {q:'2. Fundamente.', a:`Su habla es <b>fluida</b>, con prosodia conservada, <b>parafasias y neologismos</b> (jerga). La <b>comprensión está severamente alterada</b> y la <b>repetición también</b>, con anosognosia. Se descartan la <b>transcortical sensorial</b> (porque la repetición está alterada), la de <b>conducción</b> (porque la comprensión está alterada) y la de <b>Broca o global</b> (porque es fluente).`},
+ {q:'3. Integración Unidad I.', a:`La lesión está en el <b>área de Wernicke</b> (giro temporal superior posterior izquierdo, área 22), territorio de la <b>división inferior de la arteria cerebral media</b>. No hay hemiparesia porque la lesión está lejos de la corteza motora (giro precentral) y de la vía piramidal. Puede asociarse a una alteración del campo visual (cuadrantanopsia superior derecha) por el compromiso de las radiaciones ópticas.`},
+ {q:'4. Rol fonoaudiológico.', a:`Evaluar con el Test de Boston. Intervenir en la <b>comprensión auditiva</b> (de palabras a oraciones), en la <b>conciencia del error</b> (automonitoreo) y en la denominación. Usar claves visuales y gestos. Educar a la hija: hablar despacio y con frases cortas, apoyarse en gestos y en lo escrito, y <b>no asumir que él entendió</b>. Derivar a psicología por el enojo y el cambio de rol laboral.`}
+ ]
+},
+{
+ id:'s4', short:'Sra. Elena (76)', tag:'<span class="tag u3">Unidad III</span>',
+ title:'Sra. Elena, 76 años: deterioro progresivo',
+ text:`La Sra. Elena tiene 76 años y es dueña de casa. Su hija refiere <b>olvidos progresivos desde hace 2 años</b>: repite las mismas preguntas, olvida conversaciones recientes y una vez se perdió en su barrio. Le cuesta encontrar las palabras, usa circunloquios (“la cosa esa para cortar”) y su discurso es cada vez más vacío. Le cuesta seguir conversaciones largas. La repetición está conservada. Obtiene <b>17/30 en el MoCA</b>. Ahora <b>requiere supervisión para manejar dinero y tomar sus medicamentos</b>. Dejó de ir al coro de la parroquia porque “se pierde en las canciones”. Se alimenta sin dificultad.`,
+ qs:[
+ {q:'1. Diagnóstico fonoaudiológico según CIF.', a:`${EF}<b>Trastorno cognitivo-comunicativo</b> (anomia, discurso vacío, dificultad para comprender conversaciones largas) asociado a una probable <b>demencia tipo Alzheimer</b> de grado leve a moderado (el diagnóstico es médico).<br><br>${AC}Limitación moderada para encontrar palabras, mantener y seguir conversaciones, recordar información reciente y manejar el dinero y los medicamentos.<br><br>${PA}Restricción moderada en la participación <b>social</b> (dejó el coro) y en su autonomía <b>familiar</b>.<br><br>${CX}Hija involucrada (facilitadora). 76 años.`},
+ {q:'2. Fundamente.', a:`El cuadro es <b>progresivo</b> (2 años) y empezó por la <b>memoria episódica</b> (repite preguntas, olvida conversaciones recientes, se desorienta en el espacio). El lenguaje muestra <b>anomia con circunloquios</b> y <b>discurso vacío</b>, con la repetición conservada, perfil típico del Alzheimer. El MoCA de 17/30 está bajo el punto de corte. Se descarta un <b>DCL</b> porque <b>la autonomía ya está afectada</b> (necesita supervisión con el dinero y los medicamentos): eso corresponde a demencia.`},
+ {q:'3. Integración Unidad I.', a:`En el Alzheimer hay <b>atrofia del hipocampo y de los lóbulos temporales mediales</b>, que después avanza a la corteza temporoparietal. A nivel celular hay <b>placas de beta-amiloide</b> y <b>ovillos neurofibrilares de tau</b>. Es una enfermedad neurodegenerativa cortical, por lo que al inicio no hay signos motores (a diferencia del Parkinson o la demencia por cuerpos de Lewy).`},
+ {q:'4. Rol fonoaudiológico.', a:`Evaluación cognitiva y comunicativa (MoCA, ACE-III, discurso, denominación). Intervención: <b>estimulación cognitiva</b>, estrategias de memoria externa (agenda, calendario, pastillero), trabajo con la anomia y conversaciones con apoyo. <b>Capacitar a la hija</b> en estrategias de comunicación (frases simples, una idea a la vez, no corregir de forma confrontacional). Vigilar la deglución a futuro, porque en etapas avanzadas aparece disfagia. Trabajo con neurología o geriatría, terapia ocupacional y psicología. Buscar actividades significativas (por ejemplo, el canto en un formato adaptado).`}
+ ]
+},
+{
+ id:'s5', short:'Martín (6)', tag:'<span class="tag u2">Unidad II</span>',
+ title:'Martín, 6 años: kínder',
+ text:`Martín tiene 6 años y cursa kínder. Su profesora refiere que <b>no permanece sentado</b>, interrumpe constantemente, responde antes de que terminen de preguntarle y olvida sus materiales. Se distrae con facilidad. Es sociable y busca jugar con sus compañeros, pero los juegos suelen terminar en conflicto porque <b>no respeta los turnos</b>. Su vocabulario y sus oraciones son adecuados para su edad, pero cuando relata algo <b>salta de un tema a otro, omite información importante</b> y le cuesta mantener el tema de conversación. Comprende instrucciones cortas, pero falla en las instrucciones largas de varias etapas. Sus padres describen las mismas conductas en la casa <b>desde hace más de un año</b>.`,
+ qs:[
+ {q:'1. Diagnóstico fonoaudiológico según CIF.', a:`${EF}<b>Alteración del nivel pragmático y del discurso narrativo asociada a TDAH</b>, presentación combinada (el diagnóstico de TDAH es médico). Los niveles estructurales del lenguaje están conservados.<br><br>${AC}Limitación para mantener el tema, respetar los turnos de habla, organizar un relato coherente y seguir instrucciones de varias etapas.<br><br>${PA}Restricción leve a moderada en la participación <b>escolar</b> (seguir las actividades) y <b>social</b> (conflictos en el juego con sus pares).<br><br>${CX}Es sociable y busca a sus pares (facilitador). Ambientes con muchos estímulos (barrera).`},
+ {q:'2. Fundamente y diferencie.', a:`Tiene <b>inatención</b> (se distrae, olvida materiales, falla en instrucciones largas), <b>hiperactividad</b> (no permanece sentado) e <b>impulsividad</b> (interrumpe, responde antes de tiempo), en <b>2 contextos</b> (colegio y casa) y por <b>más de 6 meses</b>. Por eso el TDAH es compatible. <b>Se diferencia del TEA</b> porque sí busca a sus pares y no tiene intereses restringidos ni estereotipias: sus fallas pragmáticas se deben a la impulsividad, no a una falta de interés social. <b>Se diferencia del TDL</b> porque su vocabulario y su morfosintaxis son adecuados.`},
+ {q:'3. Integración Unidad I.', a:`El TDAH es un trastorno del neurodesarrollo asociado a una disfunción de las <b>redes fronto-estriatales</b> (corteza prefrontal y ganglios basales) y de la neurotransmisión dopaminérgica y noradrenérgica. Eso afecta las <b>funciones ejecutivas</b> (atención, inhibición, planificación), que a su vez desorganizan el discurso.`},
+ {q:'4. Rol fonoaudiológico.', a:`Evaluar el discurso narrativo (EDNA), la pragmática y la comprensión de instrucciones complejas. Intervenir en la <b>organización narrativa</b> (esquemas visuales del relato: inicio, problema y final), el mantenimiento del tema, la toma de turnos y las <b>instrucciones segmentadas</b> con apoyo visual. Asesorar a la profesora (ubicarlo cerca, dar instrucciones cortas y verificar) y a la familia. Trabajo con neurología o psiquiatría infantil, psicología y psicopedagogía.`}
+ ]
+}
+]
+};
+
+/* ---------- casos extra de simulacro ---------- */
+const U2='<span class="tag u2">Unidad II</span>', U3='<span class="tag u3">Unidad III</span>';
+const QT=['1. Elabore el diagnóstico fonoaudiológico según el modelo CIF.','2. Fundamente el diagnóstico y realice el diagnóstico diferencial.','3. Integre con la Unidad I (sistema nervioso, examen neurológico, etiología).','4. Describa el rol fonoaudiológico (evaluación e intervención).'];
+const mk=(id,short,tag,title,text,ans)=>({id,short,tag,title,text,qs:ans.map((a,i)=>({q:QT[i],a}))});
+const EXTRA=[
+mk('x_diego','Diego (5)',U2,'Diego, 5 años',
+`Diego tiene 5 años y cursa pre-kínder. Su educadora refiere que <b>muchas veces no sigue las instrucciones</b> de la sala: si le piden “guarda los lápices y después saca tu colación”, solo hace una parte o mira a sus compañeros para imitarlos. Responde con frases cortas como “nene come” o “yo ir patio”, <b>omite artículos y preposiciones</b> y no conjuga los verbos. Le cuesta responder preguntas de “¿por qué?” y “¿cuándo?”. Su vocabulario es reducido para su edad. Juega con sus compañeros, comparte, busca al adulto para mostrarle cosas y su juego es imaginativo. Su desarrollo motor fue normal y es autónomo en las rutinas. La <b>audiometría es normal</b>. Su padre tuvo “problemas para hablar” cuando era niño. Las dificultades se han mantenido pese a 1 año de estimulación en el jardín.`,
+[`${EF}<b>TDL mixto (comprensivo-expresivo)</b> con compromiso de los niveles <b>morfosintáctico</b> y <b>léxico-semántico</b> (equivale al TEL mixto del Decreto 170). Severidad según pruebas estandarizadas.<br><br>${AC}Limitación para comprender instrucciones de varias etapas y preguntas abstractas, y para expresar ideas con oraciones completas.<br><br>${PA}Restricción moderada en la participación escolar (no sigue las rutinas de la sala) y social.<br><br>${CX}Facilitadores: interés social, juego imaginativo, apoyo del jardín. Personales: 5 años; antecedente familiar.`,
+`Es TDL porque el déficit es <b>persistente</b> pese a la estimulación y afecta tanto la <b>comprensión</b> (instrucciones complejas, preguntas “por qué” y “cuándo”) como la <b>expresión</b> (agramatismo: omite artículos y preposiciones, no conjuga, vocabulario reducido). Por eso es mixto y no solo expresivo (a diferencia de Camila). Se descarta la <b>hipoacusia</b> (audiometría normal), el <b>TEA</b> (comparte, muestra objetos, juego imaginativo) y la <b>DI o el RGD</b> (desarrollo motor y autonomía normales). El antecedente familiar apoya el TDL.`,
+`El TDL es un trastorno del neurodesarrollo sin lesión focal, con alta carga <b>genética</b> (antecedente paterno) y diferencias en las redes del lenguaje del hemisferio izquierdo. Se espera un examen neurológico normal. El desarrollo motor normal descarta un compromiso piramidal, extrapiramidal o cerebeloso.`,
+`Evaluación: anamnesis, TECAL y STSG comprensivo y expresivo, TEVI-R, TEPROSIF-R y EDNA. Intervención: comprensión de instrucciones (de 1 a 2 y 3 etapas, con apoyo visual), preguntas “qué”, “dónde”, “por qué”, y morfosintaxis (artículos, preposiciones, flexión verbal) con modelado, expansión y reformulación. Vocabulario por campos semánticos. Orientar a la familia y a la educadora: instrucciones cortas, verificar que entendió. Escuela de lenguaje o PIE.`]),
+
+mk('x_tomas','Tomás (4)',U2,'Tomás, 4 años 6 meses',
+`Tomás tiene 4 años 6 meses. Su madre consulta porque “la gente no le entiende cuando habla”, sobre todo las personas que no lo conocen. Dice <b>“tasa”</b> por “casa”, <b>“pato”</b> por “plato”, <b>“fante”</b> por “elefante”, <b>“lápi”</b> por “lápiz” y <b>“tato”</b> por “gato”. Cuando se le pide repetir /k/ de forma aislada <b>lo logra</b>, pero en las palabras lo cambia. Arma oraciones completas y bien estructuradas, su vocabulario es adecuado, relata lo que hizo en el jardín y comprende sin dificultad. Juega con sus pares, aunque a veces se frustra cuando no le entienden. El examen de órganos fonoarticulatorios es normal y la audición está conservada.`,
+[`${EF}<b>Trastorno fonológico</b> (trastorno de los sonidos del habla de tipo fonológico), con procesos de simplificación fonológica de <b>estructura silábica</b> (reducción de grupo consonántico, omisión de sílaba átona, omisión de consonante final) y de <b>sustitución</b> (frontalización /k/→/t/, /g/→/t/). Los niveles morfosintáctico, léxico y pragmático están conservados.<br><br>${AC}Limitación leve a moderada para hacerse entender por interlocutores no familiares.<br><br>${PA}Restricción leve en la participación social y escolar. Frustración cuando no le entienden.<br><br>${CX}Madre preocupada (facilitadora). Personales: 4 años 6 meses, buena comprensión e interacción.`,
+`Los errores son <b>sistemáticos</b> y responden a <b>procesos</b> (afectan clases de sonidos y estructuras silábicas), no a un fonema aislado. El niño <b>puede producir /k/ aislada</b>, por lo que el problema no es motor (fonético) sino de organización del sistema de contrastes (fonológico). A los 4 años 6 meses ya deberían haber disminuido procesos como la frontalización, la omisión de sílaba átona y la reducción de grupos. <b>Se descarta un TDL</b> porque la morfosintaxis, el léxico y la comprensión son adecuados. Se descarta la <b>hipoacusia</b> (audición conservada), una causa estructural o motora como la disartria o la dispraxia (OFA normal, errores consistentes) y el <b>TEA</b> (interacción adecuada).`,
+`El examen de OFA normal descarta lesiones de los pares <b>V, VII y XII</b> (mandíbula, labios, lengua). No hay signos de NMS ni de NMI, por lo que no corresponde a una disartria. Es un trastorno del neurodesarrollo del procesamiento y la representación fonológica, sin lesión focal.`,
+`Evaluación: <b>TEPROSIF-R</b> (procesos de simplificación fonológica según la norma de edad), inventario fonético, examen de OFA, discriminación auditiva y conciencia fonológica. Intervención: enfoque fonológico (por ejemplo, <b>pares mínimos</b> “casa/tasa”, ciclos), discriminación auditiva, bombardeo auditivo y luego producción en palabras, frases y conversación. Orientar a la familia (modelar sin pedirle que repita a la fuerza). Prevenir dificultades en la lectoescritura trabajando la conciencia fonológica.`]),
+
+mk('x_raul','Sr. Raúl (57)',U3,'Sr. Raúl, 57 años',
+`El Sr. Raúl tiene 57 años y es técnico eléctrico. Hace 1 año comenzó con debilidad en la mano derecha que luego se extendió. Tiene diagnóstico de <b>Esclerosis Lateral Amiotrófica (ELA)</b>. Al examen presenta <b>atrofia y fasciculaciones en la lengua</b>, debilidad de labios y paladar, y además <b>hiperreflexia</b> y reflejo mandibular aumentado. Su habla es lenta, con <b>hipernasalidad</b>, voz <b>estrangulada</b> y consonantes imprecisas. Inteligibilidad: <b>50%</b>. Se alimenta <b>solo con papillas</b> por vía oral porque se atora con los sólidos, y ha <b>bajado 6 kg</b> en 3 meses. Usa mucho el WhatsApp para comunicarse con sus hijos. Dejó de trabajar.`,
+[`${EF}<b>Disartria mixta (flácida-espástica) moderada</b> (50% de inteligibilidad) y <b>disfagia orofaríngea neurogénica, FOIS 4</b> (oral exclusiva con una única consistencia), secundarias a ELA.<br><br>${AC}Limitación moderada para hacerse entender en la conversación. Limitación para alimentarse con consistencias variadas, con riesgo nutricional.<br><br>${PA}Restricción severa en la participación laboral (dejó de trabajar) y moderada en la social y familiar.<br><br>${CX}Usa WhatsApp (facilitador: tecnología, e125). Hijos (e310). Personales: 57 años, enfermedad progresiva.`,
+`Tiene signos de <b>neurona motora inferior</b> (atrofia y fasciculaciones linguales, debilidad, hipernasalidad → componente flácido) y de <b>neurona motora superior</b> (hiperreflexia, reflejo mandibular aumentado, voz estrangulada → componente espástico). Esa combinación es típica de la ELA, por eso es una disartria <b>mixta</b>. Es moderada porque el 50% está entre 25% y 75%. Es <b>FOIS 4</b> porque se alimenta solo con papilla. La baja de peso es un signo de alarma.`,
+`La ELA es una enfermedad <b>neurodegenerativa de la motoneurona superior e inferior</b>: afecta la vía corticoespinal y corticobulbar (NMS) y los núcleos motores del tronco (pares V, VII, IX, X y XII) y del asta anterior medular (NMI). Es progresiva y conserva la sensibilidad. La forma de inicio bulbar o la progresión bulbar explican la disartria y la disfagia.`,
+`Evaluación: PEVH e inteligibilidad, evaluación clínica de la deglución, videofluoroscopía o FEES, y monitoreo del peso. Intervención: <b>compensatoria y anticipatoria</b> (no fortalecer, porque fatiga): conservar la energía, estrategias de habla, <b>CAA de alta tecnología anticipada</b> (aprovechar que usa el celular; considerar guardar grabaciones de su voz), modificar las consistencias, posturas y educación. Participar en la decisión sobre la gastrostomía junto al equipo (neurología, nutrición, kinesiología respiratoria, cuidados paliativos, psicología). Educar a la familia.`]),
+
+mk('x_agustin','Agustín (2a10m)',U2,'Agustín, 2 años 10 meses',
+`Agustín tiene 2 años 10 meses. Sus padres consultan porque <b>no dice palabras</b> y <b>no responde a su nombre</b>; al principio pensaron que no escuchaba, pero la <b>evaluación auditiva fue normal</b>. <b>No señala</b> para pedir ni para mostrar: cuando quiere algo, lleva al adulto de la mano hasta el objeto. Casi no mira a los ojos. Pasa mucho tiempo <b>alineando autos</b> y se molesta mucho si alguien los mueve. Hace <b>aleteo</b> con las manos y camina en puntas de pie. Se tapa los oídos con la juguera o la aspiradora. Come pocos alimentos y rechaza ciertas texturas. Su desarrollo motor grueso fue normal.`,
+[`${EF}<b>Trastorno de la comunicación y del lenguaje (comprensivo y expresivo) asociado a probable TEA</b>, con ausencia de lenguaje oral y compromiso de la <b>intención comunicativa</b> y la <b>atención conjunta</b>. Nivel de apoyo probablemente 3 (a definir por el equipo médico).<br><br>${AC}Limitación severa para comunicar necesidades, compartir la atención y comprender el lenguaje.<br><br>${PA}Restricción severa en la participación familiar y social (juego con pares).<br><br>${CX}Padres involucrados (facilitadores). Barreras: ruidos intensos, cambios en su entorno. Personales: 2 años 10 meses, selectividad alimentaria.`,
+`Criterio <b>A</b>: no responde al nombre, no señala ni para pedir ni para mostrar, usa al adulto como herramienta, poco contacto visual. Criterio <b>B</b>: alinea objetos (uso estereotipado), insistencia en que no se muevan, aleteo y marcha en puntas, e <b>hipersensibilidad auditiva</b> y selectividad de texturas (sensorial). Se descarta la <b>hipoacusia</b> (audición normal). Se descarta un <b>TDL o un hablante tardío</b> porque lo central es la falta de intención comunicativa y de atención conjunta, no solo la falta de palabras. Se descarta un <b>RGD</b> porque su motricidad gruesa es normal.`,
+`El TEA es un trastorno del neurodesarrollo con base neurobiológica y genética. El diagnóstico lo hace <b>neurología o psiquiatría infantil</b> (por ejemplo, con ADOS-2). Hay que descartar con el equipo médico causas asociadas (genéticas, epilepsia). La marcha en puntas puede ser parte del perfil sensorial; hay que diferenciarla de signos piramidales (espasticidad, hiperreflexia) en el examen neurológico.`,
+`Evaluación: observación de juego e interacción, intención comunicativa y atención conjunta, comprensión (en contexto), alimentación y aspectos sensoriales orales. Intervención: <b>intención comunicativa</b>, atención conjunta e imitación; <b>CAA</b> (por ejemplo, intercambio de imágenes tipo PECS) para pedir; modelos naturalistas con los padres (Hanen, SCERTS); anticipación con apoyos visuales. Trabajar la <b>selectividad alimentaria</b> junto a terapia ocupacional (integración sensorial). Coordinación con neurología, psicología y jardín.`]),
+
+mk('x_joaquin','Joaquín (4)',U2,'Joaquín, 4 años',
+`Joaquín tiene 4 años. Su madre consulta porque desde hace <b>8 meses</b> (desde los 3 años 4 meses) “se traba al hablar”. Repite el inicio de las palabras: <b>“ca-ca-ca-casa”</b>, alarga sonidos: <b>“mmmmamá”</b>, y a veces se queda “pegado” sin que le salga la voz. Empeora cuando está cansado o emocionado y casi desaparece cuando canta. Su <b>padre tartamudeó</b> cuando era niño y aún lo hace en ocasiones. En la familia le dicen “habla más lento” o completan sus frases. Por ahora Joaquín no parece molestarse, aunque una vez dijo “mi boca no funciona”. Su lenguaje es adecuado para su edad en vocabulario y oraciones.`,
+[`${EF}<b>Trastorno de la fluidez de inicio en la infancia (tartamudez)</b>, con disfluencias atípicas: repeticiones de sílabas y sonidos, prolongaciones y bloqueos. Severidad a determinar (% de sílabas tartamudeadas, SSI-4).<br><br>${AC}Limitación leve a moderada para hablar con fluidez en conversaciones, sobre todo en situaciones emocionales.<br><br>${PA}Restricción leve en la participación familiar y social por ahora. Hay riesgo de que aumente.<br><br>${CX}Barrera: reacciones de la familia (completar frases, “habla lento”). Facilitador: madre que consulta temprano. Personales: 4 años, comienza a darse cuenta.`,
+`Las <b>repeticiones de sílaba</b>, las <b>prolongaciones</b> y los <b>bloqueos</b> son disfluencias <b>atípicas</b> (tartamudas). Las disfluencias típicas del desarrollo serían repeticiones de palabras completas o frases, interjecciones o revisiones. Hay <b>factores de riesgo de persistencia</b>: varón, <b>antecedente familiar</b>, más de 6 meses de evolución y el inicio de la conciencia del problema (“mi boca no funciona”). La mejoría al cantar es típica. Se diferencia de un <b>trastorno del lenguaje</b> (su vocabulario y sus oraciones son normales) y de la tartamudez <b>neurogénica</b> (no hay lesión adquirida).`,
+`La tartamudez del desarrollo se relaciona con diferencias en los <b>circuitos ganglios basales, tálamo y corteza</b> (planificación y temporización motora del habla), con diferencias de conectividad en la sustancia blanca del hemisferio izquierdo y participación dopaminérgica. Tiene un fuerte componente <b>genético</b>. Hay que diferenciarla de la <b>tartamudez neurogénica adquirida</b> (después de un ACV o un TEC en adultos).`,
+`Evaluación: muestra de habla en distintos contextos, % de sílabas tartamudeadas, tipos de disfluencia, conductas asociadas, <b>SSI-4</b> y actitud ante el habla. Intervención temprana con los padres: modificar el entorno (hablar ellos más pausado, respetar turnos, <b>no completar sus frases</b>, no decir “habla lento”), y programas como <b>Lidcombe</b> (reforzar el habla fluida). Seguimiento de la evolución. Educar a la familia y al jardín.`]),
+
+mk('x_sofia','Sofía (6)',U2,'Sofía, 6 años',
+`Sofía tiene 6 años y <b>síndrome de Down</b>. Asiste a kínder con apoyo del PIE. Presenta <b>hipotonía</b> generalizada, mantiene la boca abierta con la lengua hacia afuera y ha tenido <b>otitis media a repetición</b>. Caminó a los 2 años 6 meses. Comprende rutinas e instrucciones simples en contexto y usa gestos y algunas señas para comunicarse. Su <b>expresión es mucho más pobre que su comprensión</b>: dice alrededor de 40 palabras y combina dos palabras ocasionalmente. Su habla es <b>poco inteligible</b>. Necesita ayuda para vestirse e ir al baño. Es muy sociable y cariñosa. Come papillas y sólidos blandos, porque le cuesta masticar.`,
+[`${EF}<b>Trastorno del lenguaje (predominio expresivo) y del habla asociado a Discapacidad Intelectual en el contexto de un síndrome de Down</b> (grado de DI según evaluación psicológica). Dificultades de masticación por hipotonía orofacial.<br><br>${AC}Limitación severa para expresarse oralmente y hacerse entender. Limitación en la masticación de alimentos duros.<br><br>${PA}Restricción moderada en la participación escolar y social. Restricción en la autonomía familiar (AVD).<br><br>${CX}Facilitadores: sociable, usa gestos y señas (base para CAA), PIE, familia. Barrera: otitis a repetición (posible hipoacusia fluctuante).`,
+`El síndrome de Down cursa con <b>DI</b> y un perfil lingüístico típico: <b>la comprensión es mejor que la expresión</b>, el habla es poco inteligible (por hipotonía, características orofaciales y posible hipoacusia), y la <b>interacción social es una fortaleza</b> (lo que descarta un TEA como explicación principal). Los criterios de DI se cumplen: hay retraso global desde el desarrollo y necesita apoyo en las AVD. Las <b>otitis a repetición</b> obligan a evaluar la audición (hipoacusia conductiva).`,
+`La causa es la <b>trisomía del cromosoma 21</b> (genética, prenatal). La <b>hipotonía</b> es un signo neurológico típico (tono muscular disminuido), que explica el retraso motor (marcha a los 2 años 6 meses), la boca abierta, la protrusión lingual y la dificultad para masticar. No es un síndrome piramidal (en ese caso habría hipertonía e hiperreflexia).`,
+`Evaluación: audiológica, examen de OFA y del habla, comprensión y expresión, y alimentación (masticación). Intervención: <b>CAA</b> (señas y pictogramas) como puente hacia el lenguaje oral, vocabulario funcional, combinación de palabras, inteligibilidad (praxias y motricidad orofacial), y masticación y alimentación con avance gradual de consistencias. Equipo: PIE, kinesiología, terapia ocupacional, otorrino, pediatría. Orientar a la familia.`]),
+
+mk('x_carmen','Sra. Carmen (66)',U3,'Sra. Carmen, 66 años',
+`La Sra. Carmen tiene 66 años, es diestra y costurera. Presenta un infarto <b>parietal izquierdo</b> (región supramarginal). Su habla es <b>fluida</b>, con buena articulación y prosodia, pero con muchas <b>parafasias fonémicas</b> (“mesa” → “mepa”, “tesa”…), que <b>intenta corregir una y otra vez</b> acercándose a la palabra correcta. <b>Comprende bien</b> conversaciones y órdenes complejas. La <b>repetición está severamente alterada</b>, sobre todo en palabras largas y frases. Se da cuenta de sus errores y se frustra. Puede conversar sobre casi cualquier tema con poca ayuda, aunque los errores son evidentes. No presenta hemiparesia. Se alimenta sin dificultad.`,
+[`${EF}<b>Afasia de conducción moderada</b> (grado 3 en la Escala de Boston) secundaria a un infarto parietal izquierdo.<br><br>${AC}Limitación moderada para expresarse con precisión, repetir información (direcciones, teléfonos) y leer en voz alta.<br><br>${PA}Restricción leve a moderada en la participación laboral (atención de clientas) y social.<br><br>${CX}Personales: conciencia del error (facilita la terapia), frustración. Deglución conservada.`,
+`Es <b>fluente</b>, con <b>buena comprensión</b> y una <b>repetición desproporcionadamente alterada</b>, con parafasias fonémicas y <b>autocorrecciones sucesivas</b> (conducta de aproximación). Ese es el perfil de la afasia de conducción. Se descarta la <b>Wernicke</b> (la comprensión está conservada y es consciente de sus errores), la <b>anómica</b> (en esa la repetición está conservada) y la <b>transcortical sensorial</b> (en esa la repetición está conservada). Grado 3: conversa sobre casi todos los temas con poca ayuda.`,
+`La lesión afecta el <b>fascículo arqueado</b> y el <b>giro supramarginal</b> (lóbulo parietal izquierdo), que conectan el área de Wernicke con la de Broca. Por eso falla la repetición, aunque ambas áreas funcionen. No hay hemiparesia porque la lesión no compromete la corteza motora ni la vía piramidal.`,
+`Evaluación con el Test de Boston (repetición, denominación, comprensión). Intervención: repetición de lo simple a lo complejo, denominación con claves, aprovechar el automonitoreo, lectura en voz alta y estrategias compensatorias (anotar datos). Apoyo emocional ante la frustración. Educar a la familia.`]),
+
+mk('x_florencia','Florencia (7)',U2,'Florencia, 7 años',
+`Florencia tiene 7 años y cursa primero básico. Su profesora refiere que <b>interpreta todo de forma literal</b>: cuando le dijeron “se me cayó el alma a los pies”, miró los pies de la profesora. <b>No entiende las bromas</b> ni la ironía y a veces <b>habla a la profesora igual que a sus compañeros</b> (“oye, pásame eso”). En la conversación cambia bruscamente de tema, da demasiados detalles o muy pocos, y no se da cuenta cuando el otro está aburrido. <b>Quiere tener amigas</b> y las busca, pero los juegos se terminan porque “no entiende las reglas que inventan”. Su vocabulario y sus oraciones son adecuados. No presenta intereses restringidos, conductas repetitivas ni alteraciones sensoriales, y se adapta sin problemas a los cambios de rutina.`,
+[`${EF}<b>Trastorno de la comunicación social (pragmático)</b>, con alteración del uso del lenguaje en contexto: comprensión del lenguaje no literal, adecuación al interlocutor y manejo de la conversación. Los niveles estructurales están conservados.<br><br>${AC}Limitación para comprender el lenguaje figurado y las bromas, adaptar su registro, mantener el tema y ajustar la información al oyente.<br><br>${PA}Restricción moderada en la participación social (amistades) y escolar.<br><br>${CX}Facilitador: motivación por relacionarse. Personales: 7 años.`,
+`Cumple con el cuadro de déficit en el <b>uso social</b> de la comunicación: comprensión literal, no ajusta el registro (trata a la profesora como a sus pares), problemas en las reglas de la conversación (temas, cantidad de información) y en las inferencias. <b>Se diferencia del TEA</b> porque <b>no hay criterio B</b> (no tiene intereses restringidos, conductas repetitivas, rigidez ni alteraciones sensoriales). Se descarta un <b>TDL</b> porque su vocabulario y su morfosintaxis son adecuados, y una <b>DI</b> porque su rendimiento es acorde.`,
+`Es un trastorno del neurodesarrollo de la comunicación. La pragmática se relaciona con redes que incluyen el <b>hemisferio derecho</b> (lenguaje no literal, prosodia, inferencias) y la <b>corteza prefrontal</b> (teoría de la mente, adecuación al contexto). No hay lesión focal; se espera un examen neurológico normal.`,
+`Evaluación: <b>protocolo pragmático</b> (Prutting y Kirchner), tareas de lenguaje figurado e inferencias, discurso narrativo y conversacional (EDNA), y descartar TEA con el equipo. Intervención: lenguaje no literal (frases hechas, bromas, ironía), reglas de la conversación (turnos, mantener tema, cantidad de información), registro según el interlocutor (role-playing) e historias sociales. Trabajar con la profesora y la familia para generalizar.`]),
+
+mk('x_lucas','Lucas (2)',U2,'Lucas, 2 años',
+`Lucas tiene 2 años de edad cronológica. Nació <b>prematuro, a las 30 semanas</b>, y estuvo 6 semanas hospitalizado en neonatología. Se sentó solo a los 11 meses y <b>aún no camina</b> sin apoyo. Dice <b>3 palabras</b> (“mamá”, “agua”, “no”). Comprende “no” y algunas órdenes con gesto. Juega golpeando y tirando objetos. Sonríe, busca la mirada de sus padres y disfruta de los juegos de “cucú”. En el control del niño sano, la evaluación con <b>EEDP</b> resultó con <b>retraso</b> en las áreas motora y de lenguaje. Al examen tiene un tono muscular algo aumentado en las piernas.`,
+[`${EF}<b>Retraso del lenguaje en el contexto de un Retraso Global del Desarrollo / RDPM</b>, en un niño con antecedente de prematurez extrema. La comprensión y la expresión están bajo lo esperado aun considerando la edad corregida.<br><br>${AC}Limitación para expresar necesidades con palabras y para comprender instrucciones sin apoyo gestual.<br><br>${PA}Restricción en la participación familiar y social propia de su edad (juego).<br><br>${CX}Facilitadores: interacción social conservada (sonríe, busca la mirada) y padres involucrados. Personales: prematurez de 30 semanas.`,
+`Hay retraso en <b>2 o más áreas</b> (motora y lenguaje) en un niño menor de 5 años, confirmado con el EEDP, lo que corresponde a un <b>RGD/RDPM</b>. Es un diagnóstico <b>provisorio</b>, que con el seguimiento puede evolucionar a DI, parálisis cerebral u otro cuadro, o normalizarse. Hay que usar la <b>edad corregida</b> (2 años menos 10 semanas ≈ 21-22 meses). Aun así, no caminar y decir solo 3 palabras es un retraso. Se descarta un <b>TEA</b> como cuadro principal porque hay atención conjunta y sonrisa social. Hay que <b>descartar la hipoacusia</b> (la prematurez es un factor de riesgo).`,
+`La <b>prematurez extrema</b> es un factor de riesgo de lesión del SNC (por ejemplo, <b>leucomalacia periventricular</b>, hemorragia intraventricular). El <b>tono aumentado en las piernas</b> podría ser un signo <b>piramidal</b>: hay que buscar hiperreflexia, Babinski y persistencia de reflejos primitivos, y derivar a neurología para descartar una <b>parálisis cerebral</b> (diplejía espástica). El examen neurológico y el seguimiento del desarrollo son claves.`,
+`Evaluación: anamnesis (perinatal), audición, comunicación prelingüística (intención, atención conjunta), comprensión y expresión, y alimentación y motricidad orofacial. Intervención temprana centrada en la familia: estimular el lenguaje en las rutinas, gestos y señas como puente, juego funcional e imitación. Equipo: neurología, kinesiología, terapia ocupacional, pediatría y educadora. Seguimiento con el EEDP y luego el TEPSI.`]),
+
+mk('x_antonia','Antonia (6)',U2,'Antonia, 6 años',
+`Antonia tiene 6 años y cursa primero básico. Fue una “hablante tardía”: dijo sus primeras palabras a los 2 años. Su profesora refiere que entiende las instrucciones y las explicaciones, pero cuando habla dice frases como <b>“ayer yo va a la playa con mi mamá”</b>, <b>“la perros son grande”</b> y <b>omite artículos</b>. Cuando relata un cuento, <b>solo nombra personajes</b> y acciones sueltas, sin inicio ni final. Le cuesta encontrar las palabras y usa “eso”, “la cosa”. Está empezando a tener <b>dificultades para aprender a leer</b>. Juega con sus compañeras, tiene amigas y comparte intereses. Su desarrollo motor fue normal, es autónoma y la audición es normal.`,
+[`${EF}<b>TDL de predominio expresivo</b>, con compromiso <b>morfosintáctico</b> (concordancia, flexión verbal, omisión de artículos), <b>léxico-semántico</b> (dificultad de acceso léxico) y <b>discursivo</b> (narración desorganizada).<br><br>${AC}Limitación para expresar ideas con oraciones gramaticalmente correctas, relatar experiencias y cuentos, y en el aprendizaje inicial de la lectura.<br><br>${PA}Restricción leve a moderada en la participación escolar. La participación social está conservada.<br><br>${CX}Facilitadores: buenas relaciones con sus pares, comprende instrucciones, profesora atenta. Personales: 6 años, antecedente de hablante tardía.`,
+`Tiene errores <b>morfosintácticos</b> persistentes (“yo va”, “la perros son grande”), una narración en nivel de <b>enumeración</b> (bajo lo esperado a los 6 años) y anomia. La comprensión está conservada, por eso es de predominio expresivo. El antecedente de <b>hablante tardía</b> y la persistencia apoyan el TDL. Se descarta el <b>TEA</b> (tiene amigas y comparte), la <b>DI</b> (autonomía y comprensión normales) y la <b>hipoacusia</b> (audición normal). La dificultad para leer es una consecuencia frecuente del TDL (base lingüística de la lectura).`,
+`Es un trastorno del neurodesarrollo sin lesión focal, con base genética y neurobiológica. El examen neurológico y el desarrollo motor son normales. Hay que diferenciarlo de un trastorno adquirido (afasia infantil por lesión).`,
+`Evaluación: STSG expresivo, TECAL, TEVI-R, <b>EDNA</b> (discurso narrativo), conciencia fonológica y lectura inicial. Intervención: morfosintaxis (concordancias, flexión verbal, artículos) con modelado y reformulación, <b>estructura narrativa</b> (inicio, problema, final con apoyos visuales), acceso léxico (claves semánticas y fonológicas) y conciencia fonológica para apoyar la lectura. Trabajo con la profesora y el PIE.`]),
+
+mk('x_valentina','Valentina (6)',U2,'Valentina, 6 años',
+`Valentina tiene 6 años 2 meses y cursa primero básico. Ha tenido <b>otitis media a repetición</b> desde los 2 años, con 2 episodios este año. Su habla aún presenta errores: <b>“pato”</b> por “plato”, <b>“tes”</b> por “tres”, <b>“ielo”</b> por “hielo”, <b>“lata”</b> por “rata” y <b>“peota”</b> por “pelota”. Sus compañeros se burlan y ahora <b>evita hablar en clases</b>. Le cuesta reconocer con qué sonido empiezan las palabras y separar las palabras en sílabas, y va <b>atrasada en la lectura</b>. Su vocabulario, sus oraciones y su comprensión son adecuados. El examen de OFA es normal.`,
+[`${EF}<b>Trastorno fonológico</b> con procesos de simplificación persistentes (reducción de grupo consonántico, sustitución de líquidas /r/→/l/, omisión y semiconsonantización) y <b>déficit de conciencia fonológica</b>. Hay que confirmar el estado auditivo (posible hipoacusia conductiva fluctuante).<br><br>${AC}Limitación para hacerse entender y para las tareas iniciales de lectoescritura.<br><br>${PA}Restricción moderada en la participación escolar (evita hablar, atraso en lectura) y social (burlas).<br><br>${CX}Barrera: burlas de los compañeros. Personales: 6 años, inhibición. Antecedente de otitis.`,
+`A los 6 años ya no se esperan procesos como la reducción de grupos consonánticos ni la sustitución de líquidas. Son errores sistemáticos (procesos), no la distorsión de un solo fonema, por lo que es fonológico y no fonético. El <b>déficit de conciencia fonológica</b> explica el atraso lector, porque la representación de los sonidos está alterada. Las <b>otitis media a repetición</b> pueden causar una <b>hipoacusia conductiva fluctuante</b> que altera la percepción de los contrastes, así que hay que descartarla. Se descarta un <b>TDL</b> (léxico, morfosintaxis y comprensión adecuados) y una causa motora (OFA normal).`,
+`La otitis media afecta el <b>oído medio</b> (hipoacusia conductiva), no el SNC, pero altera la información auditiva que necesita el desarrollo fonológico. OFA normal: pares V, VII y XII sin alteración, por lo que no hay disartria. Es un trastorno del neurodesarrollo del procesamiento fonológico.`,
+`Evaluación: <b>derivar a otorrino y audiometría con impedanciometría</b>, TEPROSIF-R, discriminación auditiva, conciencia fonológica (sílabas, sonido inicial, rimas) y lectura. Intervención: enfoque fonológico (pares mínimos “rata/lata”, “plato/pato”), discriminación auditiva, <b>conciencia fonológica</b> unida a la lectoescritura y fortalecer la confianza al hablar. Coordinar con la profesora (prevenir las burlas, no corregirla en público) y la familia.`]),
+
+mk('x_manuel','Sr. Manuel (74)',U3,'Sr. Manuel, 74 años',
+`El Sr. Manuel tiene 74 años, es diestro, viudo, y vive con su hijo. Sufrió un <b>infarto extenso de la arteria cerebral media izquierda</b> (fronto-temporo-parietal). Presenta <b>hemiplejia derecha</b> y desviación de la comisura labial hacia la izquierda. Su expresión se limita a una <b>estereotipia</b> (“tata, tata”) con distinta entonación. La <b>comprensión está severamente alterada</b>: solo responde a algunas situaciones muy concretas por el contexto. La repetición es nula. No lee ni escribe. Está con <b>SNG y régimen cero</b>, porque <b>tose al tragar su propia saliva</b> y presenta voz húmeda.`,
+[`${EF}<b>Afasia global</b> (grado 0 en la Escala de Boston: sin habla funcional ni comprensión auditiva útil), y <b>disfagia orofaríngea neurogénica severa, FOIS 1</b> (nada por boca), secundarias a un infarto extenso de la ACM izquierda.<br><br>${AC}Limitación total para comunicarse oralmente y por escrito, y para comprender. Limitación total para alimentarse por boca.<br><br>${PA}Restricción severa en la participación familiar y social.<br><br>${CX}Hijo (e310, facilitador). Personales: 74 años, viudo. Barrera: ausencia de sistemas de comunicación alternativos.`,
+`Todas las modalidades del lenguaje están severamente alteradas: la expresión se limita a una estereotipia, la comprensión es mínima, la repetición es nula y no lee ni escribe. Eso es una afasia <b>global</b>. Se descarta la <b>Broca</b> porque la comprensión está muy alterada, y la <b>transcortical mixta</b> porque no hay repetición conservada. La disfagia es severa: tose con su propia saliva y tiene voz húmeda (signos de <b>aspiración de secreciones</b>), y está con SNG y régimen cero, lo que corresponde a <b>FOIS 1</b>.`,
+`Un infarto de <b>todo el territorio de la ACM izquierda</b> compromete Broca, Wernicke, el fascículo arqueado y la corteza motora. Por eso hay afasia global con <b>hemiplejia derecha</b> (síndrome piramidal contralateral) y <b>parálisis facial central derecha</b> (la comisura se desvía hacia el lado sano, el izquierdo). La disfagia se asocia al compromiso cortical extenso y de la vía corticobulbar.`,
+`Prioridad: <b>deglución y seguridad</b>. Manejo de secreciones, higiene oral (prevenir la neumonía), evaluación instrumental cuando sea posible y estimulación orofacial y sensorial. Lenguaje: comprensión en contexto, comunicación no verbal (gestos, sí/no, señalar), <b>CAA</b> de baja tecnología y educar al hijo en estrategias de comunicación. Equipo: neurología, kinesiología, terapia ocupacional, enfermería, nutrición y psicología o trabajo social (cuidador).`]),
+
+mk('x_valentin','Valentín (8)',U2,'Valentín, 8 años',
+`Valentín tiene 8 años y cursa tercero básico. Tiene un <b>vocabulario muy elaborado</b> para su edad (“en realidad, el Tyrannosaurus rex era un depredador ápice”) y habla con una <b>entonación monótona</b> y “como adulto”. Puede hablar más de 20 minutos de <b>dinosaurios</b> aunque nadie le esté prestando atención, y le cuesta conversar de otros temas. <b>Interpreta de forma literal</b> las frases hechas. En los recreos <b>camina solo</b> repasando datos. Se descompensa si cambian el orden del horario y <b>solo usa ropa sin etiquetas</b> porque “le pican”. Su rendimiento académico es bueno.`,
+[`${EF}<b>Trastorno del lenguaje en el nivel pragmático (comunicación social) asociado a TEA</b>, probablemente nivel 1 (requiere apoyo), con lenguaje estructural conservado o elevado y alteración de la prosodia.<br><br>${AC}Limitación para mantener conversaciones recíprocas, adaptarse al interés del interlocutor, comprender el lenguaje no literal y adaptarse a los cambios.<br><br>${PA}Restricción moderada en la participación social (recreos, amistades) y escolar ante los cambios.<br><br>${CX}Facilitadores: buen rendimiento y vocabulario, intereses que pueden usarse como motivación. Barreras: cambios imprevistos, estímulos sensoriales.`,
+`Criterio <b>A</b>: monólogos sin reciprocidad, no ajusta el tema a su interlocutor, prosodia peculiar y no se relaciona con sus pares. Criterio <b>B</b>: interés restringido e intenso (dinosaurios), <b>rigidez</b> ante los cambios de horario e <b>hipersensibilidad táctil</b> (etiquetas). <b>Diferencial con el Trastorno de la comunicación social</b>: aquí SÍ hay criterio B, así que corresponde a TEA (comparar con Florencia). Se descartan el TDL y la DI (estructura del lenguaje y rendimiento conservados).`,
+`El TEA es un trastorno del neurodesarrollo de base neurobiológica (conectividad atípica, alta heredabilidad). El diagnóstico es médico (neurología o psiquiatría infantil, ADOS-2). La hipersensibilidad sensorial refleja un procesamiento sensorial atípico. No hay lesión focal.`,
+`Evaluación: protocolo pragmático, lenguaje figurado e inferencias, prosodia y discurso conversacional y narrativo. Intervención: reciprocidad conversacional (turnos, preguntar al otro, notar señales de desinterés), lenguaje no literal, historias sociales, <b>anticipar los cambios</b> con apoyos visuales y grupos de habilidades sociales. Usar su interés como puente. Equipo: psicología, terapia ocupacional (sensorial), profesora y familia.`]),
+
+mk('x_sebastian','Sebastián (10)',U2,'Sebastián, 10 años',
+`Sebastián tiene 10 años y cursa quinto básico. Sus compañeros lo encuentran “pesado” porque <b>no capta la ironía</b> y se enoja con las bromas. Cuando cuenta algo, <b>no da el contexto</b> necesario (“y entonces él lo botó”, sin decir quién) y salta de una idea a otra, por lo que cuesta seguirlo. Le habla igual al director que a sus amigos. En pruebas de comprensión lectora falla en las <b>preguntas inferenciales</b>, pero responde bien las literales. Le gusta el fútbol y juega en el equipo del curso. No presenta intereses restringidos, rutinas rígidas, movimientos repetitivos ni alteraciones sensoriales. Su vocabulario y su gramática son adecuados.`,
+[`${EF}<b>Trastorno de la comunicación social (pragmático)</b>, con alteración de la comprensión del lenguaje no literal, de la cohesión del discurso narrativo (referencias poco claras), de la adecuación de registro y de las inferencias.<br><br>${AC}Limitación para comprender la ironía y las bromas, relatar con claridad para el oyente, adecuar su registro y hacer inferencias en la lectura.<br><br>${PA}Restricción moderada en la participación social (relación con pares) y leve en la escolar.<br><br>${CX}Facilitador: participa en el equipo de fútbol (interés social). Personales: 10 años.`,
+`Hay un déficit en el <b>uso social del lenguaje</b>: no comprende la ironía, no considera lo que sabe el oyente (falta de contexto, referentes ambiguos), no ajusta el registro y tiene dificultad inferencial. No hay <b>criterio B</b> (intereses restringidos, rutinas, estereotipias, sensorial), por lo que <b>no es TEA</b>. Se descarta el <b>TDL</b> (vocabulario y gramática adecuados). Hay que considerar el diferencial con el <b>TDAH</b> (cambio de ideas), aunque no se describen inatención ni impulsividad.`,
+`La pragmática depende de redes que incluyen el <b>hemisferio derecho</b> (ironía, inferencias, prosodia) y la <b>corteza prefrontal</b> (teoría de la mente, funciones ejecutivas). No hay lesión focal; es un trastorno del neurodesarrollo.`,
+`Evaluación: protocolo pragmático, comprensión de lenguaje figurado e ironía, discurso narrativo (cohesión, referencias), y comprensión lectora inferencial. Intervención: inferencias (pistas del texto y de la situación), ironía y bromas (tono, contexto), narración pensando en el oyente (quién, dónde, cuándo), registro según el interlocutor. Trabajo con el profesor y la familia; considerar habilidades sociales en grupo.`]),
+
+mk('x_matias','Matías (9)',U2,'Matías, 9 años',
+`Matías tiene 9 años y cursa cuarto básico. Tartamudea desde los 3 años. Actualmente presenta <b>bloqueos</b> largos, sobre todo al inicio de las frases, y mientras se bloquea <b>parpadea, aprieta los labios y golpea el suelo con el pie</b>. Ha empezado a <b>cambiar palabras</b> por otras (“perro” por “can”) y dice “eeeh” antes de hablar para “agarrar impulso”. <b>Ya no levanta la mano</b> en clases, evita contestar el teléfono y dice que “odia hablar”. Le cuesta mucho decir su nombre cuando se lo preguntan. Su lenguaje es adecuado y su rendimiento académico es bueno.`,
+[`${EF}<b>Trastorno de la fluidez de inicio en la infancia (tartamudez) persistente</b>, con bloqueos, conductas asociadas (secundarias) y un importante componente <b>afectivo-cognitivo</b> (evitación, actitud negativa ante el habla). Severidad moderada a severa (a confirmar con SSI-4).<br><br>${AC}Limitación para hablar con fluidez en situaciones de exigencia comunicativa (preguntas en clase, teléfono, presentarse).<br><br>${PA}Restricción moderada en la participación escolar (no participa en clases) y social.<br><br>${CX}Personales: actitud negativa ante el habla, ansiedad anticipatoria. Barrera posible: reacciones del entorno escolar.`,
+`Los <b>bloqueos</b> son disfluencias atípicas. Las <b>conductas asociadas</b> (parpadeo, tensión de labios, golpe de pie), los <b>reemplazos de palabras</b>, las muletillas para comenzar y la <b>evitación</b> de situaciones muestran una tartamudez <b>crónica</b> con reacciones aprendidas y emocionales. Esto es lo esperable cuando persiste más allá de la edad preescolar. Se diferencia de las disfluencias normales, de la <b>taquifemia</b> (habla rápida y desorganizada, sin bloqueos ni tanta conciencia) y de la tartamudez neurogénica (no hay lesión).`,
+`La tartamudez persistente se asocia a diferencias en los <b>circuitos ganglios basales, tálamo y corteza</b> y en la conectividad del hemisferio izquierdo (temporización motora del habla), con base genética. Las conductas asociadas son aprendidas, no movimientos involuntarios extrapiramidales.`,
+`Evaluación: % de sílabas tartamudeadas, SSI-4, conductas asociadas y evitaciones, y escalas de <b>actitud ante el habla</b> (por ejemplo, CAT u OASES). Intervención: enfoque combinado de <b>modificación de la tartamudez</b> (tartamudear de forma más fácil, desensibilización, reducir la tensión) y <b>moldeamiento de la fluidez</b>, abordando el componente emocional (evitaciones, actitudes). Educar al curso y al profesor (no completar sus frases, darle tiempo). Considerar psicología si hay ansiedad.`]),
+
+mk('x_kevin','Kevin (12)',U2,'Kevin, 12 años',
+`Kevin tiene 12 años y cursa sexto básico con apoyo del PIE. Su evaluación psicológica indicó un <b>CI bajo el rango normal</b> y dificultades en la conducta adaptativa. Lee de forma fluida textos simples, pero <b>no comprende las ideas principales ni hace inferencias</b>. Su vocabulario es <b>concreto</b>: le cuesta definir palabras abstractas (“justicia”, “opinión”) y comprender metáforas. Cuando relata, lo hace en orden pero con poco detalle. Puede ir solo al colegio por un camino conocido, pero se <b>confunde si cambia la ruta</b>. Maneja dinero en compras pequeñas, pero no calcula el vuelto. Tiene un grupo de amigos y participa en actividades del colegio. Las dificultades están presentes desde la primera infancia.`,
+[`${EF}<b>Trastorno del lenguaje asociado a Discapacidad Intelectual leve</b>, con compromiso léxico-semántico (vocabulario concreto), del lenguaje abstracto y figurado, y de la <b>comprensión lectora inferencial</b>.<br><br>${AC}Limitación para comprender textos más allá de lo literal, comprender conceptos abstractos y resolver situaciones nuevas.<br><br>${PA}Restricción moderada en la participación escolar (contenidos de curso) y leve en la comunitaria (autonomía en traslados y compras).<br><br>${CX}Facilitadores: PIE, amigos, participación escolar, autonomía parcial. Barreras: situaciones nuevas sin apoyo.`,
+`Se cumplen los criterios del DSM-5 de DI: <b>A</b> (CI bajo el rango, dificultad para abstraer y generalizar), <b>B</b> (dominio conceptual: lectura inferencial y cálculo; dominio práctico: rutas nuevas y dinero) y <b>C</b> (inicio en la infancia). El grado es <b>leve</b>, porque tiene autonomía parcial (traslado conocido, compras pequeñas) y relaciones sociales. El lenguaje sigue el perfil cognitivo: es <b>concreto</b>, con falla en lo abstracto y lo inferencial. Se diferencia del <b>trastorno específico de la comprensión lectora o del TDL</b> porque el déficit es global y adaptativo.`,
+`La DI es un trastorno del neurodesarrollo de etiología diversa (genética, prenatal, perinatal, postnatal). Conviene una evaluación neurológica o genética si la etiología no se conoce. No hay signos motores focales descritos.`,
+`Evaluación: comprensión lectora (por ejemplo, CLP), vocabulario y definiciones, lenguaje figurado, discurso narrativo y comunicación funcional. Intervención: estrategias de <b>comprensión lectora</b> (idea principal, preguntas inferenciales guiadas, organizadores gráficos), vocabulario funcional y abstracto con ejemplos concretos, y lenguaje para la vida diaria (instrucciones, uso del dinero, rutas). Trabajo con el PIE y la familia, con foco en la transición a la enseñanza media y la autonomía.`]),
+
+mk('x_catalina','Catalina (9)',U2,'Catalina, 9 años',
+`Catalina tiene 9 años y cursa cuarto básico. Su profesora dice que “vive en las nubes”: <b>se distrae con facilidad</b>, no termina las tareas, <b>pierde sus cosas</b> y comete errores por descuido. Cuando se le dan instrucciones largas, <b>pierde parte de la información</b>. Al leer un texto largo responde mal porque “se le olvida lo que leyó”, pero si lee por partes y se le hacen preguntas, responde bien. Sus relatos son <b>desordenados</b> y omiten información clave. <b>No es inquieta</b> ni interrumpe. En la casa ocurre lo mismo desde primero básico. Su vocabulario y su gramática son adecuados, y la evaluación psicológica mostró un CI en el rango normal.`,
+[`${EF}<b>Alteración del discurso narrativo y de la comprensión de instrucciones complejas y textos extensos, asociada a TDAH de presentación predominantemente inatenta</b> (el diagnóstico de TDAH es médico). Niveles estructurales conservados.<br><br>${AC}Limitación para seguir instrucciones largas, comprender textos extensos y organizar relatos.<br><br>${PA}Restricción leve a moderada en la participación escolar.<br><br>${CX}Facilitadores: CI normal, responde bien con apoyos (texto por partes). Barreras: instrucciones extensas, ambientes con muchos distractores.`,
+`Tiene síntomas de <b>inatención</b> (distracción, olvidos, pierde cosas, no termina tareas, errores por descuido) en <b>2 contextos</b>, desde hace más de 6 meses y con inicio antes de los 12 años, <b>sin hiperactividad ni impulsividad</b>. Eso corresponde a la presentación inatenta. Que mejore cuando se fragmenta la tarea muestra que <b>el problema es atencional, no lingüístico</b>. Se descarta un <b>TDL</b> (vocabulario y gramática adecuados), una <b>DI</b> (CI normal) y un <b>TEA</b> (no hay alteración social ni criterio B).`,
+`El TDAH se asocia a una disfunción de las <b>redes fronto-estriatales</b> (corteza prefrontal y ganglios basales) y de la neurotransmisión dopaminérgica y noradrenérgica. Eso afecta las <b>funciones ejecutivas</b>: atención sostenida, memoria de trabajo y planificación. La memoria de trabajo explica que pierda instrucciones largas y olvide lo que leyó.`,
+`Evaluación: discurso narrativo (EDNA), comprensión de instrucciones de varias etapas, comprensión lectora en textos cortos y largos, y pragmática. Intervención: organización del discurso (esquemas narrativos visuales), <b>estrategias de comprensión lectora</b> (lectura por partes, subrayar, autopreguntas), instrucciones segmentadas y chequeo. Asesorar a la profesora (ubicación, pausas, instrucciones escritas) y a la familia. Equipo: neurología o psiquiatría infantil, psicología y psicopedagogía.`]),
+
+mk('x_pedro','Sr. Pedro (61)',U3,'Sr. Pedro, 61 años',
+`El Sr. Pedro tiene 61 años y es conductor de buses. Presenta un <b>infarto bulbar lateral derecho</b> (síndrome de Wallenberg). Refiere vértigo, tiene <b>ptosis y miosis del ojo derecho</b>, ataxia del brazo derecho y alteración de la sensibilidad térmica en la cara derecha y el cuerpo izquierdo. Su <b>voz es ronca y soplada</b> y tiene <b>hipernasalidad</b>. La inteligibilidad es de <b>85%</b>. Su lenguaje está conservado: comprende, conversa y escribe sin dificultad. Presenta <b>disfagia severa</b>: está con SNG y en terapia solo se le dan pequeñas cucharadas de papilla, porque se acumula alimento en la faringe y tose.`,
+[`${EF}<b>Disfagia orofaríngea neurogénica severa, FOIS 2</b> (dependiente de enteral con mínimas ingestas orales), y <b>disartria flácida leve</b> (85% de inteligibilidad) con disfonía e hipernasalidad, secundarias a un infarto bulbar lateral derecho. Sin afasia.<br><br>${AC}Limitación severa para alimentarse por boca. Limitación leve para hacerse entender (voz débil).<br><br>${PA}Restricción severa en la participación laboral (conductor) y moderada en la social y familiar (comidas).<br><br>${CX}Personales: 61 años, lenguaje y cognición conservados (facilitador para la terapia).`,
+`Tiene signos de <b>NMI de los pares IX y X</b> (núcleo ambiguo): voz ronca y soplada (paresia de la cuerda vocal), hipernasalidad (velo débil) y disfagia faríngea (residuos en la faringe y tos). Ese es el perfil de una disartria <b>flácida</b> con disfagia severa. Es leve porque el 85% es 80% o más. Es <b>FOIS 2</b> porque está con SNG y solo con pequeñas pruebas orales. No es una afasia, porque el lenguaje está conservado (la lesión no es cortical).`,
+`El <b>síndrome bulbar lateral (Wallenberg)</b> se produce por oclusión de la arteria vertebral o de la PICA. Compromete el <b>núcleo ambiguo</b> (IX, X: disfagia, disfonía), el <b>núcleo vestibular</b> (vértigo), el <b>pedúnculo cerebeloso inferior</b> (ataxia ipsilateral), la <b>vía simpática</b> (síndrome de Horner ipsilateral: ptosis y miosis) y la sensibilidad cruzada (cara del mismo lado, cuerpo del lado contrario). Es un ejemplo de <b>síndrome de NMI de tronco</b> → disartria flácida.`,
+`Prioridad: <b>deglución</b>. Videofluoroscopía o FEES, maniobras (por ejemplo, <b>giro de cabeza hacia el lado afectado</b> para cerrar ese lado de la faringe, deglución con esfuerzo, maniobras para la apertura del esfínter esofágico superior), ejercicios, avance gradual en la escala FOIS y manejo de secreciones. Voz: ejercicios de cierre glótico y resonancia. Equipo: otorrino, neurología, nutrición, kinesiología. Considerar el retorno laboral.`]),
+
+mk('x_emilia','Emilia (3a6m)',U2,'Emilia, 3 años 6 meses',
+`Emilia tiene 3 años 6 meses. Caminó a los 2 años y aún <b>se cae con frecuencia</b>; no logra saltar con los dos pies ni subir escaleras alternando. Le cuesta tomar el lápiz y no hace torres de más de 3 cubos. Dice alrededor de <b>15 palabras</b> sueltas y comprende instrucciones simples dentro de las rutinas. <b>No controla esfínteres</b> y necesita ayuda para comer con cuchara. Se alimenta principalmente con <b>papillas</b>, porque se atora con los trozos. Es alegre, busca a los adultos, mira a los ojos y disfruta jugando con su hermano. El <b>TEPSI</b> mostró retraso en coordinación, lenguaje y motricidad. El embarazo y el parto fueron normales.`,
+[`${EF}<b>Retraso del lenguaje (comprensivo y expresivo) en el contexto de un Retraso Global del Desarrollo</b>, con dificultades en la alimentación (transición a sólidos). Severidad según evaluación.<br><br>${AC}Limitación para expresarse con palabras y frases, comprender instrucciones fuera de contexto y alimentarse con consistencias sólidas.<br><br>${PA}Restricción en la participación familiar y social propia de su edad (jardín, juego).<br><br>${CX}Facilitadores: interacción social, contacto visual, familia (hermano). Personales: 3 años 6 meses.`,
+`Hay retraso en <b>más de 2 áreas</b> (motora gruesa y fina, lenguaje, autonomía), confirmado con el <b>TEPSI</b>, en una niña <b>menor de 5 años</b>. Eso corresponde a un RGD, que es un diagnóstico provisorio (a futuro puede corresponder a DI u otro cuadro). Se descarta el <b>TEA</b> (contacto visual, interés social) y el <b>TDL</b> (en el TDL el desarrollo motor y la autonomía son normales). Hay que descartar la <b>hipoacusia</b> y buscar la causa (estudio <b>genético y neurológico</b>, porque el embarazo y el parto fueron normales).`,
+`El RGD tiene múltiples causas posibles: <b>genéticas</b> (síndromes), metabólicas, malformaciones del SNC o causas desconocidas. Se requiere un <b>examen neurológico</b> completo: tono (hipotonía), reflejos y coordinación (las caídas frecuentes y la torpeza pueden reflejar hipotonía o un compromiso cerebeloso). La neuroimagen y los exámenes genéticos los indica neurología infantil.`,
+`Evaluación: audición, comunicación (intención, comprensión, expresión), examen de OFA y <b>evaluación de la alimentación</b> (masticación, manejo de trozos). Intervención: estimular el lenguaje en las rutinas, vocabulario funcional, combinación de palabras y gestos o señas de apoyo; <b>alimentación</b>: avance gradual de consistencias y masticación. Educar a la familia. Equipo: neurología, kinesiología, terapia ocupacional, educadora. Seguimiento con TEPSI.`]),
+
+mk('x_oscar','Sr. Óscar (70)',U3,'Sr. Óscar, 70 años',
+`El Sr. Óscar tiene 70 años, es hipertenso y diabético. Ha tenido <b>varios ACV lacunares en ambos hemisferios</b>. Su familia refiere que <b>ríe o llora de forma brusca y descontrolada</b>, sin que la situación lo justifique. Al examen presenta <b>hiperreflexia en las cuatro extremidades</b>, Babinski bilateral y reflejo mandibular exaltado. Su habla es <b>lenta</b>, con voz <b>estrangulada-forzada</b>, hipernasalidad y consonantes imprecisas. Inteligibilidad: <b>30%</b>. Su lenguaje está conservado. Se alimenta solo por boca con <b>papilla y líquidos espesados</b>, con la técnica de <b>mentón al pecho</b>, porque se atora con los líquidos finos.`,
+[`${EF}<b>Disartria espástica moderada</b> (30% de inteligibilidad) y <b>disfagia orofaríngea neurogénica, FOIS 5</b> (múltiples consistencias con preparación especial y compensaciones), secundarias a ACV lacunares bilaterales (síndrome pseudobulbar).<br><br>${AC}Limitación moderada para hacerse entender en la conversación. Limitación para alimentarse con consistencias normales.<br><br>${PA}Restricción moderada en la participación social y familiar (también por la labilidad emocional).<br><br>${CX}Familia presente (facilitadora). Personales: 70 años, HTA y diabetes (factores de riesgo vascular).`,
+`Tiene signos de <b>NMS bilateral</b> (hiperreflexia, Babinski bilateral, reflejo mandibular exaltado, <b>risa y llanto espasmódicos</b>) y habla lenta con voz estrangulada-forzada. Ese es el perfil de una disartria <b>espástica</b>. Es moderada porque el 30% está entre 25% y 75%. Es <b>FOIS 5</b> porque tiene varias consistencias, pero con preparación especial (espesar) y compensaciones (mentón al pecho). El lenguaje conservado descarta la afasia.`,
+`El <b>síndrome pseudobulbar</b> se produce por lesión <b>bilateral</b> de la vía <b>corticobulbar</b> (NMS). Los núcleos bulbares están indemnes, pero sin control cortical. Por eso hay espasticidad orofaríngea y labilidad emocional. Se diferencia del síndrome bulbar (NMI), en el que hay atrofia y fasciculaciones. Los <b>ACV lacunares</b> son infartos pequeños de arterias perforantes, cuyos principales factores de riesgo son la HTA y la diabetes.`,
+`Evaluación: PEVH e inteligibilidad, evaluación clínica de la deglución y evaluación instrumental. Intervención en el habla: control de la velocidad, relajación y facilitación de la voz, articulación y estrategias del oyente. Deglución: mantener las consistencias seguras y las compensaciones, y estimulación para avanzar en la escala FOIS. Educar a la familia sobre la labilidad emocional (es neurológica, no voluntaria). Equipo: neurología, kinesiología, nutrición y psicología.`])
+];
+(function(){
+  const pool = {}; CASES.simulacro.concat(EXTRA).forEach(c=>pool[c.id]=c);
+  const ORDER = ['x_diego','x_tomas','x_raul','x_agustin','x_joaquin','x_sofia','x_carmen','s5','x_florencia','x_lucas','s1','x_antonia','x_valentina','x_manuel','x_valentin','x_sebastian','s3','x_matias','x_kevin','s2','x_catalina','x_pedro','x_emilia','s4','x_oscar'];
+  CASES.simulacro = ORDER.map((id,i)=>{ const c = pool[id]; c.short = (i+1)+' · '+c.short; return c; });
+})();
+
+/* ---------- render casos ---------- */
+function renderGroup(group){
+  const sub = document.getElementById('sub-'+group);
+  const box = document.getElementById('cases-'+group);
+  const done = store.get('done',{});
+  CASES[group].forEach((c,i)=>{
+    const b = document.createElement('button');
+    b.dataset.c = c.id;
+    b.innerHTML = c.short + (done[c.id]?' <span class="d">✓</span>':'');
+    if(i===0) b.classList.add('on');
+    b.onclick = ()=>{ sub.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); box.querySelectorAll('.case').forEach(x=>x.classList.toggle('hide',x.dataset.c!==c.id)); };
+    sub.appendChild(b);
+
+    const d = document.createElement('div');
+    d.className = 'case'+(i?' hide':''); d.dataset.c = c.id;
+    let keys = '';
+    if(c.keys){
+      keys = `<details class="card" style="margin-top:10px"><summary>🔑 Datos clave del caso → qué significan</summary><div class="keys">${c.keys.map(k=>`<div class="key"><span class="f">“${k[0]}”</span><span class="arr">→</span><span class="i">${k[1]}</span></div>`).join('')}</div></details>`;
+    }
+    const qs = c.qs.map((q,j)=>{
+      const k = c.id+'_'+j;
+      return `<div class="q"><div class="qt">${q.q}</div><div class="qb">
+        <textarea data-k="${k}" placeholder="Escribe aquí tu respuesta antes de mirar la modelo...">${escapeHtml(store.get('ta_'+k,''))}</textarea>
+        <details><summary>Ver respuesta modelo</summary><div class="ans">${q.a}</div></details></div></div>`;
+    }).join('');
+    d.innerHTML = `<div class="card"><div class="casehead"><div>${c.tag}<h3>${c.title}</h3></div>
+      <label class="chk ${done[c.id]?'done':''}"><input type="checkbox" data-done="${c.id}" ${done[c.id]?'checked':''}> Lo domino</label></div>
+      <div class="casetext">${c.text}</div>${keys}</div>${qs}`;
+    box.appendChild(d);
+  });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+renderGroup('resueltos'); renderGroup('simulacro');
+
+document.getElementById('rnd').onclick=()=>{ const bs=[...document.querySelectorAll('#sub-simulacro button')]; bs[Math.floor(Math.random()*bs.length)].click(); document.getElementById('cases-simulacro').scrollIntoView({behavior:'smooth'}); };
+document.addEventListener('input',e=>{ if(e.target.matches('textarea[data-k]')) store.set('ta_'+e.target.dataset.k, e.target.value); });
+document.addEventListener('change',e=>{
+  if(e.target.matches('input[data-done]')){
+    const id = e.target.dataset.done, done = store.get('done',{});
+    if(e.target.checked) done[id]=1; else delete done[id];
+    store.set('done',done);
+    e.target.closest('.chk').classList.toggle('done',e.target.checked);
+    document.querySelectorAll(`.subnav button[data-c="${id}"]`).forEach(b=>{
+      const c = [...CASES.resueltos,...CASES.simulacro].find(x=>x.id===id);
+      b.innerHTML = c.short + (e.target.checked?' <span class="d">✓</span>':'');
+    });
+    updProg();
+  }
+});
+function updProg(){
+  const total = CASES.resueltos.length + CASES.simulacro.length;
+  document.getElementById('prog').textContent = Object.keys(store.get('done',{})).length + '/' + total;
+}
+updProg();
+
+/* ---------- timer ---------- */
+(function(){
+  let left = 1800, t = null;
+  const el = document.getElementById('tm'), inp = document.getElementById('tmMin'), st = document.getElementById('tmStart');
+  const show = ()=>{ const m = Math.floor(left/60), s = left%60; el.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); el.classList.toggle('low', left<=300); };
+  st.onclick = ()=>{
+    if(t){ clearInterval(t); t=null; st.textContent='Continuar'; return; }
+    st.textContent='Pausar';
+    t = setInterval(()=>{ if(left>0){left--; show();} else { clearInterval(t); t=null; st.textContent='Iniciar'; el.textContent='¡Tiempo!'; } },1000);
+  };
+  document.getElementById('tmReset').onclick = ()=>{ clearInterval(t); t=null; left = Math.max(1,parseInt(inp.value)||30)*60; st.textContent='Iniciar'; show(); };
+  inp.onchange = ()=>{ if(!t){ left = Math.max(1,parseInt(inp.value)||30)*60; show(); } };
+})();
+
+/* ---------- flashcards ---------- */
+const FC = [
+ ['CIF','¿Cuáles son los 3 niveles del diagnóstico CIF y qué se escribe en cada uno?','<b>Estructura y función:</b> trastorno + tipo + grado.<br><b>Actividad:</b> limitación + grado + actividades comunicativas.<br><b>Participación:</b> restricción + grado + contexto (F, S, L).'],
+ ['CIF','¿“Limitación” o “restricción” para conversar?','<b>Limitación</b> (conversar es una actividad). La restricción se usa en la participación (familiar, social, laboral).'],
+ ['CIF','¿Qué son los factores contextuales?','<b>Ambientales</b> (facilitadores o barreras, por ejemplo e310 familia o e125 CAA) y <b>personales</b> (edad, motivación, profesión; no se codifican).'],
+ ['CIF','Código d550','Comer (actividad; se usa en la disfagia).'],
+ ['CIF','Código e125','Productos y tecnología para la comunicación (CAA, amplificadores).'],
+ ['Escalas','Inteligibilidad: ¿qué grado es el 20%?','<b>Severa</b> (20% o menos). Leve: 80% o más. Moderada: entre 25% y 75%.'],
+ ['Escalas','Inteligibilidad: ¿qué grado es el 60%?','<b>Moderada</b> (entre 25% y 75%).'],
+ ['Escalas','FOIS 3','Dependiente de alimentación enteral con ingesta oral <b>constante</b> (por ejemplo, SNG + papilla).'],
+ ['Escalas','FOIS 5','Oral exclusiva con múltiples consistencias, pero con <b>preparación especial y compensaciones</b>.'],
+ ['Escalas','FOIS 6','Oral exclusiva con múltiples consistencias <b>sin</b> preparación especial, pero con <b>limitación de alimentos</b>.'],
+ ['Escalas','Boston grado 1','Expresiones incompletas. El oyente infiere y adivina, y <b>el peso de la conversación recae en el oyente</b>.'],
+ ['Escalas','Boston grado 2','Con ayuda, conversa sobre temas familiares y <b>comparte el peso</b> de la conversación.'],
+ ['Afasias','No fluente, comprensión conservada, repetición alterada','Afasia de <b>Broca</b>.'],
+ ['Afasias','No fluente, comprensión conservada, repetición CONSERVADA','<b>Transcortical motora</b>.'],
+ ['Afasias','Fluente, comprensión alterada, repetición alterada','Afasia de <b>Wernicke</b>.'],
+ ['Afasias','Fluente, comprensión conservada, repetición MUY alterada','Afasia de <b>conducción</b> (fascículo arqueado).'],
+ ['Afasias','No fluente, comprensión alterada, repetición alterada','Afasia <b>global</b>.'],
+ ['Habla','Ensayo-error, búsqueda articulatoria, errores inconsistentes','<b>Apraxia del habla</b> (planificación motora).'],
+ ['Habla','Hipofonía, monotonía, aceleraciones','Disartria <b>hipocinética</b> (Parkinson, ganglios basales).'],
+ ['Habla','Habla escandida y explosiva, errores irregulares','Disartria <b>atáxica</b> (cerebelo).'],
+ ['Habla','Voz estrangulada-forzada, habla lenta, hiperreflexia','Disartria <b>espástica</b> (NMS bilateral).'],
+ ['Habla','Hipernasalidad, voz soplada, atrofia, fasciculaciones','Disartria <b>flácida</b> (NMI).'],
+ ['Neuro','Signos del síndrome piramidal','Paresia, espasticidad, hiperreflexia, Babinski, clonus (contralateral a la lesión hemisférica).'],
+ ['Neuro','Signos del síndrome cerebeloso','Ataxia, dismetría, disdiadococinesia, temblor intencional, hipotonía, nistagmo.'],
+ ['Neuro','Signos del síndrome extrapiramidal hipocinético','Bradicinesia, rigidez, temblor de reposo, hipomimia.'],
+ ['Neuro','¿Qué par craneal mueve la lengua?','<b>XII · Hipogloso</b>.'],
+ ['Neuro','¿Qué par craneal inerva el velo, la faringe y la laringe?','<b>X · Vago</b>.'],
+ ['Neuro','Parálisis facial central vs periférica','<b>Central:</b> solo la mitad inferior de la cara contralateral. <b>Periférica:</b> toda la hemicara del mismo lado.'],
+ ['Infantil','TDL: ¿qué debe descartarse siempre?','Hipoacusia (evaluación auditiva), DI, TEA y lesión neurológica. Además, que el cuadro sea persistente.'],
+ ['Infantil','TEA: ¿cuántos criterios A y B se necesitan?','<b>A:</b> los 3 (reciprocidad, comunicación no verbal, relaciones).<br><b>B:</b> al menos 2 de 4 (estereotipias, monotonía, intereses restringidos, sensorial).'],
+ ['Infantil','TEA vs Trastorno de la comunicación social (pragmático)','El de comunicación social tiene la dificultad pragmática <b>sin</b> intereses restringidos ni conductas repetitivas (sin criterio B).'],
+ ['Infantil','DI: 3 criterios DSM-5','A: déficit intelectual. B: déficit adaptativo (conceptual, social, práctico). C: inicio en el desarrollo. La gravedad se define por el funcionamiento adaptativo.'],
+ ['Infantil','¿Qué es el RGD?','Retraso global del desarrollo: retraso en 2 o más áreas en <b>menores de 5 años</b>. Es un diagnóstico provisorio.'],
+ ['Infantil','Estrategias de andamiaje para el TDL','Modelado, expansión, extensión, reformulación (recast), preguntas abiertas y apoyo visual.'],
+ ['Infantil','Disfluencias típicas vs tartamudas','<b>Típicas:</b> repetición de palabras completas o frases, interjecciones, revisiones.<br><b>Tartamudas:</b> repetición de sílabas o sonidos, prolongaciones, bloqueos.'],
+ ['Infantil','Factores de riesgo de persistencia de la tartamudez','Sexo masculino, antecedente familiar, más de 6-12 meses de evolución, inicio tardío, conciencia o reacciones negativas.'],
+ ['Infantil','Trastorno fonológico vs fonético','<b>Fonológico:</b> procesos sistemáticos; puede producir el sonido aislado (TEPROSIF-R).<br><b>Fonético:</b> error motor de un fonema, consistente, incluso aislado.'],
+ ['Infantil','Instrumentos de tamizaje del desarrollo en Chile','<b>EEDP</b> (0-2 años) y <b>TEPSI</b> (2-5 años).'],
+ ['Infantil','Prematuro: ¿qué edad se usa al evaluar el desarrollo?','La <b>edad corregida</b> (se descuentan las semanas de prematurez), hasta los 2 años.'],
+ ['Adulto','Síndrome pseudobulbar vs bulbar','<b>Pseudobulbar:</b> NMS bilateral (espástica, risa y llanto espasmódicos).<br><b>Bulbar:</b> NMI de tronco (flácida, atrofia, fasciculaciones).'],
+ ['Adulto','Síndrome de Wallenberg','Infarto bulbar lateral (vertebral o PICA): disfagia y disfonía (núcleo ambiguo), Horner y ataxia ipsilaterales, vértigo y sensibilidad cruzada.'],
+ ['Adulto','DCL vs demencia','La diferencia es la <b>autonomía</b>: en el DCL está conservada y en la demencia está comprometida.'],
+ ['Adulto','Primer objetivo si hay disfagia con signos de aspiración','<b>Seguridad</b>: consistencias seguras (espesar líquidos), posturas y evaluación instrumental. Evitar la neumonía aspirativa.']
+];
+(function(){
+  let order = store.get('fcorder', null);
+  if(!order || order.length!==FC.length) order = FC.map((_,i)=>i);
+  let known = new Set(store.get('fcknown',[]));
+  let pos = 0;
+  const fc = document.getElementById('fc');
+  const deck = ()=>order.filter(i=>!known.has(i));
+  function show(){
+    const d = deck();
+    document.getElementById('fcbar').style.width = (known.size/FC.length*100)+'%';
+    document.getElementById('fcprog').textContent = known.size+'/'+FC.length;
+    fc.classList.remove('flip');
+    if(!d.length){ document.getElementById('fccat').textContent=''; document.getElementById('fcq').innerHTML='🎉 ¡Te sabes todo el mazo!<br><span class="small">Usa “Reiniciar mazo” para repasar de nuevo.</span>'; document.getElementById('fca').innerHTML=''; document.getElementById('fccount').textContent=''; return; }
+    if(pos>=d.length) pos=0; if(pos<0) pos=d.length-1;
+    const c = FC[d[pos]];
+    document.getElementById('fccat').textContent = c[0];
+    document.getElementById('fcq').innerHTML = c[1];
+    setTimeout(()=>{ document.getElementById('fca').innerHTML = c[2]; }, 150);
+    document.getElementById('fccount').textContent = `Tarjeta ${pos+1} de ${d.length} pendientes`;
+  }
+  fc.onclick = ()=>fc.classList.toggle('flip');
+  document.getElementById('fcNext').onclick = ()=>{pos++;show();};
+  document.getElementById('fcPrev').onclick = ()=>{pos--;show();};
+  document.getElementById('fcKnow').onclick = ()=>{ const d=deck(); if(d.length){ known.add(d[pos]); store.set('fcknown',[...known]); } show(); };
+  document.getElementById('fcShuf').onclick = ()=>{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} store.set('fcorder',order); pos=0; show(); };
+  document.getElementById('fcReset').onclick = ()=>{ known.clear(); store.set('fcknown',[]); pos=0; show(); };
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('flash').classList.contains('on') || e.target.tagName==='TEXTAREA' || e.target.tagName==='INPUT') return;
+    if(e.key==='ArrowRight'){pos++;show();} else if(e.key==='ArrowLeft'){pos--;show();} else if(e.key===' '){e.preventDefault();fc.classList.toggle('flip');}
+  });
+  show();
+})();
+</script>
+</body>
+</html>
